@@ -1,0 +1,2 @@
+7cc1af25b0c12ade725968bb00944c2cb409395cdc3c1d3a121f75bf573075c3  OrbitOne-Glass-LTS.img
+5890f357b14cbe1a1cb4a74d3c9f2571e5ddd5860e8c51271b9e34462b836ee6  OrbitOne-Server-LTS.img

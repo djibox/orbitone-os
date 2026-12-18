@@ -1,0 +1,103 @@
+ORBITONE OS — CONTRAT DE LICENCE UTILISATEUR FINAL (CLUF / EULA)
+Version : ORBITONE-EULA-1.0 (Décembre 2026)
+Copyright (c) 2026 Léger Djiba (@djibox). Tous droits réservés.
+
+================================================================================
+VERSION FRANÇAISE (Faisant foi avec la version anglaise ci-dessous)
+================================================================================
+
+1. IDENTITÉ ET PROPRIÉTÉ INTELLECTUELLE
+OrbitOne OS (noyau, images amorçables, utilitaires, interfaces, documentation et
+marque associée « OrbitOne ») est un système d'exploitation conçu et créé par
+Léger Djiba. OrbitOne OS est un logiciel propriétaire gratuit (freeware) et
+N'EST PAS un projet open source ni un logiciel libre.
+
+2. CONCESSION DE LICENCE GRATUITE (USAGE PERSONNEL, ÉDUCATIF ET ÉVALUATION)
+Sous réserve de l'acceptation et du respect intégral du présent contrat, Léger Djiba
+vous accorde une licence gratuite, non exclusive, non transférable et révocable
+d'installer et d'exécuter OrbitOne OS pour :
+  (a) un usage personnel ou domestique ;
+  (b) un usage éducatif, universitaire ou de recherche ;
+  (c) l'évaluation technique et les tests internes.
+
+3. USAGE COMMERCIAL, PRODUCTION ET INTÉGRATION OEM
+Toute utilisation commerciale en production, revente, hébergement commercial,
+distribution préinstallée sur matériel (OEM) ou intégration dans un produit tiers
+requiert un accord écrit préalable et une licence commerciale distincte délivrée
+par Léger Djiba (via OrbitOneOs.net).
+
+4. RESTRICTIONS (NON OPEN SOURCE)
+Sauf autorisation écrite expresse de Léger Djiba ou exception impérative prévue
+par la loi applicable, il vous est interdit de :
+  (a) modifier, adapter, traduire ou créer des œuvres dérivées d'OrbitOne OS ;
+  (b) décompiler, désassembler ou procéder à l'ingénierie inverse des binaires ;
+  (c) redistribuer, publier, louer, prêter ou sous-licencier OrbitOne OS ou
+      ses images (.img / .iso) ;
+  (d) supprimer ou altérer les mentions de copyright, de marque ou de licence.
+
+5. COMPOSANTS TIERS
+OrbitOne OS inclut ou utilise des composants tiers (polices, tables clavier/Unicode
+et bibliothèques Rust) soumis à leurs propres licences, détaillées dans le fichier
+THIRD-PARTY-NOTICES.md (et `/etc/THIRD-PARTY-NOTICES.txt` dans le système).
+Aucune disposition du présent contrat ne restreint les droits accordés par ces
+licences tierces sur leurs composants respectifs.
+
+6. EXCLUSION DE GARANTIE ET LIMITATION DE RESPONSABILITÉ
+ORBITONE OS EST FOURNI « EN L'ÉTAT » (« AS IS »), SANS GARANTIE D'AUCUNE SORTE,
+EXPRESSE OU IMPLICITE, Y COMPRIS QUANT À LA QUALITÉ MARCHANDE, L'ADÉQUATION À UN
+USAGE PARTICULIER OU L'ABSENCE DE PERTE DE DONNÉES. VOUS ASSUMEZ L'ENTIÈRE
+RESPONSABILITÉ DES TESTS SUR MATÉRIEL RÉEL (BARE-METAL), PARTITIONNEMENT ET
+SAUVEGARDES. EN AUCUN CAS LÉGER DJIBA NE POURRA ÊTRE TENU RESPONSABLE DES
+DOMMAGES DIRECTS OU INDIRECTS RÉSULTANT DE L'UTILISATION OU DE L'IMPOSSIBILITÉ
+D'UTILISER ORBITONE OS.
+
+7. ACCEPTATION ET RÉSILIATION
+En installant, démarrant ou utilisant OrbitOne OS (y compris en saisissant
+`ACCEPTER` ou en passant `--accept-eula`), vous acceptez d'être lié par ce
+contrat. En cas de non-respect, cette licence prend fin automatiquement.
+
+================================================================================
+ENGLISH VERSION — ORBITONE OS END-USER LICENSE AGREEMENT (EULA)
+================================================================================
+
+1. OWNERSHIP
+OrbitOne OS is designed and created by Léger Djiba. All intellectual property
+rights remain with Léger Djiba. OrbitOne OS is proprietary freeware and is NOT
+open-source software.
+
+2. FREE LICENSE GRANT (PERSONAL, EDUCATIONAL & EVALUATION USE)
+Subject to your acceptance and compliance with this Agreement, Léger Djiba grants
+you a free, non-exclusive, non-transferable, revocable license to install and run
+OrbitOne OS solely for:
+  (a) personal or home use;
+  (b) educational, academic, or research use;
+  (c) technical evaluation and internal testing.
+
+3. COMMERCIAL, PRODUCTION & OEM USE
+Any commercial production deployment, resale, commercial hosting, hardware
+pre-installation (OEM), or bundling requires prior written authorization and a
+separate commercial license from Léger Djiba (via OrbitOneOs.net).
+
+4. RESTRICTIONS
+Except as expressly authorized in writing by Léger Djiba or permitted by mandatory
+applicable law, you may not:
+  (a) modify, adapt, or create derivative works of OrbitOne OS;
+  (b) reverse engineer, decompile, or disassemble the distributed binaries;
+  (c) redistribute, publish, rent, lease, or sublicense OrbitOne OS (.img/.iso);
+  (d) remove or alter any copyright, trademark, or license notices.
+
+5. THIRD-PARTY COMPONENTS
+OrbitOne OS incorporates third-party fonts, keyboard/Unicode tables, and Rust
+crates governed by their respective licenses as listed in THIRD-PARTY-NOTICES.md
+(and `/etc/THIRD-PARTY-NOTICES.txt`).
+
+6. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+ORBITONE OS IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. YOU ASSUME ALL RISKS ASSOCIATED WITH BARE-METAL TESTING, DISK
+PARTITIONING, AND DATA BACKUPS. IN NO EVENT SHALL LÉGER DJIBA BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF
+ORBITONE OS.
+
+7. ACCEPTANCE
+By booting, installing, or using OrbitOne OS (including entering `ACCEPTER` /
+`YES` or passing `--accept-eula`), you agree to be bound by this Agreement.

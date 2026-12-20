@@ -645,3 +645,16 @@ To maintain a production OrbitOne server without ever reformatting or overwritin
   install upgrade 0 --confirm       # Deploys to passive slot (A↔B), backs up services.conf.bak, additive merge + updates ORBITONE.CFG/LIMINE.CFG
   ```
   *Preserves 100% of your existing `/etc/services.conf` values (only injects new default keys after validation) and keeps the previous slot intact for `install slot rollback`.*
+
+---
+
+## 13. Zero-Trust & Network Hardening (December 2026 Audit)
+
+Network daemons and the protocol stack enforce strict Zero-Trust controls by default:
+
+- **SSH (`sshd`, port 22)**: strict state machine (`KeysEstablished` → `Authenticated` → `ChannelOpen`), password verification via `AUTH_MANAGER::authenticate()` with **`faillock`** enforcement, TCP sequence tracking (`client_next_seq` / `server_seq`), random ISN, and `line_buf` capped at 4096 bytes.
+- **SMB2 (`smb2`, port 445)**: stateful `Smb2Session` tracking, non-NTLMSSP blobs rejected with `STATUS_LOGON_FAILURE`, valid `NtChallengeResponse` (≥ 24 bytes) required for non-guest accounts, and `guest` sessions restricted to `IPC$` or explicit `guest_ok` shares in read-only mode.
+- **HTTP / WebDAV (`httpd`, ports 80/8080/443)**: admin token (`X-Orbit-Token` or `Authorization: Bearer`) **required** for `POST`, `PUT`, `MKCOL`, `DELETE`, and `PROPFIND` in addition to `/_orbit/dashboard` and `/api/*`, with HTML/JSON escaping on admin views.
+- **NFSv3 (`nfsd`, port 2049)**: `/etc` is **no longer** exported by default (only `/tmp/share` read-only is exposed), preventing remote reads of `/etc/httpd.token` or `/etc/orbit_peers.conf`.
+- **`peer_auth` & `sudoers`**: martian source IPs (`127.0.0.0/8`, `0.0.0.0`) dropped on physical NICs, `ReadOnly` scope enforced on `OrbitOne` peers as well, and `/etc/sudoers` strictly evaluated for non-root roles.
+- **Protocol stability**: zero-panic guards for empty DHCP option 53 (`dhcpd`) and DNS responses exceeding 512 bytes (`TC=1` truncation in `dns_server`).

@@ -300,3 +300,14 @@ Exécutez `chcp 65001` et `[Console]::OutputEncoding = [System.Text.Encoding]::U
 - **[Guide des Services Réseau (`/etc/services.conf`)](services-configuration-guide.md)** — Configurer un serveur DNS, DHCP et Samba en 2 minutes.
 - **[Dictionnaire des 203 Commandes Shell](reference/command-reference.md)** — Syntaxe exhaustive, options bilingues `-f`/`-e` et exemples.
 - **[OrbitOne Master Book (15 Tomes)](MASTER_BOOK.md)** — Plongée complète dans le code Rust `#![no_std]` du noyau.
+
+---
+
+## Nouveautés OrbitGlass 3.5 (Bureau Graphique & Zero-Trust)
+
+- **Dock à 6 raccourcis épinglés** : `Console` (`F1`), `Moniteur` (`F2`), `Fichiers` (`F3`) | `Éditeur` (`/etc/services.conf`), `Contrôle` (Centre de Contrôle), `Apps` (OrbitBundle/Wayland) avec infobulles au survol.
+- **Flou OrbitGlass Mica & Snap Layouts** : flou séparable entier temps réel derrière la barre supérieure, le dock et le lanceur ; aimantage par glisser-déposer (gauche/droite/haut) avec *Snap Preview* translucide ou via `Alt+Flèches`.
+- **Orbit Spotlight (`F7`) & Switcher HUD (`F6` / `Ctrl+Tab`)** : recherche interactive d'applications au clavier et aperçu visuel des fenêtres du bureau actif (`W1..W4` via `Alt+1..4`).
+- **Quick Control Center & Menu Bureau** : clic sur `Réglages` pour ouvrir le popover rapide (Thème, Texte agrandi, Contraste, Mode `Float`/`BSP`/`Focus`, IPv4/Heap) ; clic droit sur le fond du bureau pour les actions rapides.
+- **Zero-Trust LAN Mesh Drawer & `SAK`** : clic sur la capsule centrale pour approuver (`RO`/`RW`) ou révoquer les pairs LAN ; `Ctrl+Alt+Suppr` ouvre le Hub `SAK` avec verrouillage de session (`Lock Screen`).
+- **Support UEFI GOP & EDID 256 octets** : démarrage graphique natif jusqu'en `1920x1080` sur PC UEFI réels, en plus de BGA/QEMU et du repli TUI Legacy BIOS.

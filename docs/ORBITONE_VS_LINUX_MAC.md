@@ -291,3 +291,16 @@ OrbitOne intègre nativement **OrbitSense** ([`src/line_editor.rs`](file:///home
 > [!TIP]
 > **Essayer le comparatif directement dans le shell d'OrbitOne :**  
 > Tapez `help vs -f` (ou `help vs` en anglais) à tout moment dans la console OrbitOne pour afficher la synthèse comparative interactive directement dans votre terminal.
+
+---
+
+## 6. OrbitGlass 3.5 face à Windows 11, macOS, Linux (Wayland) & HarmonyOS
+
+| Capacité Graphique & Sécurité | Windows 11 / macOS / Linux | **OrbitOne OS (OrbitGlass 3.5)** |
+| :--- | :--- | :--- |
+| **Confiance visuelle des fenêtres** | Aucune distinction native (Windows/Linux) | Badges infalsifiables **`[SYS]`**, **`[SVC]`**, **`[SBX]`** + bordure ambre sur apps confinées |
+| **Presse-papiers & SHM** | Ouvert par défaut (X11) ou portals complexes | **SHM isolé par `owner_pid`** + blocage automatique du collage **`[SBX] -> [SYS]`** |
+| **Secure Attention Key (`SAK`) & Lock** | `Ctrl+Alt+Suppr` (Windows uniquement) | **Hub `SAK` noyau** + **Écran de verrouillage** isolé des applications |
+| **Approbation LAN Zero-Trust** | Ligne de commande ou pare-feu complexe | **LAN Mesh Drawer** en 1 clic (`RO`/`RW`/`Révoquer`) dans la barre supérieure |
+| **Disposition & Productivité** | Snap (Windows) / Spotlight (macOS) / BSP (Linux) | **Les 3 réunis** : *Snap Preview*, *Orbit Spotlight (`F7`)*, *Tiling BSP* & *Float* |
+| **Empreinte totale (Noyau + Bureau)** | Plusieurs Go | **~6,2 Mo (`.img`) / ~29 Mo (`.iso`)** — boot UEFI GOP (1080p) + Legacy BIOS |

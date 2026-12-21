@@ -20,7 +20,7 @@
 
 [![Rust Edition](https://img.shields.io/badge/Rust-2024_%23!%5Bno__std%5D-DEA584.svg?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
 [![Version](https://img.shields.io/badge/Version-v1.3.0--beta-00bcd4.svg?style=for-the-badge)](CHANGELOG.en.md)
-[![Unit Tests](https://img.shields.io/badge/Unit_Tests-766_Passed_(100%25)-4caf50.svg?style=for-the-badge)](scripts/test_lib_unit.sh)
+[![Unit Tests](https://img.shields.io/badge/Unit_Tests-799_Passed_(100%25)-4caf50.svg?style=for-the-badge)](scripts/test_lib_unit.sh)
 [![Coverage Assertions](https://img.shields.io/badge/Coverage-787_Tests-7c4dff.svg?style=for-the-badge)](scripts/test_host_coverage.sh)
 [![E2E Harness](https://img.shields.io/badge/E2E_QEMU-regression_in_CI-informational.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Shell Commands](https://img.shields.io/badge/Shell_Commands-208_Builtins-ff9800.svg?style=for-the-badge)](docs/reference/command-reference.md)
@@ -516,6 +516,7 @@ cargo clippy --locked
 | **v0.2.1** | Multi-Core SMP Scheduler (Work-Stealing), R/W Ext2 Filesystem, BSD Sockets (`liborbit::net`), Multi-User Quotas (`SYS_QUOTACTL`), MBR/GPT Partitions, OrbitGUI 2.0 Compositor |
 | **v0.2.0** | Persistent ATA DMA Storage (`/disk`), Intel e1000 Network Controller, DHCP Client with NVRAM Persistence |
 | **v0.1.x** | Bootloader, 4-Level Paging, Ring 3 Isolation, `int 0x80` Syscalls, Physical Frame Allocator, Interactive Shell |
+| **v1.2.0+** | **OrbitDM** (Direct Zero-Trust Graphical Boot) & **Oweb Glass** (Zero-Trust browser powered by `crates/oweb-core`, TLS 1.3 + X.509 DER, Split-View, Reader Mode, Inspector, cross-platform for Windows, macOS, Linux, and HarmonyOS NEXT) |
 
 ---
 

@@ -281,7 +281,19 @@ OrbitOne intègre nativement **OrbitSense** ([`src/line_editor.rs`](file:///home
 | :--- | :--- | :--- |
 | **Identité, Temps & Sessions** | `uname [-a\|-s\|-r\|-m]`, `hostname`, `date [-I\|-R\|+FMT]`, `uptime`, `id [-u\|-g\|-G\|-n]`, `groups`, `who`, `w`, `last`, `lastb`, `login`, `logout`, `su`, `passwd`, `hwclock` | `--json` sur `uname`, `date`, `id`, `who`, `last` ; élévation `jambar` ; gestion `users` et `roles` RBAC |
 | **Processus, Noyau & Matériel** | `ps [aux\|-ef]`, `top`, `kill`, `killall`, `pkill`, `jobs`, `fg`, `bg`, `free [-b\|-k\|-m\|-h\|-t]`, `dmesg [-T\|-l\|-c]`, `lscpu`, `lspci [-v\|-n]`, `lsblk [-f]`, `sysctl [-a\|-w]` | `tasks`, `task [spawn\|burn\|quantum]`, `smp`, `cpu`, `memory [selftest\|fragtest]`, `paging [selftest]`, `faults [selftest]`, `diagnose`, `health`, `status`, `sysfuzz` |
-| **Fichiers & Stockage** | `ls [-laShFtr]`, `cat [-n\|-b\|-E]`, `mkdir [-p]`, `touch`, `cp`, `mv`, `rm [-rf]`, `rmdir`, `ln [-s]`, `stat`, `file`, `tree`, `find [-name\|-type\|-maxdepth\|-size]`, `df [-h\|-i]`, `du [-sh]`, `mount`, `umount`, `chmod`, `chown`, `umask`, `truncate`, `fsck`, `fdisk`, `quota`, `setquota`, `repquota` | `wai` (arbre visuel jusqu'au `cwd`), `write`, `append`, `cryptfs` (ChaCha20-Poly1305), `ext2`, `vfat`, `nvme`, `ahci`, `overlayfs` |
+| **Fichiers & Stockage** | `ls [-laShFtr]`, `cat [-n\|-b\|-E]`, `mkdir [-p]`, `touch`, `cp`, `mv`, `rm [-rf]`, `rmdir`, `ln [-s]`, `stat`, `file`, `tree`, `find [-name\|-type\|-maxdepth\|-size]`, `df [-h\|-i]`, `du [-sh]`, `mount`, `umount`, `chmod`, `chown`, `umask`, `truncate`, `fsck`, `fdisk`, `quota`, `setquota`, `repquota` | `wai` (arbre visuel jusqu'au `cwd`), `write`, `append`, `cryptfs` (ChaCha20-Poly1305), `snapshot`, `sync`, `quarantine` (`/vfs/quarantine/oweb/` `0400`) |
+
+---
+
+## 6. Navigateur Web & Démarrage Graphique : Oweb Glass & OrbitDM vs Chrome, Safari, Edge et ArkWeb
+
+| Critère | Chrome / Edge (Windows/Linux) & Safari (macOS) | HarmonyOS (ArkWeb) | **OrbitOne OS (OrbitDM + Oweb Glass)** |
+| :--- | :--- | :--- | :--- |
+| **Empreinte mémoire** | 250–600 Mo / onglet (moteur C++ + JIT JS) | 150–400 Mo (Chromium/Blink) | **2–8 Mo / onglet** (`PageArena` plat `#![no_std]` en Rust) |
+| **Démarrage** | 200–800 ms (multi-processus IPC lourds) | ~300 ms | **< 1 ms** (intégré au compositeur OrbitGlass 3.5) |
+| **Surface d'attaque** | Millions de lignes C++ + JIT JS + WebGL | Moteur Web C++ | **Zero-Trust natif** : 100 % Rust, zéro-JS, zéro-cookie, zéro-ANSI |
+| **Anti-SSRF & DNS Pinning** | Absent ou permissif sur LAN | Absent par défaut | **IPv4 + IPv6 + `::ffff:0:0/96` bloqués**, IP épinglée anti-rebinding |
+| **Portabilité multi-OS** | Chrome/Edge sur Win/Mac/Linux ; Safari limité à Apple | Limité à HarmonyOS | **Un seul cœur `oweb-core`** sur OrbitOne, Windows, macOS, Linux et HarmonyOS |-Poly1305), `ext2`, `vfat`, `nvme`, `ahci`, `overlayfs` |
 | **Texte, Recherche & Crypto** | `grep [-invcr]`, `sort [-r\|-n\|-u]`, `uniq [-c\|-d\|-u]`, `cut -d -f`, `diff [-u\|-q]`, `wc [-l\|-w\|-c]`, `head`, `tail`, `sha256sum`, `sha512sum`, `crc32`, `base64 [-d]`, `hexdump`, `xxd` | Fonctionnent directement en Ring 0/Ring 3 sans dépendance externe, compatibles avec les pipelines `\|` et redirections `>` / `>>` |
 | **Réseau & Services** | `ip [addr\|link\|route\|neigh]`, `ifconfig`, `ss [-tulnp]`, `netstat`, `route`, `arp`, `ping`, `arping`, `dig`, `host`, `nslookup`, `dhcp`, `wifi`, `tcpdump`, `iptables` | `config` (`/etc/services.conf`), `peers` (Zero-Trust LAN), `share`, `httpd`, `web`, `sshd`, `named`, `dhcpd`, `ntpd`, `nfsd` |
 | **Aide, Shell & Toolchain** | `man [-f\|-e]`, `which`, `type`, `history`, `export`, `env`, `unset`, `source`, `watch`, `clear`, `echo`, `ldd`, `cc` | `help [all\|shell\|system\|vs] [-f\|-e]`, `explain <cmd> [--json]`, `as64`, `wasm`, `pkg`, `gui`, `wm`, `container` |

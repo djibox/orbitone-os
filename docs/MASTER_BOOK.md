@@ -1256,3 +1256,18 @@ OrbitOne intègre un sous-système de Pseudo-Terminaux (PTY) conforme aux standa
 
 *Fin du Master Book OrbitOne OS — Édition Officielle 2026 — v0.6.0 (Roadmap vers v1.0).*
 
+---
+
+## 16. OrbitDM & Oweb Glass — Démarrage Graphique & Navigateur Zero-Trust (v1.2.0)
+
+### 16.1 OrbitDM (Direct Graphical Boot)
+- Sur **OrbitOne-Glass-LTS** (écran `>= 640×480` UEFI GOP ou BGA), une fois le contrat **EULA** accepté (une seule fois), le système démarre directement sur **OrbitDM** sans passer par la console texte.
+- **Premier démarrage :** configuration guidée en 2 étapes du mot de passe `root` (`>= 12` caractères, `A-Z`/`a-z`/`0-9`/spécial).
+- **Démarrages suivants :** saisie directe du mot de passe `root` → ouverture immédiate du bureau **OrbitGlass 3.5**.
+- **Mode Console (`Échap`) :** efface les tampons mémoire et bascule vers la console texte. Sur **OrbitOne-Server-LTS** ou Legacy BIOS `80×25`, OrbitOne reste directement en console **TUI 2.0**.
+
+### 16.2 Oweb Glass (Navigateur Zero-Trust multi-plateforme)
+- Basé sur la crate `#![no_std]` partagée **`crates/oweb-core`**, intégrée dans OrbitOne OS (`src/gui/oweb_glass.rs`) et portable sur **Windows, macOS, Linux** (`apps/oweb-desktop`) et **HarmonyOS NEXT** (`apps/oweb-ohos`).
+- **Sécurité par construction :** HTTPS-First, zéro JavaScript/cookies/traqueurs, Anti-SSRF IPv4+IPv6 (`::ffff:0:0/96` bloqué), `TlsClientSession` RFC 8446 + parseur X.509 ASN.1 DER, score Zero-Trust en direct (`0–100 %`), et quarantaine VFS `/vfs/quarantine/oweb/` (`0400`, SHA-256).
+- **Ergonomie OrbitGlass :** icône Dock (`F4`), onglets + Split-View (`Ctrl+\`), Mode Lecture (`R`), Inspecteur Zero-Trust (`I`), cockpits `about:home`, `about:zero-trust`, `about:lan`. Voir [OWEB_GLASS.md](OWEB_GLASS.md).
+

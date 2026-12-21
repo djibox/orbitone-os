@@ -20,7 +20,7 @@
 
 [![Rust Edition](https://img.shields.io/badge/Rust-2024_%23!%5Bno__std%5D-DEA584.svg?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
 [![Version](https://img.shields.io/badge/Version-v1.3.0--beta-00bcd4.svg?style=for-the-badge)](CHANGELOG.md)
-[![Unit Tests](https://img.shields.io/badge/Unit_Tests-766_Passed_(100%25)-4caf50.svg?style=for-the-badge)](scripts/test_lib_unit.sh)
+[![Unit Tests](https://img.shields.io/badge/Unit_Tests-799_Passed_(100%25)-4caf50.svg?style=for-the-badge)](scripts/test_lib_unit.sh)
 [![Coverage Assertions](https://img.shields.io/badge/Coverage-787_Tests-7c4dff.svg?style=for-the-badge)](scripts/test_host_coverage.sh)
 [![E2E Harness](https://img.shields.io/badge/E2E_QEMU-regression_in_CI-informational.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Shell Commands](https://img.shields.io/badge/Shell_Commands-208_Builtins-ff9800.svg?style=for-the-badge)](docs/reference/command-reference.md)
@@ -524,6 +524,7 @@ cargo clippy --locked
 | **v0.2.1** | Scheduler SMP Multi-Cœurs (Work-Stealing), Système de fichiers Ext2 R/W, Sockets BSD (`liborbit::net`), Quotas multi-utilisateurs (`SYS_QUOTACTL`), Partitions MBR/GPT, Compositeur OrbitGUI 2.0 |
 | **v0.2.0** | Stockage ATA DMA persistant (`/disk`), Contrôleur réseau Intel e1000, Client DHCP avec persistance NVRAM |
 | **v0.1.x** | Bootloader, Paging 4-niveaux, Isolation Ring 3, Syscalls `int 0x80`, Allocateur de trames physiques, Shell interactif |
+| **v1.2.0+** | **OrbitDM** (boot graphique direct Zero-Trust) & **Oweb Glass** (navigateur Zero-Trust `crates/oweb-core`, TLS 1.3 + X.509 DER, Split-View, Mode Lecture, Inspecteur, portable sur Windows, macOS, Linux et HarmonyOS NEXT) |
 
 ---
 

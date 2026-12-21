@@ -305,7 +305,9 @@ Exécutez `chcp 65001` et `[Console]::OutputEncoding = [System.Text.Encoding]::U
 
 ## Nouveautés OrbitGlass 3.5 (Bureau Graphique & Zero-Trust)
 
-- **Dock à 6 raccourcis épinglés** : `Console` (`F1`), `Moniteur` (`F2`), `Fichiers` (`F3`) | `Éditeur` (`/etc/services.conf`), `Contrôle` (Centre de Contrôle), `Apps` (OrbitBundle/Wayland) avec infobulles au survol.
+- **Dock à 7 raccourcis épinglés** : `Console` (`F1`), `Moniteur` (`F2`), `Fichiers` (`F3`) | `Éditeur` (`/etc/services.conf`), `Contrôle` (Centre de Contrôle), `Apps` (OrbitBundle/Wayland), **`Oweb Glass` (`F4`, navigateur Zero-Trust)** avec infobulles au survol.
+- **OrbitDM (Démarrage Graphique Direct)** : sur `OrbitOne-Glass-LTS`, connexion graphique vitrée directe au boot après acceptation unique de l'EULA (configuration `root` en 2 étapes au premier démarrage, `Échap` pour revenir en Mode Console).
+- **Oweb Glass (`F4`)** : onglets (`Ctrl+T`), **Split-View (`Ctrl+\`)**, **Mode Lecture (`R`)**, **Inspecteur Zero-Trust (`I`)**, barre d'adresse (`Ctrl+L`), Score Zero-Trust en direct (`0–100 %`), LAN scopé (`LAN`), signets VFS (`*`), et éditions portables pour Windows, macOS, Linux et HarmonyOS ([OWEB_GLASS.md](OWEB_GLASS.md)).
 - **Flou OrbitGlass Mica & Snap Layouts** : flou séparable entier temps réel derrière la barre supérieure, le dock et le lanceur ; aimantage par glisser-déposer (gauche/droite/haut) avec *Snap Preview* translucide ou via `Alt+Flèches`.
 - **Orbit Spotlight (`F7`) & Switcher HUD (`F6` / `Ctrl+Tab`)** : recherche interactive d'applications au clavier et aperçu visuel des fenêtres du bureau actif (`W1..W4` via `Alt+1..4`).
 - **Quick Control Center & Menu Bureau** : clic sur `Réglages` pour ouvrir le popover rapide (Thème, Texte agrandi, Contraste, Mode `Float`/`BSP`/`Focus`, IPv4/Heap) ; clic droit sur le fond du bureau pour les actions rapides.

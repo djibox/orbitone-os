@@ -421,7 +421,12 @@ OrbitOne implements an OS-level isolation engine inspired by Linux containers:
   - Fuzzy completion popup + Ghost Text accepted with `Tab`, multi-line snippets (`fn`, `trait`, `def`, `@dataclass`, `class`, `record`, `async`, `Console.WriteLine`, etc.), live document symbol indexing, and real-time delimiter diagnostics.
   - Native French/English bilingual support via `leger -f` / `leger -e`, `leger --help -f|-e`, `leger --json [file] [-f|-e]`, and live `:lang fr|en` inside the editor.
 
-### 18. Zero-Trust Console Web Browser `Oweb v1.0`
+### 18. Zero-Trust Web Browser `Oweb` & `Oweb Glass`
+- **Oweb Glass (GUI — OrbitOne OS, macOS, Windows, Linux, HarmonyOS NEXT)**: Zero-Trust browser powered by `crates/oweb-core` (TLS 1.3 + X.509 DER, 8 tabs, Split-View `Ctrl+\`, Reader Mode `R`, Inspector `I`, VFS/local quarantine, zero JS/cookies/trackers by default).
+  - **On OrbitOne-Glass-LTS**: click the **Globe (`Oweb`)** icon in the Dock or press **`F4`**.
+  - **Desktop Downloads (`releases/oweb/`)**:
+    - **macOS**: [`OwebGlass-macOS.dmg`](releases/oweb/OwebGlass-macOS.dmg) ([`SHA256SUMS.txt`](releases/oweb/SHA256SUMS.txt)) — open the `.dmg` and drag **Oweb Glass** to *Applications*.
+    - **Windows & Linux**: built by the `Oweb Glass Cross-Platform Release` workflow (`oweb-glass-windows-x86_64.exe`, `oweb-glass-linux-x86_64`) and published in [`releases/oweb/`](releases/oweb/) (see [OWEB_GLASS.md](docs/OWEB_GLASS.md)).
 - **Obsidian/Glass TUI (`80x24`) & `#![no_std]` HTML Parser**: `oweb [url]` (alias `browse`) renders headings (`h1..h3`), paragraphs, bullets, quotes, code blocks, and numbered links `[1]..[N]` with keyboard navigation (`Tab`, `Enter`, `g` URL bar, `/` search, `b` back, `about:home`, `about:security`).
 - **Strict Zero-Trust Posture**: default **Anti-SSRF** guard (blocks loopback, link-local/metadata, and RFC1918 unless `--allow-lan`), **zero JavaScript**, **zero persistent cookies**, remote ANSI escape sanitization, and bounded limits (`256 KiB`, 5 redirects, 128 links).
 

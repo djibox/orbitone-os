@@ -429,12 +429,8 @@ OrbitOne implémente un moteur d'isolation de niveau système d'exploitation ins
   - Popup de complétion floue + texte fantôme (*Ghost Text*) accepté par `Tab`, snippets multi-lignes (`fn`, `trait`, `def`, `@dataclass`, `class`, `record`, `async`, `Console.WriteLine`, etc.), indexation live des symboles du document et diagnostics de délimiteurs temps réel.
   - Bilingue natif Français/Anglais via `leger -f` / `leger -e`, `leger --help -f|-e`, `leger --json [fichier] [-f|-e]` et `:lang fr|en` à chaud dans l'éditeur.
 
-### 18. Navigateur Web Zero-Trust `Oweb` & `Oweb Glass`
-- **Oweb Glass (Graphique — OrbitOne OS, macOS, Windows, Linux, HarmonyOS NEXT)** : navigateur Zero-Trust basé sur `crates/oweb-core` (TLS 1.3 + X.509 DER, 8 onglets, Split-View `Ctrl+\`, Mode Lecture `R`, Inspecteur `I`, quarantaine VFS/locale, zéro JS/cookies/traqueur par défaut).
-  - **Sur OrbitOne-Glass-LTS** : cliquez sur l’icône **Globe (`Oweb`)** dans le Dock ou appuyez sur **`F4`**.
-  - **Téléchargement Desktop (`releases/oweb/`)** :
-    - **macOS** : [`OwebGlass-macOS.dmg`](releases/oweb/OwebGlass-macOS.dmg) ([`SHA256SUMS.txt`](releases/oweb/SHA256SUMS.txt)) — ouvrez le `.dmg` et glissez **Oweb Glass** dans *Applications*.
-    - **Windows & Linux** : générés par le workflow `Oweb Glass Cross-Platform Release` (`oweb-glass-windows-x86_64.exe`, `oweb-glass-linux-x86_64`) et publiés dans [`releases/oweb/`](releases/oweb/) (voir [OWEB_GLASS.md](docs/OWEB_GLASS.md)).
+### 18. Navigateur Web Zero-Trust intégré `Oweb` & `Oweb Glass`
+- **Oweb Glass (OrbitOne-Glass-LTS)** : navigateur Zero-Trust natif basé sur `crates/oweb-core` (TLS 1.3 + X.509 DER, 8 onglets, Split-View `Ctrl+\`, Mode Lecture `R`, Inspecteur `I`, quarantaine VFS, zéro JS/cookies/traqueur par défaut). Lancez-le depuis l’icône **Globe (`Oweb`)** du Dock ou via **`F4`**.
 - **TUI Obsidian/Glass (`80x24`) & Parseur HTML `#![no_std]`** : `oweb [url]` (alias `browse`) affiche titres (`h1..h3`), paragraphes, listes, citations, blocs code et liens numérotés `[1]..[N]` avec navigation clavier (`Tab`, `Entrée`, `g` URL, `/` recherche, `b` retour, `about:home`, `about:security`).
 - **Posture Zero-Trust stricte** : garde **Anti-SSRF** activée par défaut (bloque loopback, link-local/metadata et RFC1918 sauf `--allow-lan`), **zéro JavaScript**, **zéro cookie persistant**, assainissement ANSI distant et limites bornées (`256 Kio`, 5 redirections, 128 liens).
 

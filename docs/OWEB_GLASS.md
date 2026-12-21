@@ -44,7 +44,7 @@ Le cœur du navigateur repose sur la crate `#![no_std]` partagée **`crates/oweb
 | OS Cible | Application / Pont | TLS & Quarantaine | Packaging |
 |---|---|---|---|
 | **OrbitOne OS** | Intégré (`src/gui/oweb_glass.rs`) | `tls.rs` + `/vfs/quarantine/oweb/` | `.img` / `.iso` / `.opk` |
-| **Windows** | `apps/oweb-desktop` (`winit` + `softbuffer`) | `rustls` + `%LOCALAPPDATA%\OwebGlass\Quarantine` | `oweb-glass-windows-x86_64.exe` (CI `windows-latest` → `releases/oweb/`) |
-| **macOS** | `apps/oweb-desktop` (`winit` + `softbuffer`) | `rustls` + `~/Library/Application Support/OwebGlass/Quarantine` | [`releases/oweb/OwebGlass-macOS.dmg`](../releases/oweb/OwebGlass-macOS.dmg) |
-| **Linux** | `apps/oweb-desktop` (`winit` + `softbuffer`) | `rustls` + `$XDG_DATA_HOME/oweb-glass/quarantine` | `oweb-glass-linux-x86_64` (CI `ubuntu-latest` → `releases/oweb/`) |
+| **Windows** | `apps/oweb-desktop` (`winit` + `softbuffer`) | `rustls` + `%LOCALAPPDATA%\OwebGlass\Quarantine` | Source (`apps/oweb-desktop`) |
+| **macOS** | `apps/oweb-desktop` (`winit` + `softbuffer`) | `rustls` + `~/Library/Application Support/OwebGlass/Quarantine` | Source (`apps/oweb-desktop`) |
+| **Linux** | `apps/oweb-desktop` (`winit` + `softbuffer`) | `rustls` + `$XDG_DATA_HOME/oweb-glass/quarantine` | Source (`apps/oweb-desktop`) |
 | **HarmonyOS NEXT** | `apps/oweb-ohos` (`cdylib` + `OH_NativeXComponent` + ArkTS `Index.ets`) | `rustls` / Pont NAPI + sandbox `filesDir/quarantine` | `.hap` (`aarch64-unknown-linux-ohos`) |

@@ -1269,5 +1269,5 @@ OrbitOne intègre un sous-système de Pseudo-Terminaux (PTY) conforme aux standa
 ### 16.2 Oweb Glass (Navigateur Zero-Trust multi-plateforme)
 - Basé sur la crate `#![no_std]` partagée **`crates/oweb-core`**, intégrée dans OrbitOne OS (`src/gui/oweb_glass.rs`) et portable sur **Windows, macOS, Linux** (`apps/oweb-desktop`) et **HarmonyOS NEXT** (`apps/oweb-ohos`).
 - **Sécurité par construction :** HTTPS-First, zéro JavaScript/cookies/traqueurs, Anti-SSRF IPv4+IPv6 (`::ffff:0:0/96` bloqué), `TlsClientSession` RFC 8446 + parseur X.509 ASN.1 DER, score Zero-Trust en direct (`0–100 %`), et quarantaine VFS `/vfs/quarantine/oweb/` (`0400`, SHA-256).
-- **Ergonomie OrbitGlass :** icône Dock (`F4`), onglets + Split-View (`Ctrl+\`), Mode Lecture (`R`), Inspecteur Zero-Trust (`I`), cockpits `about:home`, `about:zero-trust`, `about:lan`. Voir [OWEB_GLASS.md](OWEB_GLASS.md).
+- **Ergonomie OrbitGlass :** icône officielle **« L’Orbite O1 »** (Titane & Verre Fumé) dans le Dock (`F4`), onglets + Split-View (`Ctrl+\`), Mode Lecture (`R`), Inspecteur Zero-Trust (`I`), cockpits `about:home`, `about:zero-trust`, `about:lan`. Voir [OWEB_GLASS.md](OWEB_GLASS.md).
 

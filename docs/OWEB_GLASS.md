@@ -2,6 +2,13 @@
 
 > **Oweb Glass** porte l’identité et la philosophie Zero-Trust d’**OrbitOne OS** : rapide (< 1 ms), léger (2–8 Mo par onglet), **zéro JavaScript / zéro cookies / zéro traqueur par défaut**, et installable nativement sur **OrbitOne OS**, **Windows**, **macOS**, **Linux** et **HarmonyOS NEXT**.
 
+## Identité Visuelle Officielle — *L’Orbite O1 (Titane & Verre Fumé)*
+
+![Logo officiel Oweb Glass — L'Orbite O1](assets/oweb_logo_o1.png)
+
+- **Symbolique :** l’anneau orbital en titane satiné (**O**web / **O**rbitOne) entoure une sphère en verre fumé obsidienne dans laquelle est gravé au laser le **`1`** d’OrbitOne — un monogramme **« O1 »** sobre, intemporel et immédiatement reconnaissable face à Safari, Edge, Chrome et Firefox.
+- **Déclinaisons :** icône vectorielle 20×20 dans le Dock OrbitOne (`Icon::Globe` dans `src/gui/style.rs`), `AppIcon.icns` (macOS), `oweb_logo.png` (Windows/Linux), et `oweb_icon.png` (HarmonyOS `.hap`).
+
 ---
 
 ## 1. Architecture Unifiée (`crates/oweb-core`)

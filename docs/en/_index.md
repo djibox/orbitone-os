@@ -6,6 +6,8 @@
 
 ## Getting started
 
+- [Release notes for 1.3.0-alpha.1](RELEASE_NOTES.md)
+- [First session](MASTER_BOOK.md)
 - [User guide](USER_GUIDE.md)
 - [Test results and limits](QUALIFICATION_ORBITONE.md)
 - [USB media](USB_DEPLOYMENT_GUIDE.md)

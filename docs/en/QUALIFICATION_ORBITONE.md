@@ -1,8 +1,8 @@
 > [Français](../QUALIFICATION_ORBITONE.md) · **English**
 
-# Image verification · December 28, 2026
+# OrbitOne 1.3.0-alpha.1 · Image verification · December 28, 2026
 
-These results apply to the [four current files](../../releases/SHA256SUMS.txt). Both x86-64 editions were tested with QEMU, Q35, one virtual CPU, 1 GiB of memory and no network adapter.
+These results apply to the [four current files](../../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Both x86-64 editions were tested with QEMU, Q35, one virtual CPU, 1 GiB of memory and no network adapter.
 
 | Firmware | Medium | Glass | Server |
 | --- | --- | --- | --- |
@@ -12,7 +12,18 @@ These results apply to the [four current files](../../releases/SHA256SUMS.txt). 
 
 The serial log must show the expected active profile and `[boot] startup complete`. UEFI must also report `[uefi] GOP framebuffer`. A panic, fatal page fault, unexpected shutdown or timeout fails the test.
 
-The kernel supervisor reaches the license prompt. The default `/bin/init` entry is a text placeholder. The executable check refuses it. DHCP configuration is isolated. Network service availability was outside the scope of these tests.
+All six boots reached the license prompt. The serial logs show `[init] /bin/init ring3 exit=0`, then `[init] config applied=7 isolated=0 dhcp_server=false` before startup completes. The DHCP server stays off. These tests stop before sign-in and do not cover network services.
+
+## Verified files
+
+Each boot used a fresh VM with TCG and CPU model `max`. UEFI used OVMF with a separate copy of firmware variables for each run. Each ISO contains the same EFI loader and kernel in its EFI System Partition and ISO filesystem. The BIOS boot image matches the separate IMG outside the boot information table.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| OrbitOne-Glass-LTS.img | 8544768 | `8d4decab4186dd041361ce6d7ce17bbef912888687638b0cf5be8070f249c3e1` |
+| OrbitOne-Glass-LTS.iso | 34603008 | `725dc5565f78a34b2883eea776be13ce87307c2c5ab2cb8b5beb7aec7af53da1` |
+| OrbitOne-Server-LTS.img | 6865920 | `bb177d0a7e253b0aa9c4c429b74c0fec64cda8049b87dd27f0ee880093718bfc` |
+| OrbitOne-Server-LTS.iso | 31457280 | `07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1` |
 
 ## Before going further
 

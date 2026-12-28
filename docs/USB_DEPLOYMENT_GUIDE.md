@@ -2,13 +2,15 @@
 
 # Préparer un support USB de test
 
+Pour la [version 1.3.0-alpha.1](RELEASE_NOTES.md), utiliser une clé de test distincte. Conserver l’ancien support avec son propre manifeste.
+
 ## Choisir le bon fichier
 
 L’ISO hybride inclut le chargeur UEFI `EFI/BOOT/BOOTX64.EFI` et le noyau `EFI/ORBITONE/KERNEL.ELF`. L’image `.img` est une copie brute de l’amorce BIOS. Renommer une image ne change pas son mode de démarrage. Le suffixe `LTS` fait partie du nom de fichier.
 
 ## Vérifier le téléchargement
 
-Comparer le SHA-256 au [manifeste](../releases/SHA256SUMS.txt) de la même révision. Voir les [instructions de téléchargement](../README.md). Arrêter en cas d’écart.
+Comparer le SHA-256 au [manifeste](../releases/v1.3.0-alpha.1/SHA256SUMS.txt) de la même révision. Voir les [instructions de téléchargement](../README.md). Arrêter en cas d’écart.
 
 ## Écrire et contrôler
 

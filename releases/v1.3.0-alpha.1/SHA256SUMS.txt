@@ -1,0 +1,4 @@
+8d4decab4186dd041361ce6d7ce17bbef912888687638b0cf5be8070f249c3e1  OrbitOne-Glass-LTS.img
+725dc5565f78a34b2883eea776be13ce87307c2c5ab2cb8b5beb7aec7af53da1  OrbitOne-Glass-LTS.iso
+bb177d0a7e253b0aa9c4c429b74c0fec64cda8049b87dd27f0ee880093718bfc  OrbitOne-Server-LTS.img
+07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1  OrbitOne-Server-LTS.iso

@@ -2,7 +2,7 @@
 
 # Fiche de recette sur poste de test
 
-28 décembre 2026 · OrbitOne OS · Évaluation technique
+28 décembre 2026 · OrbitOne OS 1.3.0-alpha.1 · Évaluation technique
 
 ## Avant la séance
 

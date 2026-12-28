@@ -2,7 +2,7 @@
 
 # OrbitOne — Authentification Obligatoire, Politique de Mots de Passe & Commande `jambar`
 
-Vérifier séparément `sudo -l`, le refus sans règle applicable, l’authentification demandée après attribution du rôle opérateur et la révocation par `sudo -k`. Le scénario BIOS exige une trace `SUDO_EXEC` dans `/var/log/auth.log` après autorisation. Seul un administrateur doit consulter ces journaux.
+Dans OrbitOne OS 1.3.0-alpha.1, vérifiez la disposition du clavier avant de saisir un secret. Entrez les mots de passe uniquement dans les champs masqués.
 
 [Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
 
@@ -78,42 +78,9 @@ l'UTF-8, avec le rendu fourni par le terminal hôte. Les largeurs de colonnes
 sont calculées à partir de la base Unicode, avec caractères combinants de
 largeur nulle et caractères larges de deux colonnes.
 
-#### Configuration de la console hôte & Dépannage encodage (Mojibake Windows)
+#### Console série sous Windows
 
-Le noyau OrbitOne transmet tous ses flux série (bannières, boîtes d'encadrement, puces et invites) directement en flux d'octets UTF-8. Si le terminal hôte décode ces octets avec une page de code OEM DOS (CP437 ou CP850 par défaut sous Windows), un phénomène de *mojibake* apparaît :
-
-| Caractère émis par OrbitOne | Octets UTF-8 | Rendu corrompu (CP437) |
-| :--- | :--- | :--- |
-| `é` (ex. *Sécurisé*, *opérationnel*) | `0xC3 0xA9` | `├` |
-| `è` (ex. *Système*, *accès*) | `0xC3 0xA8` | `├¿` |
-| `à` (ex. *mis à jour*) | `0xC3 0xA0` | `├á` |
-| `─` (bordure horizontale) | `0xE2 0x94 0x80` | `ΓöÇ` |
-| `│` (bordure verticale) | `0xE2 0x94 0x82` | `Γöé` |
-| `╭` / `╰` (coins arrondis) | `0xE2 0x95 0xAD` / `0xAF` | `Γò¡` / `Γò░` |
-| `█` (bloc logo) | `0xE2 0x96 0x88` | `Γûê` |
-| `·` (séparateur médian) | `0xC2 0xB7` | `┬╖` |
-| `` / `Oui` / `` (symboles) | 3 ou 4 octets UTF-8 | `Γ£ª` / `Γ£ö` / `Γî¿` |
-
-**Correction sous Windows (PowerShell 5.1 / 7+) :**
-
-1. **Session ponctuelle :** Avant de démarrer QEMU, passez la console en UTF-8 :
-   ```powershell
-   chcp 65001
-   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
-   $OutputEncoding           = [System.Text.Encoding]::UTF8
-   ```
-
-2. **Automatisation permanente dans le profil PowerShell :**
-   Ouvrez ou créez le profil utilisateur (`notepad $PROFILE`) et ajoutez :
-   ```powershell
-   $OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
-   chcp 65001 > $null
-   ```
-
-3. **Environnement de terminal recommandé :** Utilisez **Windows Terminal** (standard sur Windows 11) avec une police prenant en charge les cadres et symboles Unicode complets (*Cascadia Code*, *JetBrains Mono*, *Consolas* ou une *Nerd Font*). Évitez l'ancienne console hôte `conhost.exe` avec police raster bitmap.
+Si les accents ou les bordures sont illisibles, sélectionnez UTF-8 dans le terminal hôte avant de lancer la machine virtuelle. Vérifiez avec un texte public puis choisissez une police couvrant les caractères voulus. Le mode texte VGA conserve ses propres limites.
 
 ### Mémorisation
 
@@ -183,66 +150,24 @@ La mise en forme arabe/hébraïque, le rendu bidirectionnel, les graphèmes comp
 et les séquences d'emoji ne sont pas intégralement gérés. L'éditeur efface des
 scalaires Unicode, pas des graphèmes complets.
 
-### Bluetooth : non implémenté
+### Bluetooth
 
-Le dépôt ne contient pas encore de pile Bluetooth HCI, L2CAP, SDP/GATT ni de
-mécanisme d'appairage et de chiffrement HID/HOGP. Le transport USB HID ne remplace
-pas cette pile radio. Aucun adaptateur/clavier Bluetooth n'étant disponible pour
-cette intervention, aucune connexion radio n'est validée. Il ne faut donc pas
-présenter Bluetooth comme opérationnel. Un récepteur qui expose déjà un clavier
-USB HID utilise le chemin USB ; cela ne constitue pas un support Bluetooth natif.
+La connexion Bluetooth native reste indisponible. Un récepteur qui expose un clavier USB HID utilise le pilote USB.
 
-## 1. Authentification obligatoire au démarrage
+## Première connexion
 
-Depuis cette version, **toute session interactive sous OrbitOne démarre verrouillée** (`[LOCKED: login required]`). Aucune commande d'administration ou d'accès aux données ne peut être exécutée avant l'authentification par `login <utilisateur> <mot_de_passe>`.
+1. Utilisez un support de test. Lisez la licence affichée. Une fois acceptée, Glass peut présenter une connexion graphique. Server présente la console.
+2. Pour une toute première configuration, entrez `root` dans le champ utilisateur. À la première invite de mot de passe, validez le champ vide pour accéder à la création du secret. Aucun mot de passe par défaut n’est fourni.
+3. Choisissez un mot de passe unique, puis confirmez-le. Pour un compte déjà configuré, entrez le mot de passe existant à l’invite masquée. Pour changer votre secret, utilisez `passwd`. Quittez la session avec `logout`.
+4. Vérifiez la [persistance](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md) avant d’éteindre la machine. En l’absence de stockage persistant, la configuration peut être perdue. Si un disque connu affiche `persistence locked`, conservez le support intact avant toute tentative de récupération.
 
-- Seules les commandes minimales de connexion/diagnostic (`login`, `help`, `clear`, `status`, `shutdown`, `reboot`) sont accessibles avant ouverture de session.
-- Pour fermer et reverrouiller une session : `logout`.
+## Politique de mot de passe
 
----
+Choisissez au moins **12 caractères** comprenant une majuscule, une minuscule, un chiffre ASCII et un signe de ponctuation ASCII. Le nom du compte ne doit pas apparaître dans le secret. La durée de validité par défaut est de 90 jours. Cinq échecs d’authentification entraînent un verrouillage. Vérifiez la disposition du clavier avant de réessayer.
 
-## 2. Compte administrateur provisionné à l'installation
+## Élévation avec `jambar`
 
-Lors de l'installation bare-metal (`install target`) ou à l'initialisation système, le compte administrateur (`UID 0`) est provisionné avec :
-
-- **Utilisateur** : `root`
-- **Mot de passe initial** : aucun secret par défaut n'est intégré à l'image.
-- **Configuration au premier démarrage** : saisir `root`, valider le champ mot de passe vide, puis choisir et confirmer un mot de passe conforme à la politique ci-dessous. Le compte reste verrouillé jusqu'à cette étape.
-- **Persistance automatique sur partition Ext2 installée** : après `install target 0 --confirm --force`, tout changement de mot de passe (`passwd` ou premier login) est immédiatement écrit sur la partition GPT Root Ext2 (`/home/root/.auth_state`, `/etc/shadow`, `/etc/passwd`) et rechargé automatiquement à chaque démarrage. Les redémarrages suivants affichent directement l'écran d'utilisateur connu (`Login direct`) sans rejouer le premier démarrage.
-
----
-
-## 3. Politique de mots de passe (Complexité, Longueur & Expiration)
-
-Tout nouveau mot de passe (`useradd`, `passwd`) doit respecter les règles suivantes :
-
-| Critère | Valeur / Règle |
-| :--- | :--- |
-| **Longueur minimale** | **12 caractères** (`PASSWORD_MIN_LENGTH = 12`) |
-| **Complexité** | Au moins **1 majuscule**, **1 minuscule**, **1 chiffre** et **1 caractère spécial** |
-| **Interdiction triviale** | Ne doit pas contenir le nom d'utilisateur |
-| **Expiration** | **90 jours** par défaut (`DEFAULT_PASSWORD_MAX_AGE_DAYS = 90`), renouvellement forcé à l'échéance |
-| **Anti-bruteforce** | Verrouillage automatique (`faillock`) après **5 échecs** (`MAX_FAILED_ATTEMPTS = 5`) |
-
----
-
-## 4. Élévation de privilèges avec `jambar` (équivalent de `sudo`)
-
-Sous OrbitOne, les commandes nécessitant les privilèges `root` (`UID 0`) — comme `install`, `useradd`, `userdel`, `usermod`, `groupadd`, `fdisk`, `fsck`, `mount`, `umount`, `firewall`, `route` ou `share peer ...` — doivent être précédées de **`jambar`** lorsqu'on utilise un compte standard :
-
-```sh
-# Exécuter une commande avec privilèges administrateur
-jambar share peer allow 10.0.2.2 rw
-
-# Lister les droits jambar actifs et l'état du jeton
-jambar -l
-
-# Révoquer le jeton d'élévation temporaire
-jambar -k
-```
-
-- Lorsqu'une règle autorise la commande avec authentification, OrbitOne affiche une invite `[sudo]` et demande le mot de passe `root` après Entrée. La saisie est masquée, limitée à trois essais et n'est pas ajoutée à la ligne de commande.
-- Le mot de passe valide ouvre un jeton temporaire ; `jambar -k` le révoque immédiatement.
-- La politique d'autorisation est stockée dans `/etc/jambarers` (et `/etc/sudoers` pour compatibilité).
-- Un jeton temporaire évite de ressaisir le mot de passe pendant la fenêtre `SUDO_TICKET_TTL_TICKS`.
-- Toutes les exécutions `jambar` sont journalisées dans le log d'audit (`/var/log/auth.log`).
+- Consultez les règles et l’état du jeton avec `jambar -l`. Si aucune règle ne couvre la commande, son exécution est refusée.
+- Pour une commande autorisée, faites précéder son nom de `jambar`. Si une authentification est requise, l’invite masquée demande le mot de passe de root. Ne partagez jamais ce secret et n’inscrivez aucun mot de passe dans la commande.
+- Révoquez le jeton temporaire avec `jambar -k`, puis vérifiez son état avec `jambar -l`.
+- Les administrateurs peuvent vérifier les événements d’autorisation et de refus dans `/var/log/auth.log`. Les commandes peuvent y apparaître avec leurs arguments.

@@ -17,10 +17,22 @@ The kernel probes available devices by driver. A signature indicates a recognize
 
 Snapshot slots store system state. The two roots of an `--ab` installation select the kernel and root for the next boot. A snapshot cannot replace an external backup or automatic recovery to a working root.
 
+## Monitoring data on 1.3.0-alpha.1
+
+On x86-64, run `storage watch --json`. Check `current` and `snapshot` for the active target and last snapshot state. Monitoring responds to system events. When `machine_key` is `false`, the seal uses a built-in compatibility key. Verify the origin of the disk independently. A complete older image could still be replayed.
+
+Unplugging and reconnecting a USB device gives it a new session identity even on the same port. If the target changes, suspend writes, inspect an offline copy and reboot with only the intended medium attached. Automatic mounting of removable media is off by default. Snapshot volume selection is independent of that setting.
+
+A valid copy can be used when the other slot is empty or its checksum fails. Read errors, an invalid seal or ambiguous sequence numbers can block restoration. **If boot reports `persistence locked`, preserve a complete disk copy and restore a verified backup from a trusted environment.** New root password setup is blocked in this state.
+
+Jobs saved with `crontab save` stay inactive after reboot. Root can review them with `crontab saved` and load them into an empty table with `crontab load`.
+
+The [Glass vault](ORBIT_WORKSPACE.md) protects office documents saved after activation and their history. Protect exported copies and older plaintext snapshots separately.
+
 ## Recovering an old image
 
 1. Keep a full read-only copy. Unmarked images may still contain valid data that the new detector cannot see.
 2. Never force detection by writing sector zero. Examine the copy with the version that created it and verify an external backup.
 3. Prepare separate media, restore verified files and check permissions across two boots. Automated migration remains unqualified.
 
-The BIOS [qualification tests](QUALIFICATION_ORBITONE.md) check refusal to write and recovery from a normal shutdown. They do not exercise power loss. Data stays unencrypted and the installer refuses `--encrypt`.
+The [BIOS tests](QUALIFICATION_ORBITONE.md) cover write refusal, normal shutdown, a simulated interruption and virtual USB replacement. Recovery from actual power loss still needs testing. Data remains unencrypted and the installer refuses `--encrypt`.

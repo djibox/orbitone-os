@@ -2,13 +2,15 @@
 
 # Prepare test USB media
 
+For [1.3.0-alpha.1](RELEASE_NOTES.md), use a separate test drive. Keep the old medium and its own checksum file together.
+
 ## Choose the right file
 
 The hybrid ISO contains the UEFI loader `EFI/BOOT/BOOTX64.EFI` and the kernel `EFI/ORBITONE/KERNEL.ELF`. The `.img` is a raw copy of the BIOS boot image. Renaming an image cannot change its boot mode. `LTS` is part of the filename.
 
 ## Verify the download
 
-Compare the SHA-256 digest with the [manifest](../../releases/SHA256SUMS.txt) from the same revision. See [download instructions](../../README.en.md). Stop on a mismatch.
+Compare the SHA-256 digest with the [manifest](../../releases/v1.3.0-alpha.1/SHA256SUMS.txt) from the same revision. See [download instructions](../../README.en.md). Stop on a mismatch.
 
 ## Write and verify
 

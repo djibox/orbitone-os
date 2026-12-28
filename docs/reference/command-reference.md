@@ -4,6 +4,8 @@
 
 The `commands` catalog has 209 entries including aliases. Use `explain config -e` for English help and `explain config -f` for French. Press Space for the next page, Enter for a line or `q` to exit. The example syntax below identifies a command. Review the full help before running operations that write data or change access.
 
+Version `1.3.0-alpha.1` · [Network services and diagnostics](../en/ADMIN_MASTERBOOK_NETWORK_SERVICES.md)
+
 ## Operational checks
 
 - Inspect `profile status` and `hardware qa` before testing drivers. Glass and Server have different graphics behavior.
@@ -40,24 +42,24 @@ The `commands` catalog has 209 entries including aliases. Use `explain config -e
 | `clear` | `clear` | Clear the terminal screen and reset cursor position. |
 | `cn` | `cn <name>` | Host name, alias for chostname |
 | `commands` | `commands` | List all available commands recognized by the shell. |
-| `config` | `config check` | Validate declarative configuration |
+| `config` | `config status --json`, `config check [file]`, `config apply [file]` | Validate before applying as root. |
 | `container` | `container [list \| create \| start \| stop \| rm \| inspect \| test] [--json]` | Manage lightweight containers isolated by kernel namespaces (PID, Mount, Net). |
 | `cp` | `cp [-r] <source> <destination>` | Copy files or directories. |
 | `cpu` | `cpu` | Inspect CPU identification and capabilities. |
 | `crc32` | `crc32 <path...>` | Compute 32-bit CRC checksums for one or more files. |
-| `crontab` | `crontab [list\|add <spec>\|clear]` | List or manage scheduled cron jobs. |
+| `crontab` | `crontab status [--json]`, `list`, `add "m h dom mon dow" "action"`, `rm <id>`, `save`, `saved`, `load` | Up to 32 UTC jobs. Listing and changes require root. Manual loading. |
 | `cryptfs` | `cryptfs status --json` | Local diagnostics, Data remains unencrypted |
 | `cut` | `cut -d <delim> -f <fields> <path>` | Remove sections from each line of files by delimiter and field list. |
 | `date` | `date [-u] [-I\|--iso-8601] [-R\|--rfc-email] [+FORMAT] [--json]` | Print the system date and time from the CMOS Real-Time Clock (RTC). |
 | `devices` | `devices [list]` | Manage OrbitGuard Zero-Trust Hardware authorization for external devices (USB, CD/DVD, external disks, HID). |
 | `df` | `df [-h] [--json]` | Report filesystem disk space and inode usage. |
-| `dhcp` | `dhcp` | DHCP client control to discover, renew, or release dynamic IP leases. |
-| `dhcpd` | `dhcpd [status\|start\|stop\|leases]` | Control and inspect the built-in DHCP server. |
+| `dhcp` | `dhcp status`, `discover`, `renew`, `release` | Client on eth0. Release clears the local lease. |
+| `dhcpd` | `dhcpd status [--json]`, `start eth0`, `leases`, `stop`, `test` | Experimental server on an isolated segment without another DHCP server. |
 | `diagnose` | `diagnose` | Run aggregated diagnostics across subsystems. |
 | `diff` | `diff [-u] [-q] <path1> <path2>` | Compare files line by line in unified format. |
 | `dig` | `dig <domain> [A\|AAAA\|PTR\|TXT] [--json]` | DNS lookup utility for querying DNS name servers. |
 | `disk` | `disk` | Inspect and drive the persistent snapshot on the data disk. |
-| `dmesg` | `dmesg [-T] [-l <level>] [-c] [--tail <N>] [--json]` | Print or control the kernel boot and syslog ring buffer. |
+| `dmesg` | `dmesg [-T] [-l <level>] [-c] [--tail <N>] [--json]` | Root only. Clearing retains the formatted archive. |
 | `dns` | `dns [status \| resolve <domain> [A\|AAAA] \| set <ip> \| cache [--clear] \| flush \| test] [--json]` | RFC 1035/3596 Domain Name System resolver, nameserver manager, and in-memory cache. |
 | `drives` | `drives [--json]` | List detected physical and virtual storage drives. |
 | `du` | `du [-s] [-h] [--json] [path]` | Estimate file and directory space usage. |
@@ -91,15 +93,15 @@ The `commands` catalog has 209 entries including aliases. Use `explain config -e
 | `history` | `history` | Display recent commands kept in shell history. |
 | `host` | `host <domain> [A\|AAAA\|PTR\|TXT] [--json]` | DNS lookup utility for resolving domain names to IPv4/IPv6 addresses. |
 | `hostname` | `hostname` | Show or set the system hostname. |
-| `httpd` | `httpd test` | Embedded server and local route checks |
-| `hwclock` | `hwclock [show\|sync]` | Read or synchronize the hardware RTC clock. |
+| `httpd` | `httpd status [--json]`, `httpd test` | Embedded server and local checks. |
+| `hwclock` | `hwclock --json`, `hwclock --set "YYYY-MM-DD HH:MM:SS"` | Public reading. Setting the RTC and syncing NTP require root. |
 | `id` | `id [-u\|-g\|-G\|-n] [--json] [user]` | Print real and effective user and group IDs and RBAC roles. |
 | `ifconfig` | `ifconfig` | Configure or display network interface parameters (UNIX standard). |
 | `info` | `info` | Show consolidated kernel info and counters. |
 | `install` | `install list --json` | Inspect a target before installation |
 | `installer` | `installer list` | Alias for install |
 | `ip` | `ip addr [show]` | Linux-style network configuration tool for addresses, links, routes, and neighbors. |
-| `iptables` | `iptables [list\|allow <port>\|block <port>\|flush]` | Inspect and manage packet filter firewall rules. |
+| `iptables` | `iptables -L [chain] [-v] [--json]`, `iptables -D <chain> <num>` | Inspect rules before deleting one by number. |
 | `jambar` | `jambar <command> [args...]` | Execute an administrative command with root (UID 0) privileges. |
 | `jobs` | `jobs [-l\|--json]` | List active and background shell jobs. |
 | `keyboard` | `keyboard` | Inspect keyboard interrupt and decode statistics. |
@@ -111,7 +113,7 @@ The `commands` catalog has 209 entries including aliases. Use `explain config -e
 | `less` | `less <file>` | Inspect a text file with interactive paging. |
 | `license` | `license` | Read the license |
 | `ln` | `ln [-s] <target> <link_name>` | Create hard or symbolic links between files. |
-| `logger` | `logger <message>` | Write a structured message to the system log. |
+| `logger` | `logger [-p facility.severity] [-t tag] <message>` | Non-root messages use the user facility and UID prefix. |
 | `login` | `login [username]` | Authenticate and start a new user session. |
 | `logout` | `logout` | Close the active session and lock the shell until next login. |
 | `logs` | `logs` | Control background heartbeat logs on serial output. |
@@ -164,11 +166,11 @@ The `commands` catalog has 209 entries including aliases. Use `explain config -e
 | `roles` | `roles list` | Manage capability-based roles and account assignments. |
 | `route` | `route` | Display kernel IPv4 routing table. |
 | `selftest` | `selftest` | Execute built-in self-test suite. |
-| `service` | `service status --json` | Report supervised processes |
+| `service` | `service status --json`, `service start <name>`, `service stop <name>` | Manual x86-64 diagnostics as root with dns (UDP 10053), httpd (TCP 18080) and sshd (TCP 10022). |
 | `setquota` | `setquota [-u\|-g] <id> <bsoft> <bhard> <isoft> <ihard>` | Set user or group disk and inode quota limits. |
 | `sha256sum` | `sha256sum <file>` | SHA-256 digest |
 | `sha512sum` | `sha512sum <file>` | SHA-512 digest |
-| `share` | `share [list\|add <path>\|remove <path>]` | Manage network file shares and exported directories. |
+| `share` | `share list [--json]`, `share add <path> [name] [ro]`, `share rm <name>`, `share peer list` | Check share and peer permissions separately. |
 | `shm` | `shm [list\|selftest]` | Inspect or manage POSIX shared memory segments. |
 | `shutdown` | `shutdown` | Save runtime state and power off system. |
 | `sigmask` | `sigmask [status\|selftest]` | Inspect or test per-task signal masks. |
@@ -176,18 +178,18 @@ The `commands` catalog has 209 entries including aliases. Use `explain config -e
 | `sound` | `sound [status [--json] \| beep [freq] [ms] \| play <boot\|alert\|success> \| mute \| pci]` | Hardware audio synthesis via PC Speaker and PCI audio probing. |
 | `source` | `source <script_path>` | Execute commands from a script file in the current shell context. |
 | `ss` | `ss [-t] [-u] [-l] [-a] [-n] [-p] [--json]` | Utility to investigate TCP/UDP sockets and listening network daemons. |
-| `sshd` | `sshd [status\|start\|stop\|port <n>]` | Control and inspect the built-in SSH server daemon. |
+| `sshd` | `sshd status [--json]`, `sessions`, `start`, `stop`, `test` | SSH-2 identification only on TCP 10022. Port 22 closed, remote login disabled. |
 | `stat` | `stat <path>` | Show comprehensive metadata about a file or directory. |
 | `status` | `status` | Print runtime status summary. |
-| `storage` | `storage [status\|inventory\|devices\|hotplug\|mount\|umount\|rescan\|automount\|test] [--json]` | Removable mass storage hotplug manager, USB mass storage discovery, and auto-mount engine. |
+| `storage` | `storage status [--json]`, `storage watch [--json]`, `storage inventory`, `storage hotplug` | A/B diagnostics with watch. Automount defaults to off. Changes require root. |
 | `stress` | `stress [cpu\|mem\|all]` | Run CPU, memory, and scheduler stress benchmarks. |
 | `su` | `su [username]` | Switch active user identity in the shell. |
-| `swap` | `swap [status\|on\|off]` | Inspect or configure virtual memory swap space. |
+| `swap` | `swap status [--json]`, `swap watch [--json]`, `swap test [--json]`, `swap on ram`, `swap off` | In-memory compression starts disabled. Tests and changes require root. Cannot stop while pages remain compressed. |
 | `sysbench` | `sysbench [cpu \| memory \| vfs \| all]` | System synthetic benchmarking suite for CPU, RAM throughput, and VFS I/O. |
 | `sysctl` | `sysctl [-a \| <key> \| -w <key>=<value>] [--json]` | Configure and inspect kernel parameters at runtime. |
 | `sysfuzz` | `sysfuzz [run]` | Run bounded syscall fuzzing checks. |
 | `sysinfo` | `sysinfo` | Show broader system status summary. |
-| `syslog` | `syslog [tail\|clear\|--json]` | Display kernel and daemon system log entries. |
+| `syslog` | `syslog status [--json]`, `syslog tail [N] [--rfc5424]` | Public counters. Only root can read events, including through journalctl. |
 | `tail` | `tail [-n <lines>] <path>` | Display last lines of a file. |
 | `task` | `task` | Inspect and drive the preemptive kernel thread scheduler. |
 | `tasks` | `tasks` | Display scheduler task list and counters. |
@@ -222,6 +224,6 @@ The `commands` catalog has 209 entries including aliases. Use `explain config -e
 | `who` | `who [--json]` | Display active user sessions and pending LAN connection requests. |
 | `wifi` | `wifi status` | Controller and received beacons. Hardware association is unqualified |
 | `wlan` | `wlan status [--json]` | Wireless Local Area Network (WLAN) interface and 802.11 station manager. |
-| `wm` | `wm [status \| start [res] \| stop \| list \| move <id> <x> <y> \| focus <id> \| min <id> \| max <id> \| mouse <x> <y> [-c] \| demo \| test] [--json]` | Interactive Window Manager with drag-and-drop, USB xHCI mouse, and VirtIO-GPU 2D acceleration. |
+| `wm` | `wm status`, `wm probe [--json]`, `wm start [res]`, `wm stop`, `wm list` | Glass window controls. Root can use probe to check tiling with three off-screen windows. |
 | `write` | `write <path> <content>` | Write text content to a file path. |
 | `xxd` | `xxd <file>` | Display a hexadecimal and ASCII dump of a file. |

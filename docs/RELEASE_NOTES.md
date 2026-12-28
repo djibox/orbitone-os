@@ -1,0 +1,32 @@
+**Français** · [English](en/RELEASE_NOTES.md)
+
+# OrbitOne OS 1.3.0-alpha.1
+
+28 décembre 2026 · x86-64 · [Images et empreintes de cette version](../releases/v1.3.0-alpha.1/) · [Résultats des essais](QUALIFICATION_ORBITONE.md)
+
+## Choisir son édition
+
+**Glass** propose le bureau et la suite bureautique. **Server** démarre en console. Commencez dans une machine virtuelle isolée, sans disque de production. Choisissez l’ISO pour UEFI ou l’IMG pour le BIOS. Le suffixe LTS est conservé dans les noms de fichiers. Cette alpha est réservée à l’évaluation.
+
+## À essayer dans Glass
+
+Ouvrez le lanceur avec **F7**, saisissez le nom de l’application et validez. Enregistrez avec **Ctrl+S** et retrouvez le fichier avec **F3**. Le [guide du bureau](ORBIT_WORKSPACE.md) détaille les raccourcis et les limites.
+
+| Application | Essai avec des données fictives | À vérifier |
+| --- | --- | --- |
+| OText | Créer deux sections, insérer un saut de page et afficher le sommaire | Relire les modifications et comparer la pagination du PDF |
+| OTab | Calculer un total entre deux feuilles et regrouper des lignes | Comparer les résultats dans le classeur natif. Les formules exportées en XLSX restent du texte |
+| OPrez | Ajouter des notes puis faire apparaître les éléments progressivement | Relire la présentation exportée avant diffusion |
+| OMail | Créer un brouillon, planifier un rendez-vous et consulter l’agenda | Vérifier les horaires du fichier ICS. L’application intégrée travaille hors ligne |
+
+Les exports PDF, Office et ICS sont en clair, même si le document de travail est dans le coffre. Un brouillon EML peut contenir des destinataires en copie cachée. Gardez les originaux et contrôlez les copies avant partage. Les échanges avec d’autres suites peuvent modifier la présentation.
+
+## Démarrage et accès
+
+Le programme d’initialisation s’exécute avec des droits limités avant l’application de la configuration. Le serveur DHCP reste désactivé au démarrage. Le port TCP 22 est fermé. Le diagnostic SSH ne permet aucune connexion distante. Voir le [guide des services](services-configuration-guide.md).
+
+## Depuis une version antérieure
+
+Conservez le support d’origine et son empreinte. Vérifiez la restauration d’une sauvegarde hors ligne, puis démarrez la nouvelle version sur un support séparé. Relevez `version`, `profile status` et `hardware qa`. Testez la persistance d’un fichier fictif avant de transférer des données. La migration sur place reste à qualifier.
+
+**L’[installation](OrbitOne-Procedure-Installation-BareMetal.md) efface le disque cible et laisse Data en clair.** Les [six démarrages virtuels](QUALIFICATION_ORBITONE.md) ne couvrent pas une installation sur PC physique.

@@ -6,6 +6,7 @@ Start on a test PC. Keep the first error, boot mode, model and media digest. Avo
 
 | Observation | Check | Action |
 | --- | --- | --- |
+| Startup stops before the license prompt | Check the first error and the [expected startup log](QUALIFICATION_ORBITONE.md) | If the log shows a refused init program, check the image checksum and boot order. Keep the disk intact. |
 | USB drive missing from the UEFI menu | Check the digest and source file | Prepare the hybrid ISO with the [USB guide](USB_DEPLOYMENT_GUIDE.md). The raw BIOS file is distinct. |
 | Loader starts without a kernel | Check `EFI/ORBITONE/KERNEL.ELF` and `EFI/BOOT/BOOTX64.EFI` | Download the complete ISO and verify its digest. |
 | Installer reports an incomplete kernel | Check for BIOS boot | Boot complete UEFI media. Do not force a write. |

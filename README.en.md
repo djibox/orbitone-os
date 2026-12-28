@@ -2,9 +2,11 @@
 
 # OrbitOne OS
 
-**x86-64 test images · December 28, 2026 · Kernel 1.2.0**
+**x86-64 test images · December 28, 2026 · Kernel 1.3.0-alpha.1**
 
 Choose Glass for the [desktop](docs/en/ORBIT_WORKSPACE.md) or Server for a console. Start in an isolated virtual machine. These builds are for evaluation. The LTS filename does not imply production qualification.
+
+[Release notes](docs/en/RELEASE_NOTES.md) · [Versioned images](releases/v1.3.0-alpha.1/) · [First session](docs/en/MASTER_BOOK.md)
 
 | Edition | ISO · UEFI | IMG · BIOS |
 | --- | --- | --- |

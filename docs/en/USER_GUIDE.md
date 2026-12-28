@@ -2,49 +2,15 @@
 
 # OrbitOne OS — User Guide, Getting Started & Learning Path
 
-For a first trial sign in with a test account, then run `version`, `profile status`, `commands` and `hardware qa`. Press `q` to exit the pager. The catalog contains 209 entries including aliases. The desktop requires Glass and a compatible display. Blank disks do not automatically store session data.
+For a first trial of version 1.3.0-alpha.1, sign in with a test account, then run `version`, `profile status`, `commands` and `hardware qa`. Press `q` to exit the pager. The catalog contains 209 entries including aliases. The desktop requires Glass and a compatible display. Blank disks do not automatically store session data.
 
 [Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
 
-> [!TIP]
-> **Who is this guide for?**
-> Whether you are an **operating systems student**, a **Linux/macOS administrator**, a **security engineer**, or simply **curious**, this guide is designed to walk you through step by step, without unnecessary jargon, with examples you can copy and paste directly into the OrbitOne terminal.
+## 1. Boot from test media
 
----
+Back up your data and disconnect unrelated disks. Check the image checksum before use. Choose the ISO for UEFI or the IMG for legacy BIOS on x86-64. Installation repartitions the target disk and Data remains unencrypted. Review the [installation checklist](OrbitOne-Procedure-Installation-BareMetal-Client.md) before writing anything.
 
-## Learning Path Table of Contents
-
-1. [Understanding OrbitOne Boot (Obsidian Harmony Boot)](#1-understanding-orbitone-boot-obsidian-harmony-boot)
-2. [First Login, Keyboard & `jambar` Privilege Elevation](#2-first-login-keyboard--jambar-privilege-elevation)
-3. [Mastering OrbitSense: Smart `Tab` Auto-Completion](#3-mastering-orbitsense-smart-tab-auto-completion)
-4. [The 5-Step Journey: From Beginner to Senior Administrator](#4-the-5-step-journey-from-beginner-to-senior-administrator)
-   - [Step 1 — Exploring Your Machine & Getting Help](#step-1--exploring-your-machine--getting-help)
-   - [Step 2 — Navigating and Manipulating Files Safely](#step-2--navigating-and-manipulating-files-safely)
-   - [Step 3 — Inspecting Processes, Memory, and Hardware](#step-3--inspecting-processes-memory-and-hardware)
-   - [Step 4 — Administering the Network with `/etc/services.conf` & Zero-Trust LAN](#step-4--administering-the-network-with-etcservicesconf--zero-trust-lan)
-   - [Step 5 — Launching the Orbit Workspace GUI & Coding in C / ASM](#step-5--launching-the-orbit-workspace-gui--coding-in-c--asm)
-5. [Visual Cheat Sheet: The 30 Essential Commands](#5-visual-cheat-sheet-the-30-essential-commands)
-6. [Frequently Asked Questions (FAQ) & Quick Troubleshooting](#6-frequently-asked-questions-faq--quick-troubleshooting)
-
----
-
-## 1. Understanding OrbitOne Boot (Obsidian Harmony Boot)
-
-Unlike Linux, which dumps hundreds of raw technical lines onto the screen during boot, or Windows/macOS, which completely hide system state behind a silent logo, OrbitOne offers the **Obsidian Harmony Boot** experience:
-
-```mermaid
-flowchart LR
-    S1["Step 1/6\nx86-64 Boot\nGDT • IDT • TSS • IST"] --> S2["Step 2/6\nMemory & Paging\n4-Level • W^X • Heap"]
-    S2 --> S3["Step 3/6\nHardware & PCI Bus\nAHCI • NVMe • xHCI • HDA"]
-    S3 --> S4["Step 4/6\nStorage & VFS\nExt2 • FAT32 • CryptFS"]
-    S4 --> S5["Step 5/6\nNetwork Stack & Services\ne1000 • TCP/IPv6 • DNS/SMB"]
-    S5 --> S6["Step 6/6\nSystem Ready\nLogin Portal & Keyboard"]
-```
-
-- **On your local screen (VGA 80×25)**: You see a centered dashboard with the 3D OrbitOne logo, a **6-milestone progress bar** (`████... 100%`), and validation badges per subsystem (`[] CPU & GDT`, `[] Memory W^X`, `[] PCI Bus & Storage`, `[] VFS & Security`, `[] Network Stack`, `[] Services & Shell`).
-- **In the kernel log (`dmesg`)**: No technical trace is lost! As soon as you are logged in, simply type `dmesg` (or `dmesg -T` with timestamps, or `bootlog`) to inspect every hardware detail of the boot process.
-
----
+Review the license at startup. After acceptance, Glass may present a graphical sign-in on compatible displays. Server shows a console. Once signed in, use `dmesg` to inspect boot diagnostics. If boot stops before sign-in, read the [troubleshooting guide](BOOT_TROUBLESHOOTING.md).
 
 ## 2. First Login, Keyboard & `jambar` Privilege Elevation
 
@@ -55,18 +21,11 @@ Right from the login screen, a banner at the bottom reminds you of the hardware 
 - **`F10`**: Launches the automatic keyboard identification wizard in just a few keystrokes.
 - **`F12`**: Quickly cycles to the next layout.
 
-### 2.2 Authenticating
-1. **First boot**: If no administrator account has been configured on disk yet, OrbitOne prompts you to set your administrator password (**12 characters minimum** with uppercase, lowercase, digit, and special character — accented letters such as `É`, `À`, `Ç` are fully supported).
-2. **Command prompt**: Once logged in, the smart prompt displays in real time your identity, hostname, current directory, last command status (`● ok` or error code), and active theme:
-   ```text
-   # root@orbitone   ⌂ /  ● ok ✦ aqua >
-   ```
+### 2.2 Sign in and out
 
-> [!NOTE]
-> **Why `jambar` instead of `sudo`?**
-> In OrbitOne, privilege elevation is called **`jambar`** (a Wolof word meaning *hero / brave warrior*). A standard user authorized in `/etc/jambarers` runs an administrative command with `jambar <command>` (for example `jambar config apply` or `jambar peers allow 192.168.1.50 rw`).
+On a fresh system, enter `root` at the username prompt. Submit the first password field empty to begin setup, then choose and confirm a password following the [sign-in policy](AUTH_AND_JAMBAR.md). On an existing system, enter your current password. Use only masked prompts for secrets.
 
----
+For a standard account, `jambar -l` shows elevation rules and `jambar -k` revokes the temporary ticket. After saving your work, use `logout` in the console.
 
 ## 3. Mastering OrbitSense: Smart `Tab` Auto-Completion
 
@@ -93,17 +52,17 @@ Use `Tab` for context-sensitive completion. Try these examples on a test session
 OrbitOne is fully bilingual (**French `-f`** / **English `-e`**) and embeds its own offline manual for all 209 commands:
 
 ```bash
-# 1. Display the complete thematic guide in French (or -e for English)
-help all -f
+# 1. Display the thematic guide in English
+help all -e
 
 # 2. Read the Live Manual page (with live preview)
-man config -f
-man free -f --try
-man -k reseau
-explain sysctl -f
+man config -e
+man free -e --try
+man -k network
+explain sysctl -e
 
 # 3. Display the architectural comparison OrbitOne vs Linux / macOS
-help vs -f
+help vs -e
 
 # 4. Change the visual theme of your command prompt
 # (aqua, gold, ice, sn, civ, ml, bf, bn, tg, gb, fr, usa, cv, gn, lb, ng, sl, gbi, gc)
@@ -115,7 +74,7 @@ prompt set civ
 
 ### Step 2 — Navigating and Manipulating Files Safely
 
-All your usual POSIX/Linux habits work out of the box, enhanced with visual tools:
+Use a new temporary directory for this exercise.
 
 ```bash
 # Where am I? Visualize the tree breadcrumb from root /
@@ -127,26 +86,26 @@ ls -laFh /etc
 # Create a full directory tree in one command and edit a file
 mkdir -p /tmp/projet/docs
 write /tmp/projet/docs/notes.txt "OrbitOne OS"
-append /tmp/projet/docs/notes.txt "Deuxième ligne de test"
+append /tmp/projet/docs/notes.txt "Second test line"
 
 # Display with line numbering (-n) and end-of-line marker (-E)
 cat -n -E /tmp/projet/docs/notes.txt
 
 # Search, sort, compare, and verify SHA-256 cryptographic integrity
-grep -n "Rust" /tmp/projet/docs/notes.txt
+grep -n "OrbitOne" /tmp/projet/docs/notes.txt
 sha256sum /tmp/projet/docs/notes.txt
 ```
 
 > [!TIP]
 > **Two complementary built-in editors:**
 > - **OrbitEdit (`edit`, `nano`, `kilo`)**: lightweight full-screen modeless editor, with UTF-8 safety, Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), automatic `.bak` backup, and live validation of `/etc/services.conf`.
-> - **Leger (`leger [-f|-d]`)**: modern modal editor (Vim + `Ctrl+P` Palette + LegerSense IntelliSense). Use `-f` for French word completion, `-d` for English, and `### rust`, `### c`, or `### alphabet` tags to scope IntelliSense to a specific domain. Type `help leger -f` for the full walkthrough!
+> - **Leger (`leger [-f|-d]`)**: modern modal editor (Vim + `Ctrl+P` Palette + LegerSense IntelliSense). Use `-f` for French word completion, `-d` for English, and `### rust`, `### c`, or `### alphabet` tags to scope IntelliSense to a specific domain. Type `help leger -e` for the full walkthrough!
 
 ---
 
 ### Step 3 — Inspecting Processes, Memory, and Hardware
 
-Every diagnostic command can be read by a human (aligned, colorized tables) **or** exported as **pure JSON (`--json`)** for your scripts and dashboards:
+Several commands offer JSON output. Check individual options with `help`.
 
 ```bash
 # Full kernel identity and hardware architecture
@@ -168,75 +127,41 @@ dmesg -T --tail 15
 
 ---
 
-### Step 4 — Administering the Network with `/etc/services.conf` & Zero-Trust LAN
+### Step 4 — Check networking
 
-No more juggling 7 incompatible configuration files like on Linux:
+1. Record `config status --json` and `service status --json`. DHCP, SMB and NFS servers are disabled by default.
+2. Back up the configuration and run `config check`. Resolve reported issues before root applies changes. Then verify each service separately.
+3. On a private network, use `who` and `peers` to review LAN requests. Grant only the required permissions and revoke temporary access afterwards. See the [peer access guide](LAN_ZERO_TRUST_PEER_AUTH.md).
+4. Keep SSH disabled. Server diagnostics on TCP 10022 exchange identification strings and close the connection. Remote access and SFTP are unavailable.
 
-```bash
-# 1. View the unified services dashboard (DNS, DHCP, Samba/SMB2)
-config status -f
+### Step 5 — Work in Glass
 
-# 2. Check the syntactic and mathematical validity of /etc/services.conf
-config check
+From the Glass console, run `wm start 1024x768` on a compatible display. Press **F7**, type the application name and press Enter.
 
-# 3. Apply changes live (with per-service fault isolation:
-#    if 1 service has an error, the other 6 valid services still start!)
-config apply
+| Entry | First trial |
+| --- | --- |
+| `otext` | Create two headings and insert or refresh the contents list with Ctrl+M. |
+| `workbook` | Add a worksheet with Ctrl+T. In a formula, Ctrl+J selects the first reference. |
+| `oprez` | Add a slide with Ctrl+Enter and start the presentation with Ctrl+P. |
+| `omail` | Write a local draft. Ctrl+M opens the draft list. |
+| `bsp` | Tile windows. Use `float` to restore free positioning. |
 
-# 4. Run the full in-memory self-test (DNS RFC 1035 + DHCP DORA + SMB2)
-config test
-```
+Use **Ctrl+S** to save and **F3** to reopen a file. Check the save message before exiting with Escape. Without a data disk, files held in memory disappear at shutdown. **Ctrl+Shift+R** lists available recovery copies. The [office guide](ORBIT_WORKSPACE.md) covers the vault, restoration and plaintext exports.
 
-**Protecting your local network with the Zero-Trust LAN firewall:**
-When a Windows, Mac, or Linux computer attempts to access an OrbitOne share, it is automatically placed in a pending approval queue:
-
-```bash
-# View active sessions AND pending LAN connection requests
-who
-peers
-
-# Allow a remote host in read/write mode or block an intruder
-peers allow 192.168.1.50 rw
-peers deny 192.168.1.99
-```
-
----
-
-### Step 5 — Launching the Orbit Workspace GUI & Coding in C / ASM
-
-OrbitOne includes a complete graphical desktop environment (**Orbit Workspace 3.5 — Obsidian Glass**) as well as a native compilation toolchain:
-
-```bash
-# 1. Launch the graphical desktop environment (Press Esc to return to the text terminal)
-gui start
-
-# 2. Test the self-hosted C99 compiler and the x86-64 ELF64 micro-assembler
-cc test
-as64 demo
-
-# 3. Run a module in the WebAssembly virtual machine (sandboxed with fuel quota)
-wasm demo
-
-# 4. Run a full benchmark of CPU, memory, and VFS
-sysbench all
-```
-
----
-
-## 5. Visual Cheat Sheet: The 30 Essential Commands
+## 5. Visual Cheat Sheet: Useful Commands
 
 | Goal | OrbitOne Command | Recommended Tip / Option |
 | :--- | :--- | :--- |
-| **Get help** | `help all -f` or `man <cmd> -f` | Press `Tab` after `man ` to auto-complete the command (`-e` for English) |
-| **Compare OrbitOne to Linux/Mac** | `help vs -f` | Displays the 4-pillar summary directly in the shell (`-e` for English) |
+| **Get help** | `help all -e` or `man <cmd> -e` | Press `Tab` after `man ` to auto-complete the command (`-e` for English) |
+| **Compare OrbitOne to Linux/Mac** | `help vs -e` | Displays the 4-pillar summary directly in the shell (`-e` for English) |
 | **View RAM & Swap memory** | `free -h` | Add `-t` for total or `--json` for JSON output |
 | **List processes** | `ps aux` or `top` | `killall <name>` or `pkill <pattern>` to stop a task |
 | **View open TCP/UDP ports** | `ss -tulnp` | Compatible with Linux `iproute2` habits |
 | **Inspect CPU & PCI** | `lscpu` / `lspci -v` / `lsblk -f` | All support `--json` |
 | **Read kernel logs** | `dmesg -T` | `-l err` filters errors only |
 | **Tune kernel parameters live** | `sysctl -a` | `sysctl -w kernel.hostname=my-server` |
-| **Manage DNS, DHCP & Samba** | `config status -f` | `config check`, `config apply`, `config test` |
-| **Who is connected / LAN requests** | `who` / `last` / `peers` | `peers allow <IP> rw` approves a host on the LAN (SMB2, HTTP, NFS, SSH) |
+| **Manage DNS, DHCP & Samba** | `config status -e` | `config check`, `config apply`, `config test` |
+| **Who is connected / LAN requests** | `who` / `last` / `peers` | `share peer allow <IP> ro 600` grants a test host read-only access for ten minutes |
 | **Browse the Web (Zero-Trust)** | `oweb [url]` / `browse` | Console browser with no JS or cookies (`--allow-lan` for private IPs) |
 | **Zoom console font size** | `font [1x\|1.5x\|2x\|3x]` | Direct shortcuts: `Ctrl++`, `Ctrl+-`, `Ctrl+0` (UEFI GOP / Framebuffer) |
 | **IP addresses & Routing** | `ip addr` / `ip route` / `ifconfig` | `ping <ip>` or `dns resolve <domain>` to test |
@@ -251,29 +176,9 @@ sysbench all
 
 ---
 
-## 6. Frequently Asked Questions (FAQ) & Quick Troubleshooting
+## 6. Troubleshooting
 
-### What happens if I make a mistake in a service inside `/etc/services.conf`?
-Thanks to OrbitOne's **Per-Service Fault Isolation**, **an error in a misconfigured service never affects the startup or update of the other properly configured services**! For example, if your `[dhcp]` section contains an address range error while `[dns]`, `[samba]`, `[sshd]`, and `[httpd]` are valid:
-- The **6 valid services** start and immediately apply their new settings.
-- Only the faulty service (`[dhcp]`) is **isolated**: it keeps its last healthy configuration and the exact anomaly (line number + key) is displayed in `config status -f` and `config apply -f`.
-
-### How do I return to the text terminal after running `gui start`?
-Simply press the **`Esc`** key or close the session from the Orbit Workspace menu. OrbitOne fully restores the VGA video memory (text + hardware character font) without any visual artifacts.
-
-### I made a typo in a command, how do I fix it quickly?
-Press **`Tab`**! Thanks to **OrbitSense**, if you type `ifocnfig` or `sytsctl` and then `Tab`, the kernel computes the edit distance and automatically replaces your input with `ifconfig ` or `sysctl `. You can also use `Ctrl+W` to delete the last word or the `↑`/`↓` arrow keys to recall your last 16 commands.
-
-### On Windows (PowerShell), some Unicode frames display poorly in serial console (`-serial stdio`)
-Run `chcp 65001` and `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` in PowerShell before running QEMU, so that Windows Terminal interprets the serial port's UTF-8 characters without *mojibake*. (QEMU's native VGA screen automatically converts UTF-8 to the CP437 hardware code page).
-
----
-
-## Further Reading
-
-- [Cross-platform measurement protocol](ORBITONE_VS_LINUX_MAC.md)
-- **[Systems & Network Administrator MasterBook](ADMIN_MASTERBOOK_NETWORK_SERVICES.md)** — Complete manual for the 7 services (`DNS`, `DHCP`, `Samba` up to `PDC / AD DC`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`) and Zero-Trust LAN security.
-- **[Windows 10/11 Client Testing & PDC Domain Join Guide](WINDOWS_CLIENT_TESTING_GUIDE.md)** — Test SMB2, Zero-Trust `httpd`, and OrbitOne PDC domain join from PowerShell.
-- **[Network Services Guide (`/etc/services.conf`)](services-configuration-guide.md)** — Configure a DNS, DHCP, and Samba server in 2 minutes.
-- **[Dictionary of 209 Shell Commands](../reference/command-reference.md)** — Exhaustive syntax, bilingual `-f`/`-e` options, and examples.
-- [System architecture](ARCHITECTURE.md)
+- **Configuration rejected** — Read the `config check` diagnostics and compare the active settings with the proposed file. See the [service guide](services-configuration-guide.md).
+- **Windows do not move** — Check the available space and the status of `wm`. Press F5 to retry.
+- **Saved in memory only** — Keep the session open and back up documents to verified storage before shutdown. See the [persistence guide](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md).
+- **Unknown command** — Press Tab and consult the [shell catalog](../reference/command-reference.md).

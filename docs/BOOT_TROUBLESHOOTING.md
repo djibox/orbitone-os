@@ -6,6 +6,7 @@ Commencer sur une machine de test. Conserver le premier message d’erreur, le m
 
 | Observation | Contrôle | Action |
 | --- | --- | --- |
+| Arrêt avant la licence | Comparer la première erreur au [journal attendu](QUALIFICATION_ORBITONE.md) | Si le système refuse d’exécuter `/bin/init`, vérifier l’empreinte de l’image et l’ordre de démarrage. Préserver le disque. |
 | La clé n’apparaît pas en UEFI | Vérifier l’empreinte et le fichier utilisé | Préparer l’ISO hybride avec le [guide USB](USB_DEPLOYMENT_GUIDE.md). Le fichier BIOS brut est distinct. |
 | Le chargeur démarre sans noyau | Contrôler `EFI/ORBITONE/KERNEL.ELF` et le chargeur `EFI/BOOT/BOOTX64.EFI` | Télécharger l’ISO complète et vérifier son empreinte. |
 | L’installateur annonce un noyau incomplet | Vérifier si le démarrage était BIOS | Redémarrer sur le support UEFI complet. Ne pas forcer l’écriture. |

@@ -2,6 +2,8 @@
 
 [Manuels en français](_index.md) · [English manuals](en/_index.md)
 
+[Notes de version 1.3.0-alpha.1](RELEASE_NOTES.md) · [English](en/MASTER_BOOK.md)
+
 ## Première session
 
 Démarrer sur l’[ISO ou l’IMG](../README.md) selon le micrologiciel choisi. Lire la licence puis configurer le compte de test et le [clavier](AUTH_AND_JAMBAR.md). Relever `version` et `profile status` avant tout changement.
@@ -9,6 +11,10 @@ Démarrer sur l’[ISO ou l’IMG](../README.md) selon le micrologiciel choisi. 
 ## Essai du poste
 
 Ouvrir [Orbit Workspace](ORBIT_WORKSPACE.md) sur Glass. Tester la console, la saisie et un fichier sans données personnelles. Sur Server, commencer par `commands` et quitter la pagination avec `q`. Examiner les [conditions de persistance](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md) avant de redémarrer.
+
+## Essai bureautique sur Glass
+
+Créer avec **F7** un document fictif dans chaque application. Enregistrer puis rouvrir avec **F3**. Comparer le texte, les résultats des calculs, les diapositives et les rendez-vous. Vérifier le contenu des exports avant de les transmettre. Les copies exportées restent en clair.
 
 ## Essai réseau
 

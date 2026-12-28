@@ -1,8 +1,8 @@
 > **Français** · [English](en/QUALIFICATION_ORBITONE.md)
 
-# Contrôle des images du 28 décembre 2026
+# OrbitOne 1.3.0-alpha.1 · Contrôle des images du 28 décembre 2026
 
-Ces résultats concernent les [quatre fichiers courants](../releases/SHA256SUMS.txt). Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.
+Ces résultats concernent les [quatre fichiers courants](../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.
 
 | Micrologiciel | Support | Glass | Server |
 | --- | --- | --- | --- |
@@ -12,7 +12,18 @@ Ces résultats concernent les [quatre fichiers courants](../releases/SHA256SUMS.
 
 Le journal série doit contenir le profil prévu et `[boot] startup complete`. En UEFI, vérifier aussi `[uefi] GOP framebuffer`. Une panique, une faute de page fatale, un arrêt imprévu ou un dépassement du délai invalide le test.
 
-Le système atteint l’écran de licence avec le superviseur du noyau actif. L’entrée par défaut `/bin/init` contient du texte. Le contrôle des exécutables la refuse. La configuration DHCP est isolée. Ces essais ne valident pas la disponibilité des services réseau.
+Les six démarrages atteignent l’écran de licence. Les journaux affichent `[init] /bin/init ring3 exit=0`, puis `[init] config applied=7 isolated=0 dhcp_server=false` avant la fin du démarrage. Le serveur DHCP reste désactivé. Les essais s’arrêtent avant la connexion et ne couvrent pas les services réseau.
+
+## Fichiers vérifiés
+
+Chaque essai utilise une nouvelle VM avec TCG et le processeur virtuel `max`. En UEFI, chaque instance OVMF dispose de sa propre copie des variables du micrologiciel. Dans chaque ISO, le chargeur et le noyau de la partition système EFI sont identiques à ceux du volume ISO. L’amorce BIOS correspond à l’IMG séparée, hors table d’informations de démarrage.
+
+| Fichier | Octets | SHA-256 |
+| --- | ---: | --- |
+| OrbitOne-Glass-LTS.img | 8544768 | `8d4decab4186dd041361ce6d7ce17bbef912888687638b0cf5be8070f249c3e1` |
+| OrbitOne-Glass-LTS.iso | 34603008 | `725dc5565f78a34b2883eea776be13ce87307c2c5ab2cb8b5beb7aec7af53da1` |
+| OrbitOne-Server-LTS.img | 6865920 | `bb177d0a7e253b0aa9c4c429b74c0fec64cda8049b87dd27f0ee880093718bfc` |
+| OrbitOne-Server-LTS.iso | 31457280 | `07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1` |
 
 ## Avant de poursuivre
 

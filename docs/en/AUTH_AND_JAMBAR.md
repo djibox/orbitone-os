@@ -2,7 +2,7 @@
 
 # OrbitOne — Mandatory Authentication, Password Policy & `jambar` Command
 
-Check `sudo -l`, denial when no rule applies, the authentication challenge after granting the operator role and revocation with `sudo -k` separately. The BIOS test requires a `SUDO_EXEC` event in `/var/log/auth.log` after authorization. Restrict log review to administrators.
+In OrbitOne OS 1.3.0-alpha.1, check the keyboard layout before typing a secret. Enter passwords only at masked prompts.
 
 [Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
 
@@ -73,42 +73,9 @@ uses `?` for missing glyphs. Serial output preserves UTF-8, with rendering
 provided by the host terminal. Column widths are computed from the Unicode
 database, with zero-width combining characters and two-column wide characters.
 
-#### Host Console Configuration & Encoding Troubleshooting (Windows Mojibake)
+#### Windows serial console
 
-The OrbitOne kernel sends all its serial streams (banners, box borders, bullets, and prompts) directly as a UTF-8 byte stream. If the host terminal decodes these bytes with an OEM DOS code page (CP437 or CP850 by default on Windows), *mojibake* appears:
-
-| Character emitted by OrbitOne | UTF-8 Bytes | Corrupted Rendering (CP437) |
-| :--- | :--- | :--- |
-| `é` (e.g. *Sécurisé*, *opérationnel*) | `0xC3 0xA9` | `├` |
-| `è` (e.g. *Système*, *accès*) | `0xC3 0xA8` | `├¿` |
-| `à` (e.g. *mis à jour*) | `0xC3 0xA0` | `├á` |
-| `─` (horizontal border) | `0xE2 0x94 0x80` | `ΓöÇ` |
-| `│` (vertical border) | `0xE2 0x94 0x82` | `Γöé` |
-| `╭` / `╰` (rounded corners) | `0xE2 0x95 0xAD` / `0xAF` | `Γò¡` / `Γò░` |
-| `█` (logo block) | `0xE2 0x96 0x88` | `Γûê` |
-| `·` (middle dot separator) | `0xC2 0xB7` | `┬╖` |
-| `` / `Oui` / `` (symbols) | 3 or 4 UTF-8 bytes | `Γ£ª` / `Γ£ö` / `Γî¿` |
-
-**Fix on Windows (PowerShell 5.1 / 7+):**
-
-1. **One-off session:** Before starting QEMU, switch the console to UTF-8:
-   ```powershell
-   chcp 65001
-   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
-   $OutputEncoding           = [System.Text.Encoding]::UTF8
-   ```
-
-2. **Permanent automation in the PowerShell profile:**
-   Open or create your user profile (`notepad $PROFILE`) and add:
-   ```powershell
-   $OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
-   chcp 65001 > $null
-   ```
-
-3. **Recommended terminal environment:** Use **Windows Terminal** (standard on Windows 11) with a font that supports full Unicode box-drawing characters and symbols (*Cascadia Code*, *JetBrains Mono*, *Consolas*, or a *Nerd Font*). Avoid the legacy `conhost.exe` console host with a raster bitmap font.
+If accents or borders appear corrupted, select UTF-8 in the host terminal before launching the virtual machine. Test with public text and choose a font covering the required characters. VGA text mode retains its own limits.
 
 ### Persistence
 
@@ -179,66 +146,24 @@ Arabic/Hebrew shaping, bidirectional rendering, complex grapheme clusters, and
 emoji sequences are not fully supported. The editor deletes Unicode scalar values,
 not full grapheme clusters.
 
-### Bluetooth: Not Implemented
+### Bluetooth
 
-The repository does not yet include a Bluetooth HCI, L2CAP, SDP/GATT stack, or
-HID/HOGP pairing and encryption mechanism. The USB HID transport does not replace
-that radio stack. Because no Bluetooth adapter/keyboard was available for this
-effort, no radio connection has been validated. Bluetooth must therefore not be
-presented as operational. A receiver that already exposes a USB HID keyboard
-uses the USB path; that does not constitute native Bluetooth support.
+Native Bluetooth pairing is unavailable. Receivers exposing a USB HID keyboard use the USB driver.
 
-## 1. Mandatory Authentication at Boot
+## First sign-in
 
-Starting with this release, **every interactive session on OrbitOne starts locked** (`[LOCKED: login required]`). No administrative or data-access command can be executed before authenticating with `login <user> <password>`.
+1. Use test media and review the license displayed at startup. After acceptance, Glass may offer a graphical sign-in. Server uses the console.
+2. On a fresh system, enter `root` in the username field. Submit the first password prompt empty to start initial setup. No default password is provided.
+3. Choose a unique password and confirm it. For an existing account, enter its current password at the masked prompt. Use `passwd` to change your password and `logout` to end the session.
+4. Check [persistence](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md) before powering off. Without persistent storage, setup may be lost. If a known disk reports `persistence locked`, preserve the medium before attempting recovery.
 
-- Only minimal login/diagnostic commands (`login`, `help`, `clear`, `status`, `shutdown`, `reboot`) are accessible before opening a session.
-- To close and re-lock a session: `logout`.
+## Password policy
 
----
+Use at least **12 characters**, including an uppercase letter, a lowercase letter, an ASCII digit and an ASCII punctuation mark. The password must exclude the account name. Passwords expire after 90 days by default. Five failed attempts trigger a lockout. Check your keyboard layout before retrying.
 
-## 2. Administrator Account Provisioned at Installation
+## Elevation with `jambar`
 
-During bare-metal installation (`install target`) or system initialization, the administrator account (`UID 0`) is provisioned with:
-
-- **User**: `root`
-- **Initial password**: no default secret is baked into the image.
-- **First-boot setup**: enter `root`, submit the empty password field, then choose and confirm a password compliant with the policy below. The account remains locked until this step is completed.
-- **Automatic persistence on installed Ext2**: after `install target 0 --confirm --force`, any password change (`passwd` or first-boot setup) is immediately written through to the installed GPT Root Ext2 partition (`/home/root/.auth_state`, `/etc/shadow`, `/etc/passwd`) and automatically restored at every boot. Subsequent reboots show the known-user login screen directly without replaying first-boot setup.
-
----
-
-## 3. Password Policy (Complexity, Length & Expiration)
-
-Every new password (`useradd`, `passwd`) must satisfy the following rules:
-
-| Criterion | Value / Rule |
-| :--- | :--- |
-| **Minimum length** | **12 characters** (`PASSWORD_MIN_LENGTH = 12`) |
-| **Complexity** | At least **1 uppercase**, **1 lowercase**, **1 digit**, and **1 special character** |
-| **Triviality ban** | Must not contain the username |
-| **Expiration** | **90 days** by default (`DEFAULT_PASSWORD_MAX_AGE_DAYS = 90`), forced renewal upon expiration |
-| **Anti-bruteforce** | Automatic lockout (`faillock`) after **5 failures** (`MAX_FAILED_ATTEMPTS = 5`) |
-
----
-
-## 4. Privilege Elevation with `jambar` (`sudo` Equivalent)
-
-On OrbitOne, commands requiring `root` (`UID 0`) privileges — such as `install`, `useradd`, `userdel`, `usermod`, `groupadd`, `fdisk`, `fsck`, `mount`, `umount`, `firewall`, `route`, or `share peer ...` — must be prefixed with **`jambar`** when using a standard account:
-
-```sh
-# Run a command with administrator privileges
-jambar share peer allow 10.0.2.2 rw
-
-# List active jambar rights and token status
-jambar -l
-
-# Revoke the temporary elevation token
-jambar -k
-```
-
-- When a rule authorizes the command with authentication, OrbitOne displays a `[sudo]` prompt and asks for the `root` password after pressing Enter. Input is masked, limited to three attempts, and is not added to the command line.
-- A valid password opens a temporary token; `jambar -k` revokes it immediately.
-- The authorization policy is stored in `/etc/jambarers` (and `/etc/sudoers` for compatibility).
-- A temporary token avoids re-entering the password during the `SUDO_TICKET_TTL_TICKS` window.
-- All `jambar` executions are logged in the audit log (`/var/log/auth.log`).
+- Review the rules and ticket status with `jambar -l`. Commands without a matching rule are denied.
+- Prefix an authorized command with `jambar`. If authentication is required, the masked prompt asks for the root password. Never share that secret or put passwords on the command line.
+- Revoke the temporary ticket with `jambar -k` and check the result with `jambar -l`.
+- Administrators can review authorization and denial events in `/var/log/auth.log`. Logged commands may include their arguments.

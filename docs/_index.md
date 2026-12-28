@@ -6,6 +6,8 @@
 
 ## Premiers pas
 
+- [Notes de version 1.3.0-alpha.1](RELEASE_NOTES.md)
+- [Première session](MASTER_BOOK.md)
 - [Guide utilisateur](USER_GUIDE.md)
 - [Essais et limites](QUALIFICATION_ORBITONE.md)
 - [Support USB](USB_DEPLOYMENT_GUIDE.md)

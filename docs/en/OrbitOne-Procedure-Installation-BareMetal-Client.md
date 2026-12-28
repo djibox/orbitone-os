@@ -2,7 +2,7 @@
 
 # Test workstation acceptance sheet
 
-December 28, 2026 · OrbitOne OS · Technical evaluation
+December 28, 2026 · OrbitOne OS 1.3.0-alpha.1 · Technical evaluation
 
 ## Before the session
 

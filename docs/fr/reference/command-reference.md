@@ -4,6 +4,8 @@
 
 Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche les entrées du noyau utilisé. Consulter `explain config -f` pour une fiche en français. Espace avance d’une page, Entrée d’une ligne et `q` ferme le défilement. La syntaxe proposée sert de repère. Lire l’aide complète avant une opération qui modifie des données ou des droits.
 
+Version `1.3.0-alpha.1` · [Services réseau et diagnostics](../../ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)
+
 ## Contrôles opérateur
 
 - Vérifier `profile status` puis `hardware qa` avant de tester les pilotes. Les possibilités graphiques dépendent de l’édition.
@@ -39,24 +41,24 @@ Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche l
 | `clear` | `clear` | Effacer l'écran du terminal et réinitialiser le curseur (Ctrl+L). |
 | `cn` | `cn <name>` | Nom de machine, alias de chostname |
 | `commands` | `commands` | Lister toutes les commandes reconnues par le shell. |
-| `config` | `config check` | Vérifier la configuration déclarative |
+| `config` | `config status --json`, `config check [file]`, `config apply [file]` | Valider avant application sous root. |
 | `container` | `container [list \| create \| start \| stop \| rm \| inspect \| test] [--json]` | Isoler et exécuter des tâches dans un conteneur léger. |
 | `cp` | `cp [-r] <source> <destination>` | Copier des fichiers ou arborescences entières. |
 | `cpu` | `cpu` | Afficher les informations CPU, topologies et fonctionnalités matérielles. |
 | `crc32` | `crc32 <path...>` | Calculer la somme de contrôle CRC32 (32 bits) d'un fichier. |
-| `crontab` | `crontab [list\|add <spec>\|clear]` | Lister ou gérer les tâches planifiées cron. |
+| `crontab` | `crontab status [--json]`, `list`, `add "m h dom mon dow" "action"`, `rm <id>`, `save`, `saved`, `load` | 32 tâches UTC au plus. Liste et modifications sous root. Chargement manuel. |
 | `cryptfs` | `cryptfs status --json` | Diagnostic local, Data reste en clair |
 | `cut` | `cut -d <delim> -f <fields> <path>` | Extraire des colonnes ou champs d'un fichier texte selon un délimiteur. |
 | `date` | `date [-u] [-I\|--iso-8601] [-R\|--rfc-email] [+FORMAT] [--json]` | Afficher la date et l'heure système depuis l'horloge matérielle CMOS RTC. |
 | `devices` | `devices [list]` | Gouverner l'autorisation Zero-Trust OrbitGuard des périphériques externes (USB, CD/DVD, disques, HID). |
 | `df` | `df [-h] [--json]` | Afficher l'espace disque disponible sur les systèmes de fichiers. |
-| `dhcp` | `dhcp` | Obtenir dynamiquement une adresse IP via le client DHCP. |
-| `dhcpd` | `dhcpd [status\|start\|stop\|leases]` | Contrôler et inspecter le serveur DHCP intégré. |
+| `dhcp` | `dhcp status`, `discover`, `renew`, `release` | Client eth0. La libération efface le bail local. |
+| `dhcpd` | `dhcpd status [--json]`, `start eth0`, `leases`, `stop`, `test` | Serveur expérimental sur segment isolé sans autre serveur DHCP. |
 | `diagnose` | `diagnose` | Exécuter les diagnostics système et analyser les anomalies. |
 | `diff` | `diff [-u] [-q] <path1> <path2>` | Comparer deux fichiers ligne par ligne au format unifié. |
 | `dig` | `dig <domain> [A\|AAAA\|PTR\|TXT] [--json]` | Interroger les serveurs DNS et inspecter les enregistrements (A, AAAA, PTR, TXT). |
 | `disk` | `disk` | Afficher les disques et statistiques du stockage par blocs. |
-| `dmesg` | `dmesg [-T] [-l <level>] [-c] [--tail <N>] [--json]` | Afficher le tampon annulaire des messages de démarrage et du noyau. |
+| `dmesg` | `dmesg [-T] [-l <level>] [-c] [--tail <N>] [--json]` | Root uniquement. La purge conserve l’archive formatée. |
 | `dns` | `dns [status \| resolve <domain> [A\|AAAA] \| set <ip> \| cache [--clear] \| flush \| test] [--json]` | Serveur et résolveur DNS intégré au noyau. |
 | `drives` | `drives [--json]` | Lister les unités de stockage physiques et virtuelles détectées. |
 | `du` | `du [-s] [-h] [--json] [path]` | Estimer l'utilisation de l'espace disque des répertoires. |
@@ -90,15 +92,15 @@ Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche l
 | `history` | `history` | Afficher l'historique récent des commandes du shell. |
 | `host` | `host <domain> [A\|AAAA\|PTR\|TXT] [--json]` | Résoudre un nom de domaine en adresse IP via le résolveur DNS. |
 | `hostname` | `hostname` | Afficher ou modifier le nom d'hôte du système. |
-| `httpd` | `httpd test` | Serveur intégré et tests de routage locaux |
-| `hwclock` | `hwclock [show\|sync]` | Lire ou synchroniser l'horloge matérielle RTC. |
+| `httpd` | `httpd status [--json]`, `httpd test` | Serveur intégré et contrôles locaux. |
+| `hwclock` | `hwclock --json`, `hwclock --set "YYYY-MM-DD HH:MM:SS"` | Lecture publique. Réglage du RTC et synchronisation NTP sous root. |
 | `id` | `id [-u\|-g\|-G\|-n] [--json] [user]` | Afficher les identifiants UID, GID et rôles RBAC de l'utilisateur. |
 | `ifconfig` | `ifconfig` | Configurer les adresses IP et paramètres des interfaces réseau. |
 | `info` | `info` | Afficher un résumé complet de la configuration système. |
 | `install` | `install list --json` | Inspecter un disque avant installation |
 | `installer` | `installer list` | Alias de install |
 | `ip` | `ip addr [show]` | Manipuler les adresses IP, liens et tables de routage. |
-| `iptables` | `iptables [list\|allow <port>\|block <port>\|flush]` | Inspecter et gérer les règles du pare-feu réseau. |
+| `iptables` | `iptables -L [chain] [-v] [--json]`, `iptables -D <chain> <num>` | Examiner les règles avant toute suppression par numéro. |
 | `jambar` | `jambar <command> [args...]` | Contrôler la couche de sécurité et de conformité JAMBAR. |
 | `jobs` | `jobs [-l\|--json]` | Lister les travaux exécutés en arrière-plan dans le shell. |
 | `keyboard` | `keyboard` | Configurer la disposition du clavier (azerty, qwerty, etc.). |
@@ -110,7 +112,7 @@ Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche l
 | `less` | `less <file>` | Parcourir un fichier texte avec pagination interactive. |
 | `license` | `license` | Lire la licence |
 | `ln` | `ln [-s] <target> <link_name>` | Créer des liens matériels ou symboliques. |
-| `logger` | `logger <message>` | Écrire un message structuré dans le journal système. |
+| `logger` | `logger [-p facility.severity] [-t tag] <message>` | Hors root, catégorie user uniquement et préfixe UID. |
 | `login` | `login [username]` | Authentifier et ouvrir une session utilisateur. |
 | `logout` | `logout` | Fermer la session utilisateur active et verrouiller le terminal. |
 | `logs` | `logs` | Contrôler les journaux de battement de cœur sur la sortie série. |
@@ -163,11 +165,11 @@ Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche l
 | `roles` | `roles list` | Inspecter les rôles et permissions RBAC. |
 | `route` | `route` | Afficher et gérer la table de routage IP du noyau. |
 | `selftest` | `selftest` | Exécuter la suite d'auto-tests intégrée du noyau. |
-| `service` | `service status --json` | État des processus supervisés |
+| `service` | `service status --json`, `service start <name>`, `service stop <name>` | Diagnostics manuels x86-64 sous root avec dns (UDP 10053), httpd (TCP 18080) et sshd (TCP 10022). |
 | `setquota` | `setquota [-u\|-g] <id> <bsoft> <bhard> <isoft> <ihard>` | Configurer les quotas de blocs et d'inodes par utilisateur. |
 | `sha256sum` | `sha256sum <file>` | Empreinte SHA-256 |
 | `sha512sum` | `sha512sum <file>` | Empreinte SHA-512 |
-| `share` | `share [list\|add <path>\|remove <path>]` | Gérer les partages réseau et répertoires exportés. |
+| `share` | `share list [--json]`, `share add <path> [name] [ro]`, `share rm <name>`, `share peer list` | Vérifier les partages et les autorisations des pairs séparément. |
 | `shm` | `shm [list\|selftest]` | Inspecter ou gérer les segments de mémoire partagée. |
 | `shutdown` | `shutdown` | Arrêter et mettre hors tension le système. |
 | `sigmask` | `sigmask [status\|selftest]` | Inspecter ou tester les masques de signaux par tâche. |
@@ -175,18 +177,18 @@ Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche l
 | `sound` | `sound [status [--json] \| beep [freq] [ms] \| play <boot\|alert\|success> \| mute \| pci]` | Tester et contrôler la lecture audio (haut-parleur PC / codec AC97). |
 | `source` | `source <script_path>` | Exécuter des commandes depuis un fichier script du shell. |
 | `ss` | `ss [-t] [-u] [-l] [-a] [-n] [-p] [--json]` | Inspecter les sockets TCP/UDP actifs et les démons réseau en écoute. |
-| `sshd` | `sshd [status\|start\|stop\|port <n>]` | Contrôler et inspecter le démon serveur SSH intégré. |
+| `sshd` | `sshd status [--json]`, `sessions`, `start`, `stop`, `test` | Identification SSH-2 sur TCP 10022 uniquement. Port 22 fermé, aucun accès distant. |
 | `stat` | `stat <path>` | Afficher les métadonnées détaillées d'un nœud de fichier. |
 | `status` | `status` | Afficher l'état opérationnel global du système. |
-| `storage` | `storage [status\|inventory\|devices\|hotplug\|mount\|umount\|rescan\|automount\|test] [--json]` | Afficher les statistiques globales et caches de stockage. |
+| `storage` | `storage status [--json]`, `storage watch [--json]`, `storage inventory`, `storage hotplug` | Diagnostic A/B avec watch. Montage automatique désactivé par défaut. Modifications réservées à root. |
 | `stress` | `stress [cpu\|mem\|all]` | Lancer des tests de charge CPU, mémoire et ordonnanceur. |
 | `su` | `su [username]` | Changer d'identité utilisateur active dans le shell. |
-| `swap` | `swap [status\|on\|off]` | Inspecter ou configurer la mémoire d'échange (swap). |
+| `swap` | `swap status [--json]`, `swap watch [--json]`, `swap test [--json]`, `swap on ram`, `swap off` | Compression en RAM désactivée au démarrage. Tests et modifications sous root. Arrêt refusé si des pages restent compressées. |
 | `sysbench` | `sysbench [cpu \| memory \| vfs \| all]` | Exécuter des bancs d'essai de performances CPU et mémoire. |
 | `sysctl` | `sysctl [-a \| <key> \| -w <key>=<value>] [--json]` | Lire ou modifier à chaud les paramètres du noyau (/proc/sys). |
 | `sysfuzz` | `sysfuzz [run]` | Exécuter les tests de robustesse (fuzzing) des appels système. |
 | `sysinfo` | `sysinfo` | Afficher les métriques matérielles et de charge du noyau. |
-| `syslog` | `syslog [tail\|clear\|--json]` | Afficher les journaux du noyau et des démons système. |
+| `syslog` | `syslog status [--json]`, `syslog tail [N] [--rfc5424]` | Compteurs publics. Événements réservés à root, même via journalctl. |
 | `tail` | `tail [-n <lines>] <path>` | Afficher les dernières lignes d'un fichier. |
 | `task` | `task` | Inspecter ou contrôler une tâche spécifique du noyau. |
 | `tasks` | `tasks` | Lister les tâches et threads ordonnancés par le noyau. |
@@ -221,6 +223,6 @@ Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche l
 | `who` | `who [--json]` | Afficher les sessions utilisateurs actives et les demandes de connexion LAN en attente. |
 | `wifi` | `wifi status` | État du contrôleur et balises reçues. Association matérielle à qualifier |
 | `wlan` | `wlan status [--json]` | Afficher les interfaces Wi-Fi et les réseaux détectés. |
-| `wm` | `wm [status \| start [res] \| stop \| list \| move <id> <x> <y> \| focus <id> \| min <id> \| max <id> \| mouse <x> <y> [-c] \| demo \| test] [--json]` | Gestionnaire de fenêtres et compositeur graphique de bureau. |
+| `wm` | `wm status`, `wm probe [--json]`, `wm start [res]`, `wm stop`, `wm list` | Fenêtres de Glass. Avec probe, root teste la mosaïque sur trois fenêtres hors écran. |
 | `write` | `write <path> <content>` | Écrire du texte dans un fichier en écrasant son contenu. |
 | `xxd` | `xxd <file>` | Afficher un vidage hexadécimal et ASCII d'un fichier. |

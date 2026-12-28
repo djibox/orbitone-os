@@ -2,49 +2,15 @@
 
 # OrbitOne OS — Guide Utilisateur, Prise en Main & Parcours Pédagogique
 
-Pour un premier essai, ouvrir une session de test, puis exécuter `version`, `profile status`, `commands` et `hardware qa`. Appuyer sur `q` pour quitter le défilement. Le catalogue contient 209 entrées, alias compris. Le bureau est réservé à Glass sur écran compatible. Un disque vierge ne reçoit pas automatiquement les données de la session.
+Pour un premier essai de la version 1.3.0-alpha.1, ouvrir une session de test, puis exécuter `version`, `profile status`, `commands` et `hardware qa`. Appuyer sur `q` pour quitter le défilement. Le catalogue contient 209 entrées, alias compris. Le bureau est réservé à Glass sur écran compatible. Un disque vierge ne reçoit pas automatiquement les données de la session.
 
 [Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
 
-> [!TIP]
-> **À qui s'adresse ce guide ?**
-> Que vous soyez **étudiant en systèmes d'exploitation**, **administrateur Linux/macOS**, **ingénieur sécurité** ou **curieux**, ce guide a été conçu pour vous accompagner pas à pas, sans jargon inutile, avec des exemples directement copiables-collables dans le terminal d'OrbitOne.
+## 1. Démarrer sur un support de test
 
----
+Sauvegardez vos données et débranchez les autres disques. Vérifiez les empreintes de l’image avant utilisation. Choisissez l’ISO pour UEFI ou l’IMG pour le BIOS classique sur x86-64. L’installation repartitionne le disque cible et la partition Data reste en clair. Consultez la [fiche d’installation](OrbitOne-Procedure-Installation-BareMetal-Client.md) avant toute écriture.
 
-## Sommaire du Parcours Pédagogique
-
-1. [Comprendre le Démarrage d'OrbitOne (Obsidian Harmony Boot)](#1-comprendre-le-démarrage-dorbitone-obsidian-harmony-boot)
-2. [Première Connexion, Clavier & Élévation `jambar`](#2-première-connexion-clavier--élévation-jambar)
-3. [Maîtriser OrbitSense : L'Auto-Complétion `Tab` Intelligente](#3-maîtriser-orbitsense--lauto-complétion-tab-intelligente)
-4. [Le Parcours en 5 Étapes : De Débutant à Administrateur Senior](#4-le-parcours-en-5-étapes--de-débutant-à-administrateur-senior)
-   - [Étape 1 — Découvrir sa machine & obtenir de l'aide en français](#étape-1--découvrir-sa-machine--obtenir-de-laide-en-français)
-   - [Étape 2 — Naviguer et manipuler les fichiers en toute sécurité](#étape-2--naviguer-et-manipuler-les-fichiers-en-toute-sécurité)
-   - [Étape 3 — Inspecter les processus, la mémoire et le matériel](#étape-3--inspecter-les-processus-la-mémoire-et-le-matériel)
-   - [Étape 4 — Administrer le réseau avec `/etc/services.conf` & Zero-Trust LAN](#étape-4--administrer-le-réseau-avec-etcservicesconf--zero-trust-lan)
-   - [Étape 5 — Lancer le bureau graphique Orbit Workspace & coder en C / ASM](#étape-5--lancer-le-bureau-graphique-orbit-workspace--coder-en-c--asm)
-5. [Aide-Mémoire Visuel : Les 30 Commandes Indispensables](#5-aide-mémoire-visuel--les-30-commandes-indispensables)
-6. [Questions Fréquentes (FAQ) & Dépannage Rapide](#6-questions-fréquentes-faq--dépannage-rapide)
-
----
-
-## 1. Comprendre le Démarrage d'OrbitOne (Obsidian Harmony Boot)
-
-Contrairement à Linux qui déverse des centaines de lignes techniques brutes à l'écran lors de l'amorçage, ou à Windows/macOS qui masquent totalement l'état du système derrière un logo muet, OrbitOne propose l'expérience **Obsidian Harmony Boot** :
-
-```mermaid
-flowchart LR
-    S1["Étape 1/6\nAmorçage x86-64\nGDT • IDT • TSS • IST"] --> S2["Étape 2/6\nMémoire & Paging\n4-Level • W^X • Heap"]
-    S2 --> S3["Étape 3/6\nMatériel & Bus PCI\nAHCI • NVMe • xHCI • HDA"]
-    S3 --> S4["Étape 4/6\nStockage & VFS\nExt2 • FAT32 • CryptFS"]
-    S4 --> S5["Étape 5/6\nPile Réseau & Services\ne1000 • TCP/IPv6 • DNS/SMB"]
-    S5 --> S6["Étape 6/6\nSystème Prêt\nPortail Login & Clavier"]
-```
-
-- **Sur votre écran local (VGA 80×25)** : Vous voyez un tableau de bord centré avec le logo 3D d'OrbitOne, une **barre de progression à 6 jalons** (`████... 100%`) et des badges de validation par sous-système (`[] CPU & GDT`, `[] Mémoire W^X`, `[] Bus PCI & Stockage`, `[] VFS & Sécurité`, `[] Pile Réseau`, `[] Services & Shell`).
-- **Dans le journal du noyau (`dmesg`)** : Aucune trace technique n'est perdue ! Dès que vous êtes connecté, tapez simplement `dmesg` (ou `dmesg -T` avec horodatage, ou `bootlog`) pour inspecter chaque détail matériel de l'amorçage.
-
----
+Lisez la licence affichée au démarrage. Après acceptation, Glass peut ouvrir une session graphique sur un écran compatible. Server présente une console. Une fois connecté, utilisez `dmesg` pour relire les diagnostics du démarrage. Si la machine s’arrête avant la connexion, consultez le [guide de dépannage](BOOT_TROUBLESHOOTING.md).
 
 ## 2. Première Connexion, Clavier & Élévation `jambar`
 
@@ -55,18 +21,11 @@ Dès l'écran de connexion, un bandeau en bas de l'écran vous rappelle les touc
 - **`F10`** : Lance l'assistant d'identification automatique de votre clavier en quelques touches.
 - **`F12`** : Passe rapidement à la disposition suivante.
 
-### 2.2 S'authentifier
-1. **Premier démarrage** : Si aucun compte administrateur n'a encore été configuré sur le disque, OrbitOne vous invite à définir votre mot de passe administrateur (**12 caractères minimum** avec majuscule, minuscule, chiffre et caractère spécial — les lettres accentuées comme `É`, `À`, `Ç` sont pleinement reconnues).
-2. **Invite de commande** : Une fois connecté, l'invite intelligente affiche en temps réel votre identité, la machine, le répertoire courant, l'état de la dernière commande (`● ok` ou code d'erreur) et le thème actif :
-   ```text
-   # root@orbitone   ⌂ /  ● ok ✦ aqua >
-   ```
+### 2.2 Ouvrir et fermer une session
 
-> [!NOTE]
-> **Pourquoi `jambar` au lieu de `sudo` ?**
-> Dans OrbitOne, l'élévation de privilèges s'appelle **`jambar`** (mot wolof signifiant *héros / guerrier courageux*). Un utilisateur standard autorisé dans `/etc/jambarers` exécute une commande d'administration avec `jambar <commande>` (par exemple `jambar config apply` ou `jambar peers allow 192.168.1.50 rw`).
+Sur un système neuf, saisissez `root` à l’invite utilisateur. Validez le premier champ de mot de passe vide pour accéder à la configuration, puis choisissez et confirmez un mot de passe conforme à la [politique de connexion](AUTH_AND_JAMBAR.md). Sur un système déjà configuré, utilisez le secret existant. Saisissez les secrets dans les champs masqués.
 
----
+Pour un compte standard, `jambar -l` affiche les règles d’élévation et `jambar -k` révoque le jeton temporaire. Après avoir sauvegardé votre travail, utilisez `logout` dans la console.
 
 ## 3. Maîtriser OrbitSense : L'Auto-Complétion `Tab` Intelligente
 
@@ -115,7 +74,7 @@ prompt set civ
 
 ### Étape 2 — Naviguer et manipuler les fichiers en toute sécurité
 
-Tous vos réflexes POSIX/Linux habituels fonctionnent immédiatement, enrichis d'outils visuels :
+Utilisez un répertoire temporaire vide pour cet exercice.
 
 ```bash
 # Où suis-je ? Visualiser le fil d'Ariane arborescent depuis la racine /
@@ -133,7 +92,7 @@ append /tmp/projet/docs/notes.txt "Deuxième ligne de test"
 cat -n -E /tmp/projet/docs/notes.txt
 
 # Rechercher, trier, comparer et vérifier l'intégrité cryptographique SHA-256
-grep -n "Rust" /tmp/projet/docs/notes.txt
+grep -n "OrbitOne" /tmp/projet/docs/notes.txt
 sha256sum /tmp/projet/docs/notes.txt
 ```
 
@@ -146,7 +105,7 @@ sha256sum /tmp/projet/docs/notes.txt
 
 ### Étape 3 — Inspecter les processus, la mémoire et le matériel
 
-Chaque commande de diagnostic peut être lue par un humain (tableaux alignés et colorés) **ou** exportée en **JSON pur (`--json`)** pour vos scripts et tableaux de bord :
+Plusieurs commandes proposent une sortie JSON. Vérifiez les options avec `help`.
 
 ```bash
 # Identité complète du noyau et architecture matérielle
@@ -168,62 +127,28 @@ dmesg -T --tail 15
 
 ---
 
-### Étape 4 — Administrer le réseau avec `/etc/services.conf` & Zero-Trust LAN
+### Étape 4 — Contrôler le réseau
 
-Plus besoin de jongler entre 7 fichiers de configuration incompatibles comme sous Linux :
+1. Relevez `config status --json` et `service status --json`. Les serveurs DHCP, SMB et NFS sont désactivés par défaut.
+2. Conservez une copie de la configuration et vérifiez-la avec `config check`. Résolvez les erreurs signalées avant toute application par root. Vérifiez ensuite chaque service séparément.
+3. Sur un segment privé, utilisez `who` et `peers` pour examiner les demandes LAN. Accordez uniquement les droits nécessaires puis révoquez les accès temporaires. Consultez les [règles d’accès](LAN_ZERO_TRUST_PEER_AUTH.md).
+4. Laissez SSH désactivé. Le diagnostic de Server sur TCP 10022 échange uniquement les identifications avant de fermer la connexion. Aucun accès distant ni transfert SFTP.
 
-```bash
-# 1. Consulter le tableau de bord unifié des services (DNS, DHCP, Samba/SMB2)
-config status -f
+### Étape 5 — Travailler dans Glass
 
-# 2. Vérifier la validité syntaxique et mathématique de /etc/services.conf
-config check
+Depuis la console du profil Glass, lancez `wm start 1024x768` sur un écran compatible. Appuyez sur **F7**, saisissez le nom de l’application, puis validez.
 
-# 3. Appliquer les changements à chaud (avec isolation de panne par service :
-#    si 1 service a une erreur, les 6 autres services valides démarrent quand même !)
-config apply
+| Saisie | Premier essai |
+| --- | --- |
+| `otext` | Créer deux titres, puis insérer ou actualiser le sommaire avec Ctrl+M. |
+| `classeur` | Ajouter une feuille avec Ctrl+T. Dans une formule, Ctrl+J sélectionne la première référence. |
+| `oprez` | Ajouter une diapositive avec Ctrl+Entrée et lancer la présentation avec Ctrl+P. |
+| `omail` | Rédiger un brouillon local. Ctrl+M ouvre la liste des brouillons. |
+| `bsp` | Disposer les fenêtres en mosaïque. `float` rétablit le placement libre. |
 
-# 4. Exécuter l'auto-test complet en mémoire (DNS RFC 1035 + DHCP DORA + SMB2)
-config test
-```
+Utilisez **Ctrl+S** pour enregistrer et **F3** pour rouvrir un fichier. Vérifiez le message d’enregistrement avant de quitter avec Échap. En l’absence de disque de données, un fichier conservé en mémoire disparaît à l’arrêt. **Ctrl+Maj+R** affiche les copies de reprise disponibles. Le [guide bureautique](ORBIT_WORKSPACE.md) décrit le coffre, la restauration et les exports en clair.
 
-**Protéger votre réseau local avec le pare-feu Zero-Trust LAN :**
-Lorsqu'un ordinateur Windows, Mac ou Linux tente d'accéder à un partage OrbitOne, il est automatiquement mis en attente d'approbation :
-
-```bash
-# Voir les sessions actives ET les demandes de connexion LAN en attente
-who
-peers
-
-# Autoriser un poste distant en lecture/écriture ou bloquer un intrus
-peers allow 192.168.1.50 rw
-peers deny 192.168.1.99
-```
-
----
-
-### Étape 5 — Lancer le bureau graphique Orbit Workspace & coder en C / ASM
-
-OrbitOne embarque un environnement de bureau graphique complet (**Orbit Workspace 3.5 — Obsidian Glass**) ainsi qu'une chaîne de compilation native :
-
-```bash
-# 1. Lancer l'environnement de bureau graphique (Appuyez sur Échap pour revenir au terminal texte)
-gui start
-
-# 2. Tester le compilateur C99 auto-hébergé et le micro-assembleur x86-64 ELF64
-cc test
-as64 demo
-
-# 3. Exécuter un module dans la machine virtuelle WebAssembly (sandboxée avec quota de fuel)
-wasm demo
-
-# 4. Lancer un benchmark complet du processeur, de la mémoire et du VFS
-sysbench all
-```
-
----
-
-## 5. Aide-Mémoire Visuel : Les 30 Commandes Indispensables
+## 5. Aide-Mémoire Visuel : Commandes utiles
 
 | Objectif | Commande OrbitOne | Astuce / Option Recommandée |
 | :--- | :--- | :--- |
@@ -236,7 +161,7 @@ sysbench all
 | **Lire les journaux du noyau** | `dmesg -T` | `-l err` filtre uniquement les erreurs |
 | **Régler le noyau à chaud** | `sysctl -a` | `sysctl -w kernel.hostname=mon-serveur` |
 | **Gérer DNS, DHCP & Samba** | `config status -f` | `config check`, `config apply`, `config test` |
-| **Qui est connecté / Demandes LAN** | `who` / `last` / `peers` | `peers allow <IP> rw` approuve un hôte sur le LAN (SMB2, HTTP, NFS, SSH) |
+| **Qui est connecté / Demandes LAN** | `who` / `last` / `peers` | `share peer allow <IP> ro 600` accorde un accès en lecture seule de dix minutes à un hôte de test |
 | **Naviguer sur le Web (Zero-Trust)** | `oweb [url]` / `browse` | Navigateur console sans JS ni cookies (`--allow-lan` pour IP privées) |
 | **Agrandir/réduire la police console** | `font [1x\|1.5x\|2x\|3x]` | Raccourcis directs : `Ctrl++`, `Ctrl+-`, `Ctrl+0` (UEFI GOP / Framebuffer) |
 | **Adresses IP & Routage** | `ip addr` / `ip route` / `ifconfig` | `ping <ip>` ou `dns resolve <domaine>` pour tester |
@@ -251,42 +176,9 @@ sysbench all
 
 ---
 
-## 6. Questions Fréquentes (FAQ) & Dépannage Rapide
+## 6. Dépannage
 
-### Que se passe-t-il si je fais une erreur sur un service dans `/etc/services.conf` ?
-Grâce à l'**Isolation de Panne par Service (*Per-Service Fault Isolation*)** d'OrbitOne, **une erreur sur un service mal configuré n'affecte jamais le démarrage ni la mise à jour des autres services bien configurés** ! Par exemple, si votre section `[dhcp]` contient une erreur de plage d'adresses mais que `[dns]`, `[samba]`, `[sshd]` et `[httpd]` sont valides :
-- Les **6 services valides** démarrent et appliquent immédiatement leurs nouveaux paramètres.
-- Seul le service en erreur (`[dhcp]`) est **isolé** : il conserve sa dernière configuration saine et l'anomalie précise (numéro de ligne + clé) est affichée dans `config status -f` et `config apply -f`.
-
-### Comment revenir au terminal texte après avoir lancé `gui start` ?
-Appuyez simplement sur la touche **`Échap` (`Esc`)** ou fermez la session depuis le menu d'Orbit Workspace. OrbitOne restaure intégralement la mémoire vidéo VGA (texte + police matérielle de caractères) sans aucun artefact visuel.
-
-### J'ai fait une faute de frappe dans une commande, comment la corriger vite ?
-Appuyez sur **`Tab`** ! Grâce à **OrbitSense**, si vous tapez `ifocnfig` ou `sytsctl` puis `Tab`, le noyau calcule la distance d'édition et remplace automatiquement votre saisie par `ifconfig ` ou `sysctl `. Vous pouvez aussi utiliser `Ctrl+W` pour effacer le dernier mot ou les flèches `↑`/`↓` pour rappeler vos 16 dernières commandes.
-
-### Sous Windows (PowerShell), certains cadres Unicode s'affichent mal en console série (`-serial stdio`)
-Exécutez `chcp 65001` et `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` dans PowerShell avant de lancer QEMU, afin que Windows Terminal interprète les caractères UTF-8 du port série sans *mojibake*. (L'écran VGA natif de QEMU, lui, convertit automatiquement l'UTF-8 vers la page de code matérielle CP437).
-
----
-
-## Pour Aller Plus Loin
-
-- [Protocole de comparaison entre systèmes](ORBITONE_VS_LINUX_MAC.md)
-- **[MasterBook Administrateur Systèmes & Réseaux](ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)** — Manuel complet des 7 services (`DNS`, `DHCP`, `Samba` jusqu'au `PDC / AD DC`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`) et sécurité Zero-Trust LAN.
-- **[Guide de Test depuis Windows 10/11](WINDOWS_CLIENT_TESTING_GUIDE.md)** — Tester SMB2, `httpd` Zero-Trust et la jonction au domaine OrbitOne PDC depuis PowerShell.
-- **[Guide des Services Réseau (`/etc/services.conf`)](services-configuration-guide.md)** — Configurer un serveur DNS, DHCP et Samba en 2 minutes.
-- **[Dictionnaire des 209 Commandes Shell](fr/reference/command-reference.md)** — Syntaxe exhaustive, options bilingues `-f`/`-e` et exemples.
-- [Architecture du système](ARCHITECTURE.md)
-
----
-
-## Nouveautés OrbitGlass 3.5 (Bureau Graphique & Zero-Trust)
-
-- **Dock à 7 raccourcis épinglés** : `Console` (`F1`), `Moniteur` (`F2`), `Fichiers` (`F3`) | `Éditeur` (`/etc/services.conf`), `Contrôle` (Centre de Contrôle), `Apps` (OrbitBundle/Wayland), **`Oweb Glass` (`F4`, navigateur Zero-Trust)** avec infobulles au survol.
-- **OrbitDM (Démarrage Graphique Direct)** : sur `OrbitOne-Glass-LTS`, connexion graphique vitrée directe au boot après acceptation unique de l'EULA (configuration `root` en 2 étapes au premier démarrage, `Échap` pour revenir en Mode Console).
-- **Oweb Glass (`F4`)** : onglets (`Ctrl+T`), **Split-View (`Ctrl+\`)**, **Mode Lecture (`R`)**, **Inspecteur Zero-Trust (`I`)**, barre d'adresse (`Ctrl+L`), Score Zero-Trust en direct (`0–100 %`), LAN scopé (`LAN`), signets VFS (`*`), et éditions portables pour Windows, macOS, Linux et HarmonyOS ([OWEB_GLASS.md](OWEB_GLASS.md)).
-- **Flou OrbitGlass Mica & Snap Layouts** : flou séparable entier temps réel derrière la barre supérieure, le dock et le lanceur ; aimantage par glisser-déposer (gauche/droite/haut) avec *Snap Preview* translucide ou via `Alt+Flèches`.
-- **Orbit Spotlight (`F7`) & Switcher HUD (`F6` / `Ctrl+Tab`)** : recherche interactive d'applications au clavier et aperçu visuel des fenêtres du bureau actif (`W1..W4` via `Alt+1..4`).
-- **Quick Control Center & Menu Bureau** : clic sur `Réglages` pour ouvrir le popover rapide (Thème, Texte agrandi, Contraste, Mode `Float`/`BSP`/`Focus`, IPv4/Heap) ; clic droit sur le fond du bureau pour les actions rapides.
-- **Zero-Trust LAN Mesh Drawer & `SAK`** : clic sur la capsule centrale pour approuver (`RO`/`RW`) ou révoquer les pairs LAN ; `Ctrl+Alt+Suppr` ouvre le Hub `SAK` avec verrouillage de session (`Lock Screen`).
-- **Support UEFI GOP & EDID 256 octets** : démarrage graphique natif jusqu'en `1920x1080` sur PC UEFI réels, en plus de BGA/QEMU et du repli TUI Legacy BIOS.
+- **Configuration refusée** — Lire les diagnostics de `config check`, puis comparer les réglages actifs au fichier proposé. Consultez le [guide des services](services-configuration-guide.md).
+- **Fenêtres immobiles** — Vérifier l’espace disponible et l’état du service `wm`. Réessayer avec F5.
+- **Enregistrement en mémoire uniquement** — Conserver la session ouverte et sauvegarder les documents sur un support vérifié avant l’arrêt. Consultez le [guide de persistance](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md).
+- **Commande inconnue** — Appuyer sur Tab puis consulter le [catalogue du terminal](fr/reference/command-reference.md).

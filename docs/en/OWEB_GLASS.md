@@ -6,4 +6,6 @@
 
 In [Orbit Workspace](ORBIT_WORKSPACE.md), open a tab and test navigation, page titles, links, reading mode and the inspector on controlled pages. Record missing media and rendering errors separately from connectivity failures.
 
+Use sample data only. Never enter production credentials or open a private document link during a browser test. Remove query strings and tokens from any shared diagnostics.
+
 `web test` exercises local HTTP requests including the protected dashboard. To assess a live service, use a second authorized client on an isolated network and follow the [services guide](services-configuration-guide.md).

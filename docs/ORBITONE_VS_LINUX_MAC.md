@@ -12,6 +12,7 @@ Aucune campagne commune ne permet aujourd’hui de classer ces systèmes. Les [e
 
 | Mesure | Départ et résultat |
 | --- | --- |
+| [Bureautique](ORBIT_WORKSPACE.md) | Ouvrir un corpus fixe, modifier, enregistrer, rouvrir puis comparer les textes, valeurs et mises en page exportés. Relever séparément les fonctions absentes |
 | Démarrage | Mise sous tension jusqu’à la première commande interactive réussie. Distinguer le marqueur série du bureau utilisable |
 | Mémoire | Mémoire résidente au repos après une période fixe et pic sous la même charge |
 | Stockage | Lecture, écriture et synchronisation d’un corpus identique. Vérifier les empreintes après redémarrage |

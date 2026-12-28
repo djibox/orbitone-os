@@ -12,6 +12,7 @@ No shared campaign currently supports a ranking. [OrbitOne results](QUALIFICATIO
 
 | Metric | Start and outcome |
 | --- | --- |
+| [Office applications](ORBIT_WORKSPACE.md) | Open a fixed document set, edit, save, reopen and compare exported text, values and layout. Record missing features separately |
 | Boot | Power on through the first successful interactive command. Distinguish serial readiness from desktop usability |
 | Memory | Idle resident memory after a fixed interval and peak under identical load |
 | Storage | Read, write and sync an identical corpus. Verify digests after reboot |

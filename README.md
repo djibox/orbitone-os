@@ -2,9 +2,11 @@
 
 # OrbitOne OS
 
-**Images de test x86-64 · 28 décembre 2026 · Noyau 1.2.0**
+**Images de test x86-64 · 28 décembre 2026 · Noyau 1.3.0-alpha.1**
 
 Choisissez Glass pour le [bureau graphique](docs/ORBIT_WORKSPACE.md) ou Server pour la console. Commencez dans une machine virtuelle isolée. Ces images sont destinées à l’évaluation. Le suffixe LTS du fichier ne garantit aucune qualification en production.
+
+[Notes de version](docs/RELEASE_NOTES.md) · [Images de cette version](releases/v1.3.0-alpha.1/) · [Première session](docs/MASTER_BOOK.md)
 
 | Édition | ISO · UEFI | IMG · BIOS |
 | --- | --- | --- |

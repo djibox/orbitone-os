@@ -2,7 +2,7 @@
 
 # OrbitOne OS sur un PC de test
 
-Révision du 28 décembre 2026 · Noyau `1.2.0` · Cible de développement `1.3.0-beta`
+Révision du 28 décembre 2026 · Noyau `1.3.0-alpha.1` · Cible de développement `1.3.0-beta`
 
 ## Préparer une expérience réversible
 
@@ -13,7 +13,7 @@ Commencer par le [guide USB](USB_DEPLOYMENT_GUIDE.md). Tester la même édition 
 ## Vérifier avant d’écrire
 
 1. Choisir l’entrée UEFI du support dans le menu du micrologiciel. Vérifier le mode GOP et la présence du noyau complet. L’image brute BIOS ne fournit pas le noyau complet requis.
-2. Ouvrir une session root et lire la licence. Accepter ses conditions uniquement si vous y consentez. Désactiver les écritures en cas de doute sur l’identité du disque.
+2. Lire la licence et l’accepter uniquement si vous y consentez. Ouvrir ensuite une session root locale. En cas de doute sur l’identité du disque, arrêter la procédure.
 3. Lancer les commandes suivantes dans OrbitOne. Remplacer `<idx>` par l’index correspondant au modèle et à la capacité relevés. Les index peuvent changer après redémarrage.
 
 ```text

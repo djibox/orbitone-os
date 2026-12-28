@@ -2,7 +2,7 @@
 
 # OrbitOne OS on a test PC
 
-December 28, 2026 · Kernel `1.2.0` · Development target `1.3.0-beta`
+December 28, 2026 · Kernel `1.3.0-alpha.1` · Development target `1.3.0-beta`
 
 ## Prepare a reversible trial
 
@@ -13,7 +13,7 @@ Start with the [USB guide](USB_DEPLOYMENT_GUIDE.md). Test the same edition with 
 ## Check the target before writing
 
 1. Select the UEFI entry in the firmware boot menu. Confirm GOP and a complete kernel. The raw BIOS image lacks the full installation payload.
-2. Sign in as root and read the license. Accept only if you agree. Stop if the drive identity is uncertain.
+2. Read the license and accept only if you agree. Then sign in locally as root. Stop if the drive identity is uncertain.
 3. Run these commands inside OrbitOne. Replace `<idx>` with the index that matches the recorded model and capacity. Indices may change on reboot.
 
 ```text

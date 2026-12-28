@@ -2,6 +2,8 @@
 
 # First session on OrbitOne OS
 
+For the first test record the SHA-256, boot mode (UEFI or BIOS) and `hardware qa` result. The commands in the [B1 through P3 guide](GLASS_B1_B2_P3.md) apply to development images.
+
 [Release notes for 1.3.0-alpha.1](RELEASE_NOTES.md) · [All manuals](_index.md)
 
 ## Start in a virtual machine

@@ -2,6 +2,8 @@
 
 # Préparer un support USB de test
 
+Deux ISO peuvent porter le même nom et afficher la même version. Comparez l’empreinte complète avant toute écriture et conservez le manifeste avec l’image. Les [tests B1, B2 et P3](GLASS_B1_B2_P3.md) nécessitent un support de développement.
+
 Pour la [version 1.3.0-alpha.1](RELEASE_NOTES.md), utiliser une clé de test distincte. Conserver l’ancien support avec son propre manifeste.
 
 ## Choisir le bon fichier

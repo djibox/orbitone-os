@@ -2,6 +2,8 @@
 
 # Orbit Workspace 3.0
 
+**Stability check** · In a test session, open Files, Console, Monitor and Settings. Save work and close each window. If both keyboard and pointer stop responding, record elapsed time and the last action. The [B2 fixes and P3 driver](GLASS_B1_B2_P3.md) are in development.
+
 **Glass x86-64 · 1.3.0-alpha.1 · Test image guide**
 
 ## Try Glass and prepare for installation

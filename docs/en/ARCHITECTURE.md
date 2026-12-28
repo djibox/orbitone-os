@@ -2,6 +2,8 @@
 
 # OrbitOne OS — System Architecture, Security, Performance & UX
 
+When reading diagnostics, distinguish controller detection, device identification and actual input events. The [development guide](GLASS_B1_B2_P3.md) covers PS/2, USB and HID over I²C and explains the difference between a UEFI survey and native Wi-Fi reception.
+
 Glass and Server share the modular x86-64 kernel. Ring 3 programs use task policies, bounded user copies and an ABI preserved across fork. The synchronization lock is released before interrupts are restored. Interrupt depth is tracked per CPU. AArch64 and RISC-V validation covers dedicated QEMU boot kernels.
 
 [Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)

@@ -148,6 +148,8 @@ not full grapheme clusters.
 
 ### Bluetooth
 
+For first sign-in, use a working built-in or wired USB keyboard. Even the [BLE discovery preview](GLASS_B1_B2_P3.md) lacks pairing support.
+
 Native Bluetooth pairing is unavailable. Receivers exposing a USB HID keyboard use the USB driver.
 
 ## First sign-in

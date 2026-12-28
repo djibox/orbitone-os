@@ -4,6 +4,8 @@
 
 **Images de test x86-64 · 28 décembre 2026 · Noyau 1.3.0-alpha.1**
 
+**En développement** · Le [guide Glass B1, B2 et P3](docs/GLASS_B1_B2_P3.md) présente le nouveau journal de démarrage, les corrections de gel, les diagnostics radio et le pilote expérimental du pavé tactile. Ces changements ne figurent pas dans les téléchargements ci-dessous.
+
 Choisissez Glass pour le [bureau graphique](docs/ORBIT_WORKSPACE.md) ou Server pour la console. Commencez dans une machine virtuelle isolée. Ces images sont destinées à l’évaluation. Le suffixe LTS du fichier ne garantit aucune qualification en production.
 
 [Notes de version](docs/RELEASE_NOTES.md) · [Images de cette version](releases/v1.3.0-alpha.1/) · [Première session](docs/MASTER_BOOK.md)

@@ -4,6 +4,8 @@
 
 **x86-64 test images · December 28, 2026 · Kernel 1.3.0-alpha.1**
 
+**In development** · The [Glass B1, B2 and P3 guide](docs/en/GLASS_B1_B2_P3.md) covers the new boot log, desktop freeze fixes, wireless diagnostics and experimental touchpad driver. The downloads below do not include these changes.
+
 Choose Glass for the [desktop](docs/en/ORBIT_WORKSPACE.md) or Server for a console. Start in an isolated virtual machine. These builds are for evaluation. The LTS filename does not imply production qualification.
 
 [Release notes](docs/en/RELEASE_NOTES.md) · [Versioned images](releases/v1.3.0-alpha.1/) · [First session](docs/en/MASTER_BOOK.md)

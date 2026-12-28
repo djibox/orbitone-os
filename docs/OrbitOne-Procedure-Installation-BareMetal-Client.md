@@ -4,6 +4,8 @@
 
 28 décembre 2026 · OrbitOne OS 1.3.0-alpha.1 · Évaluation technique
 
+Dans le compte rendu, séparez le clavier, le TrackPoint, le pavé tactile et la souris USB. Notez pour chacun le résultat et le délai avant un éventuel gel. Joignez le SHA-256 du média. Cochez « non testé » pour tout périphérique absent.
+
 ## Avant la séance
 
 Prévoir un PC x86-64 de laboratoire, une clé vide et, uniquement pour un essai d’installation, un disque cible sans données utiles. Conserver hors ligne une sauvegarde dont la restauration a été vérifiée. Écarter les comptes et données de production. La partition Data reste en clair.

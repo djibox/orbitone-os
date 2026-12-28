@@ -4,6 +4,8 @@
 
 For a first trial of version 1.3.0-alpha.1, sign in with a test account, then run `version`, `profile status`, `commands` and `hardware qa`. Press `q` to exit the pager. The catalog contains 209 entries including aliases. The desktop requires Glass and a compatible display. Blank disks do not automatically store session data.
 
+If the license screen seems frozen, press **↓** without confirming. Record whether the selection changes. The **F2** log at the license screen requires the [B1 development build](GLASS_B1_B2_P3.md).
+
 [Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
 
 ## 1. Boot from test media

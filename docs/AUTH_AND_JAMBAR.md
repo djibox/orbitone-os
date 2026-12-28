@@ -152,6 +152,8 @@ scalaires Unicode, pas des graphèmes complets.
 
 ### Bluetooth
 
+Pour la première connexion, prévoyez un clavier intégré fonctionnel ou USB filaire. Même la [découverte BLE en développement](GLASS_B1_B2_P3.md) ne prend pas en charge l’appairage.
+
 La connexion Bluetooth native reste indisponible. Un récepteur qui expose un clavier USB HID utilise le pilote USB.
 
 ## Première connexion

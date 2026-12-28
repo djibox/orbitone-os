@@ -2,6 +2,8 @@
 
 # OrbitOne OS — Approving a local network peer
 
+Seeing a network or wireless device grants no share access. Verify the Ethernet link and confirm peer identity through an independent channel before granting access.
+
 **1.3.0-alpha.1** · Use an isolated lab with an identified test machine and synthetic data. A DHCP lease or an address on the same subnet grants no sharing privileges. Check [test coverage](QUALIFICATION_ORBITONE.md) and [service configuration](services-configuration-guide.md).
 
 ## 1. Observe denial before granting access

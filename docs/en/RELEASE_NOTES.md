@@ -4,6 +4,10 @@
 
 December 28, 2026 · x86-64 · [Versioned images and checksums](../../releases/v1.3.0-alpha.1/) · [Test results](QUALIFICATION_ORBITONE.md)
 
+## Documentation update on December 28, 2026
+
+All four images and checksums remain unchanged. The [Glass B1, B2 and P3 preview](GLASS_B1_B2_P3.md) covers work completed after this release. Builds can report the same `version`. Check the full SHA-256 of each file.
+
 ## Choose an edition
 
 **Glass** includes the desktop and office suite. **Server** starts in the console. Start in an isolated VM with no production disks attached. Use the ISO for UEFI or the IMG for BIOS. The filenames retain the LTS suffix. This alpha is for evaluation only.

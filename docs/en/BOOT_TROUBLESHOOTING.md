@@ -2,6 +2,12 @@
 
 # Boot troubleshooting
 
+## Isolate a fault without reinstalling
+
+1. Verify the image against the [release manifest](../../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Capture the last visible state and redact private information.
+2. At the license screen, try an arrow key. On the desktop, try **F1** and `hardware qa`. Check the TrackPoint, touchpad and wired mouse separately. One working pointer cannot validate all three devices.
+3. If the desktop freezes, record whether the clock advances, whether the keyboard responds and whether you just saved settings. Use `hardware touchpad` only on [P3 development images](GLASS_B1_B2_P3.md).
+
 Start on a test PC. Keep the first error, boot mode, model and media digest. Avoid formatting drives during diagnosis.
 
 | Observation | Check | Action |

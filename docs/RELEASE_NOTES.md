@@ -4,6 +4,10 @@
 
 28 décembre 2026 · x86-64 · [Images et empreintes de cette version](../releases/v1.3.0-alpha.1/) · [Résultats des essais](QUALIFICATION_ORBITONE.md)
 
+## Mise à jour documentaire du 28 décembre 2026
+
+Les quatre images et leurs empreintes restent inchangées. Le [suivi de Glass B1, B2 et P3](GLASS_B1_B2_P3.md) décrit des travaux postérieurs à cette publication. La version affichée par `version` peut être identique. Vérifiez le SHA-256 complet de chaque fichier.
+
 ## Choisir son édition
 
 **Glass** propose le bureau et la suite bureautique. **Server** démarre en console. Commencez dans une machine virtuelle isolée, sans disque de production. Choisissez l’ISO pour UEFI ou l’IMG pour le BIOS. Le suffixe LTS est conservé dans les noms de fichiers. Cette alpha est réservée à l’évaluation.

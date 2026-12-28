@@ -2,6 +2,8 @@
 
 # OrbitOne OS on a test PC
 
+Before writing to disk, boot from USB and check text input and pointer movement with each required device. If the system freezes, pause the trial and follow [boot diagnostics](BOOT_TROUBLESHOOTING.md).
+
 December 28, 2026 · Kernel `1.3.0-alpha.1` · Development target `1.3.0-beta`
 
 ## Prepare a reversible trial

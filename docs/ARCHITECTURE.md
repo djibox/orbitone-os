@@ -2,6 +2,8 @@
 
 # OrbitOne OS — Architecture Système, Sécurité, Performance & UX
 
+Pour interpréter un diagnostic, distinguez la détection du contrôleur, l’identification du périphérique et les événements réellement reçus. Le [guide de développement](GLASS_B1_B2_P3.md) détaille les voies PS/2, USB et HID sur I²C ainsi que la différence entre relevé UEFI et réception Wi-Fi native.
+
 Le noyau modulaire x86-64 partage un socle entre Glass et Server. Les programmes en anneau 3 utilisent une politique par tâche, des copies utilisateur bornées et une ABI conservée lors du fork. Le verrou de synchronisation est libéré avant la restauration des interruptions. La profondeur des interruptions est suivie par processeur. La validation sur QEMU AArch64 et RISC-V porte sur les noyaux de démarrage dédiés.
 
 [Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)

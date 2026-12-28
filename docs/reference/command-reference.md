@@ -4,6 +4,8 @@
 
 The `commands` catalog has 209 entries including aliases. Use `explain config -e` for English help and `explain config -f` for French. Press Space for the next page, Enter for a line or `q` to exit. The example syntax below identifies a command. Review the full help before running operations that write data or change access.
 
+This list covers the public alpha. The `bluetooth` command and `hardware touchpad` diagnostic in the [development guide](../en/GLASS_B1_B2_P3.md) are outside this edition.
+
 Version `1.3.0-alpha.1` · [Network services and diagnostics](../en/ADMIN_MASTERBOOK_NETWORK_SERVICES.md)
 
 ## Operational checks

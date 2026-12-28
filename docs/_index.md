@@ -4,6 +4,8 @@
 
 [Images et empreintes](../README.md)
 
+[Aperçu des travaux sur Glass](GLASS_B1_B2_P3.md) · Démarrage, stabilité, Wi-Fi, Bluetooth LE et pavé tactile. Les manuels de l’alpha publiée suivent ci-dessous.
+
 ## Premiers pas
 
 - [Notes de version 1.3.0-alpha.1](RELEASE_NOTES.md)

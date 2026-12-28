@@ -4,6 +4,8 @@
 
 [Images and checksums](../../README.en.md)
 
+[Glass development preview](GLASS_B1_B2_P3.md) · Startup, stability, Wi-Fi, Bluetooth LE and touchpad. The manuals below cover the published alpha.
+
 ## Getting started
 
 - [Release notes for 1.3.0-alpha.1](RELEASE_NOTES.md)

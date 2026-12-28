@@ -2,6 +2,8 @@
 
 # OrbitOne OS sur un PC de test
 
+Avant toute écriture, démarrez sur la clé et vérifiez que vous pouvez saisir du texte et déplacer le pointeur avec chaque périphérique nécessaire. En cas de gel, interrompez la recette et suivez le [diagnostic](BOOT_TROUBLESHOOTING.md).
+
 Révision du 28 décembre 2026 · Noyau `1.3.0-alpha.1` · Cible de développement `1.3.0-beta`
 
 ## Préparer une expérience réversible

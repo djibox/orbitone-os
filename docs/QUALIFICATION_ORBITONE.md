@@ -2,6 +2,8 @@
 
 # OrbitOne 1.3.0-alpha.1 · Contrôle des images du 28 décembre 2026
 
+**Périmètre des résultats** · Les six démarrages ci-dessous concernent uniquement les fichiers publics identifiés par leurs empreintes. Les mesures de latence et les essais d’entrées du [guide de développement](GLASS_B1_B2_P3.md) portent sur d’autres images. Le fonctionnement du pavé tactile du L14 reste à vérifier sur la machine.
+
 Ces résultats concernent les [quatre fichiers courants](../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.
 
 | Micrologiciel | Support | Glass | Server |

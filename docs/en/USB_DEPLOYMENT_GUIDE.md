@@ -2,6 +2,8 @@
 
 # Prepare test USB media
 
+Two ISOs can share a name and version. Compare the full checksum before writing and keep the manifest with the image. The [B1, B2 and P3 tests](GLASS_B1_B2_P3.md) require development media.
+
 For [1.3.0-alpha.1](RELEASE_NOTES.md), use a separate test drive. Keep the old medium and its own checksum file together.
 
 ## Choose the right file

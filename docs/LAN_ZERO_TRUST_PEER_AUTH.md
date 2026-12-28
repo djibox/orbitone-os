@@ -2,6 +2,8 @@
 
 # OrbitOne OS — Autoriser un pair du réseau local
 
+La visibilité d’un réseau ou d’un appareil radio ne donne aucun droit de partage. Vérifiez la liaison Ethernet et l’identité du pair sur un canal indépendant avant d’autoriser un accès.
+
 **1.3.0-alpha.1** · Testez dans un laboratoire isolé avec un poste identifié et des données fictives. Un bail DHCP ou une adresse dans le même sous-réseau n’accorde aucun droit de partage. Vérifiez [le périmètre des essais](QUALIFICATION_ORBITONE.md) et [la configuration du service](services-configuration-guide.md).
 
 ## 1. Observer le refus avant toute autorisation

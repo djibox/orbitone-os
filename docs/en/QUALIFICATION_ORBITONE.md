@@ -2,6 +2,8 @@
 
 # OrbitOne 1.3.0-alpha.1 · Image verification · December 28, 2026
 
+**Scope** · The six boots below apply only to the public files identified by their checksums. The timing and input tests in the [development guide](GLASS_B1_B2_P3.md) used different images. Touchpad operation on the physical L14 remains unverified.
+
 These results apply to the [four current files](../../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Both x86-64 editions were tested with QEMU, Q35, one virtual CPU, 1 GiB of memory and no network adapter.
 
 | Firmware | Medium | Glass | Server |

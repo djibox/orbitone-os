@@ -4,6 +4,8 @@
 
 December 28, 2026 · OrbitOne OS 1.3.0-alpha.1 · Technical evaluation
 
+Record keyboard, TrackPoint, touchpad and USB mouse results separately. Include time to any freeze and the media SHA-256. Mark missing devices as untested.
+
 ## Before the session
 
 Use an x86-64 lab PC, an empty USB drive and, only for installation trials, a separate disposable target. Keep an offline backup and verify a restore. Exclude production accounts and data. The Data partition remains unencrypted.

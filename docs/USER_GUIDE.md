@@ -4,6 +4,8 @@
 
 Pour un premier essai de la version 1.3.0-alpha.1, ouvrir une session de test, puis exécuter `version`, `profile status`, `commands` et `hardware qa`. Appuyer sur `q` pour quitter le défilement. Le catalogue contient 209 entrées, alias compris. Le bureau est réservé à Glass sur écran compatible. Un disque vierge ne reçoit pas automatiquement les données de la session.
 
+Si l’écran semble bloqué à la licence, essayez **↓** sans valider. Notez si la sélection change. Le journal **F2** à la licence appartient à la [version de développement B1](GLASS_B1_B2_P3.md).
+
 [Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
 
 ## 1. Démarrer sur un support de test

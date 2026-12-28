@@ -2,6 +2,12 @@
 
 # Diagnostic du démarrage
 
+## Isoler une panne sans réinstaller
+
+1. Vérifiez l’empreinte de l’image avec le [manifeste de la publication](../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Photographiez le dernier état visible en masquant les informations privées.
+2. À la licence, utilisez une flèche pour tester le clavier. Sur le bureau, essayez **F1** puis `hardware qa`. Comparez séparément TrackPoint, pavé tactile et souris filaire. Un seul pointeur mobile ne valide pas les trois périphériques.
+3. En cas de gel, notez si l’horloge avance, si le clavier répond et si vous veniez d’enregistrer un réglage. Réservez `hardware touchpad` aux [images de développement P3](GLASS_B1_B2_P3.md).
+
 Commencer sur une machine de test. Conserver le premier message d’erreur, le mode de démarrage, le modèle du PC et l’empreinte du média. Éviter tout reformatage pendant le diagnostic.
 
 | Observation | Contrôle | Action |

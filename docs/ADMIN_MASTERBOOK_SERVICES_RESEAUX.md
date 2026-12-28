@@ -2,6 +2,8 @@
 
 # OrbitOne OS — Manuel d’administration réseau
 
+Une carte détectée par `hardware qa` peut rester sans liaison. Avant de tester un service, vérifiez l’interface Ethernet, l’adresse et la route. Le [relevé Wi-Fi et l’écoute Bluetooth LE en développement](GLASS_B1_B2_P3.md) ne fournissent pas de connexion IP.
+
 **Version 1.3.0-alpha.1 · x86-64**. Travaillez sur un segment isolé avec une console locale et un client de test. Les essais réseau de cette alpha portent sur des machines virtuelles. L’interopérabilité avec un domaine Windows et l’endurance sur matériel physique restent à qualifier.
 
 [Configuration des services](services-configuration-guide.md) · [Droits des pairs](LAN_ZERO_TRUST_PEER_AUTH.md) · [Essais Windows](WINDOWS_CLIENT_TESTING_GUIDE.md) · [Résultats](QUALIFICATION_ORBITONE.md)

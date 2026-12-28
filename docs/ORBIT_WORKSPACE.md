@@ -2,6 +2,8 @@
 
 # Orbit Workspace 3.0
 
+**Essai de stabilité** · Sur une session de test, ouvrez puis fermez Fichiers, Console, Moniteur et Réglages après avoir enregistré votre travail. Notez le délai et la dernière action si le clavier et le pointeur cessent de répondre. Les [correctifs B2 et le pilote P3](GLASS_B1_B2_P3.md) sont en développement.
+
 **Glass x86-64 · 1.3.0-alpha.1 · Guide des images de test**
 
 ## Essayer Glass et préparer une installation

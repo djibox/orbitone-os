@@ -4,6 +4,8 @@
 
 Le catalogue du shell contient 209 entrées, alias compris. `commands` affiche les entrées du noyau utilisé. Consulter `explain config -f` pour une fiche en français. Espace avance d’une page, Entrée d’une ligne et `q` ferme le défilement. La syntaxe proposée sert de repère. Lire l’aide complète avant une opération qui modifie des données ou des droits.
 
+Cette liste correspond à l’alpha publique. `bluetooth` et le diagnostic `hardware touchpad` du [guide de développement](../../GLASS_B1_B2_P3.md) ne font pas partie de cette édition.
+
 Version `1.3.0-alpha.1` · [Services réseau et diagnostics](../../ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)
 
 ## Contrôles opérateur

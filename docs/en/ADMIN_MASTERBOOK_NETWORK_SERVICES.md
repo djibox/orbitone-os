@@ -2,6 +2,8 @@
 
 # OrbitOne OS network administration guide
 
+A controller listed by `hardware qa` can still lack a link. Check the Ethernet interface, address and route before testing a service. The [Wi-Fi survey and Bluetooth LE discovery under development](GLASS_B1_B2_P3.md) do not establish IP connectivity.
+
 **Version 1.3.0-alpha.1 · x86-64**. Use an isolated segment, a local console and a test client. Network tests for this alpha used virtual machines. Windows domain interoperability and sustained workloads on physical hardware still need qualification.
 
 [Service configuration](services-configuration-guide.md) · [Peer permissions](LAN_ZERO_TRUST_PEER_AUTH.md) · [Windows tests](WINDOWS_CLIENT_TESTING_GUIDE.md) · [Results](QUALIFICATION_ORBITONE.md)

@@ -1,4 +1,4 @@
-> **Français** · [English](en/ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md)
+> [Manuels](_index.md) · Sécuriser · **Alpha publique** · [English](en/ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md)
 
 # Persistance et récupération des données
 

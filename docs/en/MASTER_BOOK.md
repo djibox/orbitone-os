@@ -1,4 +1,4 @@
-[Français](../MASTER_BOOK.md) · **English**
+> [Manuals](_index.md) · Discover · **Public alpha** · [Français](../MASTER_BOOK.md)
 
 # First session on OrbitOne OS
 

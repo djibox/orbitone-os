@@ -1,4 +1,4 @@
-> **Language:** [Français](../ARCHITECTURE.md) | **English**
+> [Manuals](_index.md) · Explore further · **Public alpha** · [Français](../ARCHITECTURE.md)
 
 # OrbitOne OS — System Architecture, Security, Performance & UX
 

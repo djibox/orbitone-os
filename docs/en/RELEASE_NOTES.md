@@ -1,4 +1,4 @@
-[Français](../RELEASE_NOTES.md) · **English**
+> [Manuals](_index.md) · Discover · **Public alpha** · [Français](../RELEASE_NOTES.md)
 
 # OrbitOne OS 1.3.0-alpha.1
 

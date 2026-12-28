@@ -1,8 +1,12 @@
-> [Français](../USB_DEPLOYMENT_GUIDE.md) · **English**
+> [Manuals](_index.md) · Get started · **Public alpha** · [Français](../USB_DEPLOYMENT_GUIDE.md)
 
 # Prepare test USB media
 
-Two ISOs can share a name and version. Compare the full checksum before writing and keep the manifest with the image. The [B1, B2 and P3 tests](GLASS_B1_B2_P3.md) require development media.
+**Trial without installation** · For a desktop on a UEFI PC, choose `OrbitOne-Glass-LTS.iso`. For console only, use `OrbitOne-Server-LTS.iso`. Use IMG files for BIOS.
+
+1. Compare all 64 SHA-256 digits with the manifest for this exact build. On Windows, run `Get-FileHash OrbitOne-Glass-LTS.iso -Algorithm SHA256` in PowerShell, adjusting the filename. On macOS, use `shasum -a 256` and on Linux `sha256sum` followed by the filename. Stop on any mismatch.
+2. **Writing erases the selected drive.** Check its model and capacity. In Rufus, select the empty drive and the ISO. Choose DD mode if offered.
+3. Select the drive’s UEFI entry. Read the license before deciding. Leave the installer closed. If startup fails, see the [troubleshooting guides](FIELD_GUIDE.md).
 
 For [1.3.0-alpha.1](RELEASE_NOTES.md), use a separate test drive. Keep the old medium and its own checksum file together.
 

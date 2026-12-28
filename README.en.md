@@ -1,26 +1,41 @@
-[Français](README.md) · **English**
+[Français](README.md)　·　[All guides](docs/en/_index.md)　·　[Offline manual](docs/OrbitOne.html)
+
+![OrbitOne OS · Documentation](docs/assets/obsidian-gold.svg)
 
 # OrbitOne OS
 
-**x86-64 test images · December 28, 2026 · Kernel 1.3.0-alpha.1**
+**Public alpha　/　1.3.0-alpha.1　/　x86-64**
 
-**In development** · The [Glass B1, B2 and P3 guide](docs/en/GLASS_B1_B2_P3.md) covers the new boot log, desktop freeze fixes, wireless diagnostics and experimental touchpad driver. The downloads below do not include these changes.
+OrbitOne is an experimental operating system written in Rust. Choose **Glass** for the desktop and office suite, or **Server** to manage the system from a console. Start in an isolated virtual machine.
 
-Choose Glass for the [desktop](docs/en/ORBIT_WORKSPACE.md) or Server for a console. Start in an isolated virtual machine. These builds are for evaluation. The LTS filename does not imply production qualification.
+**[Try without installing](docs/en/USB_DEPLOYMENT_GUIDE.md)**　·　**[Troubleshoot a problem](docs/en/FIELD_GUIDE.md)**　·　[Features and limits](docs/en/FEATURES.md)
 
-[Release notes](docs/en/RELEASE_NOTES.md) · [Versioned images](releases/v1.3.0-alpha.1/) · [First session](docs/en/MASTER_BOOK.md)
+For offline reading, open the [bilingual manual](docs/OrbitOne.html), select **Download raw file** and open the saved file in your browser.
+
+## Choose a test image
 
 | Edition | ISO · UEFI | IMG · BIOS |
 | --- | --- | --- |
 | Glass · desktop | [Glass ISO](releases/OrbitOne-Glass-LTS.iso) | [Glass IMG](releases/OrbitOne-Glass-LTS.img) |
 | Server · console | [Server ISO](releases/OrbitOne-Server-LTS.iso) | [Server IMG](releases/OrbitOne-Server-LTS.img) |
 
-## Verify and boot
+[Release notes](docs/en/RELEASE_NOTES.md) · [Versioned images](releases/v1.3.0-alpha.1/) · [First session](docs/en/MASTER_BOOK.md)
 
-1. Download the image and [SHA256SUMS.txt](releases/SHA256SUMS.txt) from the same revision. On GitHub, open the file and select **Download raw file**.
-2. Run `sha256sum OrbitOne-Glass-LTS.iso` on Linux, `shasum -a 256 OrbitOne-Glass-LTS.iso` on macOS or `Get-FileHash OrbitOne-Glass-LTS.iso -Algorithm SHA256` in PowerShell. Substitute your filename and compare the full digest. Stop on a mismatch.
-3. Use UEFI for the ISO or attach the IMG as a raw BIOS disk. After sign-in check `version`, `profile status` and `hardware qa`. See the [six boot tests](docs/en/QUALIFICATION_ORBITONE.md).
+> [!WARNING]
+> Writing erases the USB drive. Installation repartitions the target and leaves Data unencrypted. Use blank media and a verified backup. The LTS filename label carries no production support guarantee.
 
-**Writing the ISO erases the USB drive. Disk installation repartitions the target. Data remains unencrypted.** Use disposable media and keep a verified offline backup.
+Use **Download raw file** to save your image and its [SHA-256 manifest](releases/SHA256SUMS.txt). Run `sha256sum OrbitOne-Glass-LTS.iso` on Linux, `shasum -a 256 OrbitOne-Glass-LTS.iso` on macOS or `Get-FileHash OrbitOne-Glass-LTS.iso -Algorithm SHA256` in PowerShell. Substitute your filename and compare the full digest. Stop on a mismatch.
 
-[Manuals](docs/en/_index.md) · [USB guide](docs/en/USB_DEPLOYMENT_GUIDE.md) · [Troubleshooting](docs/en/BOOT_TROUBLESHOOTING.md) · [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+## Explore Glass
+
+Press **F7**, enter `otext` and confirm. Save a sample document with **Ctrl + S**, then open it again with **F3**.
+
+[![Glass desktop preview in QEMU](docs/screenshots/orbit-workspace-dark.png)](docs/en/ORBIT_WORKSPACE.md)
+
+[Desktop and office](docs/en/ORBIT_WORKSPACE.md) · [Server administration](docs/en/ADMIN_MASTERBOOK_NETWORK_SERVICES.md) · [Commands](docs/reference/command-reference.md)
+
+## Track development
+
+The [six QEMU boots](docs/en/QUALIFICATION_ORBITONE.md) cover the public images. The [B1, B2 and P3 changes](docs/en/GLASS_B1_B2_P3.md) are separate from these downloads.
+
+[License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)

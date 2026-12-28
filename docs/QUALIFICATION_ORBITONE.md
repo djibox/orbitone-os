@@ -1,4 +1,4 @@
-> **Français** · [English](en/QUALIFICATION_ORBITONE.md)
+> [Manuels](_index.md) · Découvrir · **Alpha publique** · [English](en/QUALIFICATION_ORBITONE.md)
 
 # OrbitOne 1.3.0-alpha.1 · Contrôle des images du 28 décembre 2026
 

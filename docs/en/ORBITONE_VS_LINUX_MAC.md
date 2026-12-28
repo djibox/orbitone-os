@@ -1,4 +1,4 @@
-> [Français](../ORBITONE_VS_LINUX_MAC.md) · **English**
+> [Manuals](_index.md) · Explore further · **Public alpha** · [Français](../ORBITONE_VS_LINUX_MAC.md)
 
 # Comparing OrbitOne with Linux, Windows, macOS and HarmonyOS
 

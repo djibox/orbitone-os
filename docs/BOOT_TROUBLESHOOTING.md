@@ -1,6 +1,8 @@
-> **Français** · [English](en/BOOT_TROUBLESHOOTING.md)
+> [Manuels](_index.md) · Dépanner · **Alpha publique** · [English](en/BOOT_TROUBLESHOOTING.md)
 
 # Diagnostic du démarrage
+
+**[Choisir un symptôme](FIELD_GUIDE.md)** · Clé USB, licence, pavé tactile, bureau, Wi-Fi, Bluetooth et récupération.
 
 ## Isoler une panne sans réinstaller
 

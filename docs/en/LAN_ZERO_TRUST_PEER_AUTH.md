@@ -1,4 +1,4 @@
-> **Language:** [Français](../LAN_ZERO_TRUST_PEER_AUTH.md) | **English**
+> [Manuals](_index.md) · Protect · **Public alpha** · [Français](../LAN_ZERO_TRUST_PEER_AUTH.md)
 
 # OrbitOne OS — Approving a local network peer
 

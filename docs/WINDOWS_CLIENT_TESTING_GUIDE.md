@@ -1,4 +1,4 @@
-> **Langue :** **Français** | [English](en/WINDOWS_CLIENT_TESTING_GUIDE.md)
+> [Manuels](_index.md) · Administrer · **Alpha publique** · [English](en/WINDOWS_CLIENT_TESTING_GUIDE.md)
 
 # OrbitOne OS — Essais depuis Windows 10 ou 11
 

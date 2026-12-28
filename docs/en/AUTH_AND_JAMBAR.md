@@ -1,4 +1,4 @@
-> **Language:** [Français](../AUTH_AND_JAMBAR.md) | **English**
+> [Manuals](_index.md) · Protect · **Public alpha** · [Français](../AUTH_AND_JAMBAR.md)
 
 # OrbitOne — Mandatory Authentication, Password Policy & `jambar` Command
 

@@ -1,4 +1,4 @@
-> [Français](../GLASS_B1_B2_P3.md) · **English**
+> [Manuals](_index.md) · Explore further · **P3 preview** · [Français](../GLASS_B1_B2_P3.md)
 
 # Glass · startup, desktop stability and hardware
 

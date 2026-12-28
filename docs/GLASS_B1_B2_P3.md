@@ -1,4 +1,4 @@
-> **Français** · [English](en/GLASS_B1_B2_P3.md)
+> [Manuels](_index.md) · Approfondir · **Aperçu P3** · [English](en/GLASS_B1_B2_P3.md)
 
 # Glass · démarrage, stabilité et périphériques
 

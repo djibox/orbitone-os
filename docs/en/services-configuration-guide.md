@@ -1,4 +1,4 @@
-> **Language:** [Français](../services-configuration-guide.md) | **English**
+> [Manuals](_index.md) · Administer · **Public alpha** · [Français](../services-configuration-guide.md)
 
 # Configuring OrbitOne OS network services
 

@@ -1,4 +1,4 @@
-> **Français** · [English](en/OrbitOne-Procedure-Installation-BareMetal-Client.md)
+> [Manuels](_index.md) · Démarrer · **Alpha publique** · [English](en/OrbitOne-Procedure-Installation-BareMetal-Client.md)
 
 # Fiche de recette sur poste de test
 

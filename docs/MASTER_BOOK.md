@@ -1,3 +1,5 @@
+> [Manuels](_index.md) · Découvrir · **Alpha publique** · [English](en/MASTER_BOOK.md)
+
 # Manuel pratique OrbitOne OS
 
 Pour votre premier relevé, notez le SHA-256, le mode UEFI ou BIOS et le résultat de `hardware qa`. Les commandes du [guide B1 à P3](GLASS_B1_B2_P3.md) concernent les images de développement.

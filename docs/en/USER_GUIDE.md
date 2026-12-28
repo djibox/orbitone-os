@@ -1,4 +1,4 @@
-> **Language:** [Français](../USER_GUIDE.md) | **English**
+> [Manuals](_index.md) · Use · **Public alpha** · [Français](../USER_GUIDE.md)
 
 # OrbitOne OS — User Guide, Getting Started & Learning Path
 

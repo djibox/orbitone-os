@@ -1,4 +1,4 @@
-> **Langue :** **Français** | [English](en/UBUNTU_MIGRATION_GUIDE.md)
+> [Manuels](_index.md) · Démarrer · **Alpha publique** · [English](en/UBUNTU_MIGRATION_GUIDE.md)
 
 # Essai de migration depuis Ubuntu
 

@@ -1,4 +1,4 @@
-> **Français** · [English](en/OWEB_GLASS.md)
+> [Manuels](_index.md) · Utiliser · **Alpha publique** · [English](en/OWEB_GLASS.md)
 
 # Oweb Glass
 

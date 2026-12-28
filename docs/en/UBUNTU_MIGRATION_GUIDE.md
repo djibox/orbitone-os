@@ -1,4 +1,4 @@
-> **Language:** [Français](../UBUNTU_MIGRATION_GUIDE.md) | **English**
+> [Manuals](_index.md) · Get started · **Public alpha** · [Français](../UBUNTU_MIGRATION_GUIDE.md)
 
 # Trial migration from Ubuntu
 

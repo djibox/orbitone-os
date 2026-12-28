@@ -1,4 +1,4 @@
-> [Français](../ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md) · **English**
+> [Manuals](_index.md) · Protect · **Public alpha** · [Français](../ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md)
 
 # Persistence and data recovery
 

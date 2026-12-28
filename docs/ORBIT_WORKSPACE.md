@@ -1,8 +1,6 @@
-**Français** · [English](en/ORBIT_WORKSPACE.md)
+> [Manuels](_index.md) · Utiliser · **Alpha publique** · [English](en/ORBIT_WORKSPACE.md)
 
 # Orbit Workspace 3.0
-
-**Essai de stabilité** · Sur une session de test, ouvrez puis fermez Fichiers, Console, Moniteur et Réglages après avoir enregistré votre travail. Notez le délai et la dernière action si le clavier et le pointeur cessent de répondre. Les [correctifs B2 et le pilote P3](GLASS_B1_B2_P3.md) sont en développement.
 
 **Glass x86-64 · 1.3.0-alpha.1 · Guide des images de test**
 
@@ -194,3 +192,7 @@ Le rendu et les événements souris s'exécutent dans la boucle principale, hors
 ## Polices
 
 Les masques DejaVu Sans sont embarqués. Aucune bibliothèque de polices n'est nécessaire à l'exécution. Voir [la licence](gui-font-LICENSE). Les caractères hors Latin-1 utilisent le rendu Unicode bitmap existant. La couverture typographique reste celle de ces polices.
+
+## En cas de gel
+
+**Essai de stabilité** · Sur une session de test, ouvrez puis fermez Fichiers, Console, Moniteur et Réglages après avoir enregistré votre travail. Notez le délai et la dernière action si le clavier et le pointeur cessent de répondre. Les [correctifs B2 et le pilote P3](GLASS_B1_B2_P3.md) sont en développement.

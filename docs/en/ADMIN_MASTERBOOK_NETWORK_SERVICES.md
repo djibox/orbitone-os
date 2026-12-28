@@ -1,4 +1,4 @@
-> **Language:** [Français](../ADMIN_MASTERBOOK_SERVICES_RESEAUX.md) | **English**
+> [Manuals](_index.md) · Administer · **Public alpha** · [Français](../ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)
 
 # OrbitOne OS network administration guide
 

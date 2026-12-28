@@ -1,4 +1,4 @@
-> **Langue :** **Français** | [English](en/LAN_ZERO_TRUST_PEER_AUTH.md)
+> [Manuels](_index.md) · Sécuriser · **Alpha publique** · [English](en/LAN_ZERO_TRUST_PEER_AUTH.md)
 
 # OrbitOne OS — Autoriser un pair du réseau local
 

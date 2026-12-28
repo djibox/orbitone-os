@@ -1,4 +1,4 @@
-> **Langue :** **Français** | [English](en/AUTH_AND_JAMBAR.md)
+> [Manuels](_index.md) · Sécuriser · **Alpha publique** · [English](en/AUTH_AND_JAMBAR.md)
 
 # OrbitOne — Authentification Obligatoire, Politique de Mots de Passe & Commande `jambar`
 

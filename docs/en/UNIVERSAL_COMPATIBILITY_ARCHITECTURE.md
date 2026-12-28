@@ -1,4 +1,4 @@
-> **Language:** [Français](../UNIVERSAL_COMPATIBILITY_ARCHITECTURE.md) | **English**
+> [Manuals](_index.md) · Discover · **Public alpha** · [Français](../UNIVERSAL_COMPATIBILITY_ARCHITECTURE.md)
 
 # Compatibility with other systems
 

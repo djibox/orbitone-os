@@ -1,4 +1,4 @@
-> [Français](../OrbitOne-Procedure-Installation-BareMetal.md) · **English**
+> [Manuals](_index.md) · Get started · **Public alpha** · [Français](../OrbitOne-Procedure-Installation-BareMetal.md)
 
 # OrbitOne OS on a test PC
 

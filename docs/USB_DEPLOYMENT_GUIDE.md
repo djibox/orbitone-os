@@ -1,8 +1,12 @@
-> **Français** · [English](en/USB_DEPLOYMENT_GUIDE.md)
+> [Manuels](_index.md) · Démarrer · **Alpha publique** · [English](en/USB_DEPLOYMENT_GUIDE.md)
 
 # Préparer un support USB de test
 
-Deux ISO peuvent porter le même nom et afficher la même version. Comparez l’empreinte complète avant toute écriture et conservez le manifeste avec l’image. Les [tests B1, B2 et P3](GLASS_B1_B2_P3.md) nécessitent un support de développement.
+**Essai sans installation** · Pour un PC UEFI avec bureau, choisissez `OrbitOne-Glass-LTS.iso`. Pour la console seule, utilisez `OrbitOne-Server-LTS.iso`. Réservez les IMG au BIOS.
+
+1. Comparez les 64 caractères du SHA-256 au manifeste de la même révision. Sous Windows, lancez `Get-FileHash OrbitOne-Glass-LTS.iso -Algorithm SHA256` dans PowerShell en adaptant le nom du fichier. Sous macOS, utilisez `shasum -a 256` et sous Linux `sha256sum`, suivis du nom du fichier. Arrêtez en cas d’écart.
+2. **L’écriture efface la clé sélectionnée.** Vérifiez son modèle et sa capacité. Dans Rufus, sélectionnez la clé vide et l’ISO. Choisissez le mode DD s’il est proposé.
+3. Démarrez sur l’entrée UEFI de la clé. À la licence, lisez le contrat avant de choisir. Gardez l’installateur fermé. Si le démarrage échoue, ouvrez les [fiches de dépannage](FIELD_GUIDE.md).
 
 Pour la [version 1.3.0-alpha.1](RELEASE_NOTES.md), utiliser une clé de test distincte. Conserver l’ancien support avec son propre manifeste.
 

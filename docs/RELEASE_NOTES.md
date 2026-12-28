@@ -1,4 +1,4 @@
-**Français** · [English](en/RELEASE_NOTES.md)
+> [Manuels](_index.md) · Découvrir · **Alpha publique** · [English](en/RELEASE_NOTES.md)
 
 # OrbitOne OS 1.3.0-alpha.1
 

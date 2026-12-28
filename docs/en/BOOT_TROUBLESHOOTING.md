@@ -1,6 +1,8 @@
-> [Français](../BOOT_TROUBLESHOOTING.md) · **English**
+> [Manuals](_index.md) · Troubleshoot · **Public alpha** · [Français](../BOOT_TROUBLESHOOTING.md)
 
 # Boot troubleshooting
+
+**[Choose a symptom](FIELD_GUIDE.md)** · USB drive, license, touchpad, desktop, Wi-Fi, Bluetooth and recovery.
 
 ## Isolate a fault without reinstalling
 

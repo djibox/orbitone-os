@@ -1,4 +1,4 @@
-> [Français](../OrbitOne-Procedure-Installation-BareMetal-Client.md) · **English**
+> [Manuals](_index.md) · Get started · **Public alpha** · [Français](../OrbitOne-Procedure-Installation-BareMetal-Client.md)
 
 # Test workstation acceptance sheet
 

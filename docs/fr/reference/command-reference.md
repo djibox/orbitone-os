@@ -1,4 +1,4 @@
-> **Langue :** **Français** | [English](../../reference/command-reference.md)
+> [Manuels](../../_index.md) · Approfondir · **Alpha publique** · [English](../../reference/command-reference.md)
 
 # Référence des commandes du shell
 

@@ -1,4 +1,4 @@
-> [Français](../QUALIFICATION_ORBITONE.md) · **English**
+> [Manuals](_index.md) · Discover · **Public alpha** · [Français](../QUALIFICATION_ORBITONE.md)
 
 # OrbitOne 1.3.0-alpha.1 · Image verification · December 28, 2026
 

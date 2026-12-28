@@ -2,6 +2,10 @@
 
 # OrbitOne — Zero-Trust Authorization of External OSes on the Local Network (LAN)
 
+Use an isolated network. Peer detection, local checks and an authorized transfer are separate observations. Test denial, then an authorized exchange from another machine. Revoke access and verify denial again.
+
+[Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
+
 ## 1. The Principle in Brief
 
 By default, **OrbitOne enforces a strict Zero-Trust policy on the local area network (LAN)**:
@@ -43,7 +47,7 @@ sequenceDiagram
 A **Windows**, **Linux**, or **macOS** workstation on the same local network attempts to read or write a file on OrbitOne (for example via WebDAV on port `80`, SMB2 on port `445`, or NFSv3 on port `2049`).
 
 ### Step 2 — OrbitOne immediately blocks the request and logs the attempt
-The network dispatcher ([net_dispatch.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/net_dispatch.rs)) queries the control module ([peer_auth.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/peer_auth.rs)):
+The network dispatcher queries the control module:
 - If the peer is not authorized, the request is **immediately rejected**:
   - **HTTP / WebDAV**: `403 Forbidden` response (`OrbitOne Zero-Trust LAN: Admin authorization required`).
   - **SMB2**: `STATUS_ACCESS_DENIED` (`0xC000_0022`) response.
@@ -88,27 +92,9 @@ Once the administrator has approved the peer, the remote machine can access the 
 
 ---
 
-## 3. Full Step-by-Step Process: Cable / Wi-Fi Connection & Zero-Trust LAN
+## 3. Link changes
 
-When a user plugs in an Ethernet cable or connects to Wi-Fi after booting from a USB drive or hard disk, OrbitOne automatically runs the following chain without ever compromising the Zero-Trust model:
-
-1. **Step 1 — Hardware control (`OrbitGuard` / `devices`)**:
-   - Known integrated PCI interfaces (`e1000`/`e1000e`, `rtl8169`) and Wi-Fi adapters are initialized at boot.
-   - If an external USB adapter is hot-plugged, it remains subject to `OrbitGuard` (`devices`) Zero-Trust governance.
-2. **Step 2 — Automatic link detection (`Link Up` / Wi-Fi) in [main.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/main.rs)**:
-   - As soon as `e1000::is_link_up()` transitions from `false` to `true`, the kernel automatically initiates a DHCP request (`net::begin_dhcp` + `send_dhcp_discover`) if no lease is active.
-   - Likewise, any Wi-Fi connection state change (`arch::wifi::current_connection()`) is detected in the main loop.
-3. **Step 3 — Automatic update of configuration files (no plaintext secrets)**:
-   - Whenever an IP/gateway/DNS changes or an Ethernet/Wi-Fi link changes state, the kernel calls `net::persist_network_config_files()` ([net.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/network/net.rs#L223)):
-     - `/etc/network.conf`: active interface (`eth0` or `wlan0`), mode (`dhcp`/`static`), IP, netmask, gateway, DNS.
-     - `/etc/resolv.conf`: active DNS server.
-     - `/etc/wifi.conf`: interface, state (`connected`/`disconnected`), SSID, and IP — **no Wi-Fi password/PSK is ever written in plaintext**.
-   - Writing marks the persistent store as dirty (`PERSIST_DIRTY`), and `persistence::sync_if_dirty()` automatically saves these files to the USB drive or hard disk every 3 seconds.
-4. **Step 4 — Strict Zero-Trust enforcement on the new network**:
-   - **Having an IP address on the network grants no trust to other machines.**
-   - Even after obtaining a DHCP lease or connecting to Wi-Fi, every remote machine (Windows, Linux, macOS, or another OrbitOne) remains blocked by default (`403 Forbidden` / `STATUS_ACCESS_DENIED`) until explicitly approved by the administrator (`UID 0`) via `share peer allow <ip> [ro|rw|full] [ttl_s]`.
-
----
+Check the interface and its IP address after each reconnect. A DHCP lease does not grant access to shares. Test on wired Ethernet first. Physical Wi-Fi remains unqualified.
 
 ## 4. Access Levels (Scopes)
 
@@ -127,15 +113,3 @@ When a user plugs in an Ethernet cable or connects to Wi-Fi after booting from a
 - **Automatic expiration (TTL)**: temporary rules (`expires_at_tick`) are automatically purged before each access check.
 - **Memory exhaustion protection (DoS)**: internal tables are strictly bounded (`MAX_PEERS = 64` rules, `MAX_PENDING = 32` pending requests, `MAX_AUDIT_LOG = 128` audit events).
 - **Traceability**: every authorization, denial, block, or revocation is recorded in the internal audit log (`audit_log`).
-
----
-
-## 6. Technical References
-
-- Zero-Trust authorization module: [peer_auth.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/security/peer_auth.rs)
-- Network frame filtering (HTTP/WebDAV, SMB2, NFSv3, SSH-2 port 22, cleartext FTP port 21 blocked, Kerberos, LDAP, DCE-RPC): [net_dispatch.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/network/net_dispatch.rs)
-- Network persistence & DHCP: [net.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/network/net.rs) and [main.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/main.rs)
-- `share peer` / `peers` administration commands: [share.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/commands/share.rs)
-
-> [!NOTE]
-> **SSH-2 (port 22) & FTP (port 21):** Any unapproved incoming SSH attempt is rejected immediately (`TCP RST+ACK`) with a single console `[PEER-AUTH][ALERTE]` notification (approvable via `peers allow <ip> rw`). Cleartext FTP (port 21) triggers the same audit alert and remains permanently blocked (`530 FTP cleartext disabled`) under Zero-Trust policy.

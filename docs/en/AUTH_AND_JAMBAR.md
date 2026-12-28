@@ -2,6 +2,10 @@
 
 # OrbitOne — Mandatory Authentication, Password Policy & `jambar` Command
 
+Check `sudo -l`, denial when no rule applies, the authentication challenge after granting the operator role and revocation with `sudo -k` separately. The BIOS test requires a `SUDO_EXEC` event in `/var/log/auth.log` after authorization. Restrict log review to administrators.
+
+[Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
+
 ## Keyboards and Multilingual Input
 
 Native PS/2 and USB HID (xHCI) keyboards support **36 layouts**. Without configuration,
@@ -87,7 +91,7 @@ The OrbitOne kernel sends all its serial streams (banners, box borders, bullets,
 
 **Fix on Windows (PowerShell 5.1 / 7+):**
 
-1. **One-off session:** Before starting QEMU or `cargo run`, switch the console to UTF-8:
+1. **One-off session:** Before starting QEMU, switch the console to UTF-8:
    ```powershell
    chcp 65001
    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -184,40 +188,6 @@ effort, no radio connection has been validated. Bluetooth must therefore not be
 presented as operational. A receiver that already exposes a USB HID keyboard
 uses the USB path; that does not constitute native Bluetooth support.
 
-### Validation and Maintenance
-
-`bash scripts/test_lib_unit.sh` covers layout tables, identification without
-arbitrary choice, invalid UTF-8, Unicode editing, bounded secrets, font,
-composition, IMEs, HID/NKRO reports, separate report IDs, LED reports, and
-mapping preservation during huge-page splitting.
-
-After `cargo bootimage`:
-
-```sh
-python3 scripts/test_keyboard_qmp.py --layout 1 --usb --unicode --ime --hotplug --hotplug-cycles 20
-python3 scripts/test_keyboard_qmp.py --layout 1 --unicode
-python3 scripts/test_keyboard_qmp.py --layout 29 --unicode
-python3 scripts/test_unicode_serial.py
-```
-
-These QEMU tests use temporary copies of the kernel and a disposable disk.
-They verify PS/2 IRQs, identification/menu, login, accented passwords,
-multilingual commands, and restoration after a cold boot.
-Indices 0 to 35 follow the menu order minus one.
-
-Regenerating data (development tools only):
-
-```sh
-python3 tools/generate_keyboard_tables.py
-python3 tools/generate_unicode_widths.py
-python3 tools/generate_console_font.py
-```
-
-The generators use development system data. The embedded tables are versioned
-and add no runtime dependencies.
-Related notices are in `keyboard-tables-LICENSE`, `compose-tables-LICENSE`,
-`unicode-data-LICENSE`, and `console-font-LICENSE`.
-
 ## 1. Mandatory Authentication at Boot
 
 Starting with this release, **every interactive session on OrbitOne starts locked** (`[LOCKED: login required]`). No administrative or data-access command can be executed before authenticating with `login <user> <password>`.
@@ -240,7 +210,7 @@ During bare-metal installation (`install target`) or system initialization, the 
 
 ## 3. Password Policy (Complexity, Length & Expiration)
 
-Every new password (`useradd`, `passwd`) must satisfy the following rules ([auth.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/auth.rs)):
+Every new password (`useradd`, `passwd`) must satisfy the following rules:
 
 | Criterion | Value / Rule |
 | :--- | :--- |
@@ -254,7 +224,7 @@ Every new password (`useradd`, `passwd`) must satisfy the following rules ([auth
 
 ## 4. Privilege Elevation with `jambar` (`sudo` Equivalent)
 
-On OrbitOne, commands requiring `root` (`UID 0`) privileges — such as `install`, `useradd`, `userdel`, `usermod`, `groupadd`, `fdisk`, `fsck`, `mount`, `umount`, `firewall`, `route`, or `share peer ...` — must be prefixed with **`jambar`** when using a standard account ([su.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/commands/su.rs)):
+On OrbitOne, commands requiring `root` (`UID 0`) privileges — such as `install`, `useradd`, `userdel`, `usermod`, `groupadd`, `fdisk`, `fsck`, `mount`, `umount`, `firewall`, `route`, or `share peer ...` — must be prefixed with **`jambar`** when using a standard account:
 
 ```sh
 # Run a command with administrator privileges

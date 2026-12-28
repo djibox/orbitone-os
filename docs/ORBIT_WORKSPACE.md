@@ -2,6 +2,10 @@
 
 # Orbit Workspace 3.0
 
+La sonde Glass contrôle le focus, le déplacement, la réduction, l’ouverture d’un éditeur et un rendu hors écran. Elle laisse le consentement à la licence inchangé. Vérifier séparément l’affichage réel, le clavier et la souris. Le panneau Wi-Fi affiche les observations locales. Une batterie sans profil matériel validé reste indisponible.
+
+[Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
+
 Le bureau natif propose des fenêtres arrondies, une typographie anticrénelée, une barre des applications, des thèmes clair/sombre et une disposition compacte. Ses applications utilisent les fichiers, permissions et statistiques réels du noyau.
 
 Captures QEMU : [bureau clair](screenshots/orbit-workspace-light.png), [bureau sombre](screenshots/orbit-workspace-dark.png), [éditeur](screenshots/orbit-workspace-editor.png), [préférences](screenshots/orbit-workspace-preferences.png).
@@ -82,18 +86,8 @@ Le fichier utilisateur est `$HOME/.orbit-workspace`. Avec un disque de données 
 
 Les souris PS/2 standard et IntelliMouse sont prises en charge ; la négociation IntelliMouse active la molette. Les souris USB HID compatibles **boot protocol** sont raccordées au pilote xHCI natif pour les mouvements et trois boutons. Le mode boot USB ne transmet pas la molette. Bluetooth, pavés tactiles, gestes et tous les formats HID propriétaires ne sont pas couverts par cette implémentation. La validation sur machines physiques reste nécessaire.
 
-```sh
-bash scripts/test_lib_unit.sh
-cargo bootimage
-python3 scripts/test_gui_qmp.py
-python3 scripts/test_gui_qmp.py --usb-mouse
-bash scripts/render_gui_preview.sh
-```
-
-Le test QEMU utilise une copie jetable du noyau et un disque de données jetable. Il exerce le terminal, la création/édition/sauvegarde d'un fichier, le dialogue de modifications non enregistrées, les préférences, le lanceur, le retour au shell et le rechargement après réinitialisation matérielle. Les captures et journaux sont placés dans `/tmp/orbit-gui-qemu` ou `/tmp/orbit-gui-qemu-usb`.
-
 Le rendu et les événements souris s'exécutent dans la boucle principale, hors interruptions matérielles. Les commandes du terminal sont exécutées sans conserver le verrou du bureau.
 
 ## Polices
 
-Les masques DejaVu Sans sont embarqués : aucune bibliothèque de polices n'est nécessaire à l'exécution. `python3 tools/generate_gui_fonts.py` les régénère avec Pillow et DejaVu installés. Voir [la licence](gui-font-LICENSE). Les caractères hors Latin-1 utilisent le rendu Unicode bitmap existant ; la couverture typographique reste celle de ces polices.
+Les masques DejaVu Sans sont embarqués : aucune bibliothèque de polices n'est nécessaire à l'exécution. Voir [la licence](gui-font-LICENSE). Les caractères hors Latin-1 utilisent le rendu Unicode bitmap existant ; la couverture typographique reste celle de ces polices.

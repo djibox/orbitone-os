@@ -2,7 +2,11 @@
 
 # OrbitOne OS — Windows 10 / 11 Client Testing & PDC Domain Join Guide
 
-> **Target Audience**: Systems administrators, network engineers, and field testers.  
+This interoperability procedure requires a lab network. Record the exact Windows build, client policies, denials, transferred files and digests. Keep workstation security protections in place.
+
+[Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
+
+> **Target Audience**: Systems administrators, network engineers, and field testers.
 > **Objective**: Step-by-step validation of interoperability between a **Windows 10 / 11** client and an **OrbitOne OS** server: **SMB2** file shares, **Zero-Trust `httpd`** web hosting, and joining the native **Primary Domain Controller (PDC)** (`Kerberos 88`, `LDAPv3 389`, `DCE/RPC 135/IPC$`, `SMB2 445`).
 
 ---

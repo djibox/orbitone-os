@@ -1,20 +1,23 @@
 > **Language:** [Français](../services-configuration-guide.md) | **English**
 
 # OrbitOne Network Services Administration & Configuration Premium Guide
+
+The embedded HTTP server serves static files at `/`. The `/_orbit/dashboard` dashboard and administrative API require a token. Anonymous dashboard requests must return 401. The separate experimental `httpd.opk` serves `GET /health` on port 18080 without TLS or authentication. Keep it isolated from production networks.
+
+[Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
 ## DNS, DHCP & Samba (SMB2/3): Declarative Architecture, Validation & Operations
 
 ---
 
-> **Level:** System Administrator & Kernel Network Engineer  
-> **Status:** Official Reference Documentation — OrbitOne OS v1.0.0 LTS  
-> **Components:** `/etc/services.conf` · `config` command (`services`, `netconf`) · VFS Kernel Engine  
-> **New (7 services + Samba PDC):** See the **[Systems & Network Administrator MasterBook](../ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)** for the full up-to-date reference (`DNS`, `DHCP`, `Samba / PDC`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`, Zero-Trust LAN & `OrbitGuard`).
+> **Level:** System Administrator & Kernel Network Engineer
+> **Components:** `/etc/services.conf` · `config` command (`services`, `netconf`) · VFS Kernel Engine
+> **New (7 services + Samba PDC):** See the **[Systems & Network Administrator MasterBook](ADMIN_MASTERBOOK_NETWORK_SERVICES.md)** for the full up-to-date reference (`DNS`, `DHCP`, `Samba / PDC`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`, Zero-Trust LAN & `OrbitGuard`).
 
 ---
 
 ## Table of Contents
 
-1. [Philosophy & Architectural Superiority over Linux and macOS](#1-philosophy--architectural-superiority-over-linux-and-macos)
+1. [Configuration scope](#1-configuration-scope)
 2. [Kernel Architecture, Fault Isolation & Declarative State Machine](#2-kernel-architecture-fault-isolation--declarative-state-machine)
 3. [Exhaustive Specification of `/etc/services.conf`](#3-exhaustive-specification-of-etcservicesconf)
    - [3.1 `[dns]` Section: Resolver, TTL Cache & RFC 1035 Server](#31-dns-section-resolver-ttl-cache--rfc-1035-server)
@@ -27,38 +30,13 @@
    - [Profile C: High-Integrity NAS / File Server (RO/RW Shares)](#profile-c-high-integrity-nas--file-server-rorw-shares)
    - [Profile D: Private DNS Resolver & Enterprise DNS Cache](#profile-d-private-dns-resolver--enterprise-dns-cache)
 6. [Troubleshooting Matrix, Diagnostics & Associated Telemetry](#6-troubleshooting-matrix-diagnostics--associated-telemetry)
-7. [Comparison Table: OrbitOne vs Linux vs macOS](#7-comparison-table-orbitone-vs-linux-vs-macos)
+7. [Acceptance tests](#7-acceptance-tests)
 
 ---
 
-## 1. Philosophy & Architectural Superiority over Linux and macOS
+## 1. Configuration scope
 
-On traditional operating systems, managing network infrastructure services suffers from considerable historical technical debt:
-
-- **The Linux deadlock:** Chaotic scattering of configuration files (`/etc/resolv.conf`, `/etc/systemd/resolved.conf`, `/etc/named.conf`, `/etc/bind/named.conf.local`, `/etc/dhcp/dhcpd.conf`, `/etc/samba/smb.conf`). A simple typo in `smb.conf` or `dhcpd.conf` is either ignored at boot or causes the service to crash abruptly in production.
-- **The macOS opacity:** Scattered across `launchd`, `/usr/libexec` scripts, binary plist files, the `scutil` / `SystemConfiguration` database, and proprietary daemons (`bootpd`) without unified command-line validation.
-
-### The 5 Founding Pillars of OrbitOne
-
-```
-┌────────────────────────────────────────────────────────────────────────────┐
-│                          ORBITONE SERVICES ENGINE                          │
-├────────────────────────────────────────────────────────────────────────────┤
-│ 1. Single Declarative Point   │ One single INI file: /etc/services.conf    │
-│ 2. Strict Typed Validation    │ Preventive diagnostics (X/7 healthy services)│
-│ 3. Per-Service Fault Isolation│ 1 faulty service NEVER blocks the other 6  │
-│ 4. Atomic Reload              │ Zero-downtime hot-reload (config apply)    │
-│ 5. Built-in Self-Test         │ End-to-end in-memory validation (test)     │
-└────────────────────────────────────────────────────────────────────────────┘
-```
-
-1. **Single Source of Truth (`/etc/services.conf`):** A clean INI-format declarative configuration brings together all 7 network services (`[dns]`, `[dhcp]`, `[samba]`, `[httpd]`, `[sshd]`, `[ntpd]`, `[nfsd]`) with zero fragmentation.
-2. **Preventive Strict Typed Validation (`config check`):** The `#![no_std]` parser verifies the validity of every IPv4 octet (0–255), netmask/gateway consistency, pool range validity, ports, and VFS paths, and reports the health score (`X/7 valid services`).
-3. **Per-Service Fault Isolation:** Both at kernel boot (`src/init.rs`) and during `config apply`, **an error on a misconfigured service never prevents the other properly configured services from starting or updating**. Only the faulty service is isolated and kept on its last known healthy configuration, while its errors are reported in `config status`.
-4. **Atomic Hot Reload (`config apply`):** Safe concurrent mutation protected by a kernel `SpinLock`. UDP sockets and SMB sessions continue responding without rebooting the machine.
-5. **Embedded Autonomous Self-Test (`config test`):** An in-memory simulation suite testing RFC 1035 decompression, DHCP DORA exchange, and SMB2 tree negotiation without generating stray packets on the physical network.
-
----
+Back up `/etc/services.conf`, inspect `config status --json` and check the proposed file before applying it. Test one service at a time.
 
 ## 2. Kernel Architecture, Fault Isolation & Declarative State Machine
 
@@ -74,7 +52,7 @@ flowchart TD
     C & OK6 --> TEST["End-to-End Self-Test\n(config test)"]
 ```
 
-At kernel boot (`src/init.rs`), `/etc/services.conf` is loaded via `load_and_apply_isolated_from_vfs()`. Even if an administrator introduced an error in `[dhcp]` or `[ntpd]` before rebooting, all other properly configured services (`[dns]`, `[samba]`, `[sshd]`, `[httpd]`, `[nfsd]`) start with their custom settings with zero collateral impact.
+At kernel boot, `/etc/services.conf` is loaded via the configuration service. Even if an administrator introduced an error in `[dhcp]` or `[ntpd]` before rebooting, all other properly configured services (`[dns]`, `[samba]`, `[sshd]`, `[httpd]`, `[nfsd]`) start with their custom settings with zero collateral impact.
 
 ---
 
@@ -140,7 +118,7 @@ This section configures either the DHCP client to automatically acquire IP param
 
 ### 3.3 `[samba]` Section: SMB2/3 File Server & Dynamic Shares
 
-The native SMB2/3 daemon (`src/smb2.rs`) exposes any VFS mount point or directory to Windows, macOS, and Linux clients.
+The native SMB2/3 daemon exposes any VFS mount point or directory to Windows, macOS, and Linux clients.
 
 | Key | Type | Example | Description & Rules |
 | :--- | :--- | :--- | :--- |
@@ -415,23 +393,6 @@ To go beyond `config status`, OrbitOne provides specialized commands:
 
 ---
 
-## 7. Comparison Table: OrbitOne vs Linux vs macOS
+## 7. Acceptance tests
 
-| Engineering Criterion | OrbitOne OS | Traditional Linux | Apple macOS |
-| :--- | :--- | :--- | :--- |
-| **Configuration point** | **Single file `/etc/services.conf`** | Scattered (`resolv.conf`, `named.conf`, `dhcpd.conf`, `smb.conf`) | Scattered (`launchd`, `scutil`, plist, `bootpd`) |
-| **Preventive validation** | **Native (`config check`) with line, key, and `X/7 healthy services` score** | Heterogeneous (`named-checkconf`, `testparm`, often missing) | Non-existent in standard CLI |
-| **Error on 1 service** | **Per-Service Fault Isolation: the other 6 services start normally** | `systemd` failure cascade or refusal to start | Silent failure in `launchd` |
-| **Hot reload** | **Atomic with zero downtime (`config apply`)** | Restarting multiple daemons (`systemctl restart ...`) | Restarting services via `launchctl` |
-| **In-memory self-test** | **Built into the kernel (`config test`)** | Requires external simulators or third-party scripts | No built-in self-test tool |
-| **Memory safety** | **Rust `#![no_std]` zero-panic** | C daemons (BIND9, ISC-DHCP, Samba) prone to memory vulnerabilities | Proprietary C/Objective-C/C++ |
-| **Status interface** | **Unified (`config status [-f\|-e] [--json]`)** | Heterogeneous commands (`rndc`, `dhcp-lease-list`, `smbstatus`) | GUI tools or undocumented commands |
-| **Dynamic shares** | **`ro`/`rw` attributes verified at VFS level** | Complex directives (`writeable`, `read only`, POSIX ACLs) | Finder GUI or complex Samba share setup |
-
----
-
-<div align="center">
-
-*Official OrbitOne OS Documentation — High-Performance Networking Guide v1.0.0 LTS*
-
-</div>
+Save a redacted copy of the effective configuration. Test an authenticated request and a rejected request from a lab client after reboot. See the [measurement protocol](ORBITONE_VS_LINUX_MAC.md).

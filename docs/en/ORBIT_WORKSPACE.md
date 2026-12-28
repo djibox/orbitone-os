@@ -2,6 +2,10 @@
 
 # Orbit Workspace 3.0
 
+The Glass probe checks focus, dragging, minimizing, opening an editor and offscreen rendering. It leaves license consent unchanged. Test real display, keyboard and pointer separately. The Wi-Fi panel shows local observations. Battery information remains unavailable without a verified hardware profile.
+
+[Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
+
 The native desktop features rounded windows, anti-aliased typography, an application dock, light/dark themes, and a compact layout. Its applications use real kernel files, permissions, and statistics.
 
 QEMU screenshots: [light desktop](../screenshots/orbit-workspace-light.png), [dark desktop](../screenshots/orbit-workspace-dark.png), [editor](../screenshots/orbit-workspace-editor.png), [preferences](../screenshots/orbit-workspace-preferences.png).
@@ -82,18 +86,8 @@ The user configuration file is `$HOME/.orbit-workspace`. When a data disk is con
 
 Standard PS/2 and IntelliMouse mice are supported; IntelliMouse negotiation enables the scroll wheel. USB HID mice compatible with **boot protocol** are connected to the native xHCI driver for movement and three buttons. USB boot mode does not transmit scroll wheel events. Bluetooth, touchpads, gestures, and all proprietary HID formats are not covered by this implementation. Validation on physical hardware remains necessary.
 
-```sh
-bash scripts/test_lib_unit.sh
-cargo bootimage
-python3 scripts/test_gui_qmp.py
-python3 scripts/test_gui_qmp.py --usb-mouse
-bash scripts/render_gui_preview.sh
-```
-
-The QEMU test uses a disposable copy of the kernel and a disposable data disk. It exercises the terminal, creating/editing/saving a file, the unsaved changes dialog, preferences, the launcher, returning to the shell, and reloading after a hardware reset. Screenshots and logs are placed in `/tmp/orbit-gui-qemu` or `/tmp/orbit-gui-qemu-usb`.
-
 Rendering and mouse events run in the main loop, outside hardware interrupts. Terminal commands are executed without holding the desktop lock.
 
 ## Fonts
 
-DejaVu Sans masks are embedded: no font library is needed at runtime. `python3 tools/generate_gui_fonts.py` regenerates them with Pillow and DejaVu installed. See [the license](../gui-font-LICENSE). Characters outside Latin-1 use the existing bitmap Unicode renderer; typographic coverage remains that of those fonts.
+DejaVu Sans masks are embedded: no font library is needed at runtime. See [the license](../gui-font-LICENSE). Characters outside Latin-1 use the existing bitmap Unicode renderer; typographic coverage remains that of those fonts.

@@ -1,162 +1,45 @@
-> **Language:** [Français](../OrbitOne-Procedure-Installation-BareMetal.md) | **English**
+> [Français](../OrbitOne-Procedure-Installation-BareMetal.md) · **English**
 
-# OrbitOne OS - Bare-Metal Installation and Testing Procedure
+# OrbitOne OS on a test PC
 
-Date: 2026-07-15
+December 28, 2026 · Kernel `1.2.0` · Development target `1.3.0-beta`
 
-## Objective
+## Prepare a reversible trial
 
-This document describes the procedure for testing OrbitOne OS on a real computer (bare metal) via a bootable USB drive.
+Use an x86-64 lab PC, UEFI boot media and an expendable target disk. Back up files and verify a restore on another device. Disconnect all disks you intend to keep. Installation repartitions the entire target. Dual boot is unqualified and the Data partition stays unencrypted.
 
-Important:
-- OrbitOne is currently an experimental kernel aimed at technical validation.
-- It is not yet a full desktop-style OS installer like Linux or Windows.
+Start with the [USB guide](USB_DEPLOYMENT_GUIDE.md). Test the same edition with OVMF. The OVMF probe checks the loader and kernel. Writing the ISO and booting the PC without the USB drive are separate trials.
 
-## 1. Prerequisites
+## Check the target before writing
 
-Verify tool availability:
-
-```bash
-rustc --version
-cargo --version
-qemu-system-x86_64 --version
-```
-
-Install the environment if needed:
-
-```bash
-cargo install bootimage
-```
-
-## 2. Build the Bootable Image
-
-From the repository root:
-
-```bash
-cd /path/to/OrbitOne
-cargo bootimage
-```
-
-Expected image:
+1. Select the UEFI entry in the firmware boot menu. Confirm GOP and a complete kernel. The raw BIOS image lacks the full installation payload.
+2. Sign in as root and read the license. Accept only if you agree. Stop if the drive identity is uncertain.
+3. Run these commands inside OrbitOne. Replace `<idx>` with the index that matches the recorded model and capacity. Indices may change on reboot.
 
 ```text
-target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin
+hardware qa
+install list --json
+install preflight <idx> --ab --json
 ```
 
-Verification:
+Stop if the disk is missing, ambiguous, undersized, locked or contains another OS. Each Ext2 partition is limited to 2 TiB. Leave `--force` off because it permits overwriting another OS. `install quick` requires exactly one detected disk.
 
-```bash
-ls -lh target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin
-```
+## Install on the disposable target
 
-## 3. Recommended VM Validation (Before Bare Metal)
-
-Simple option:
-
-```bash
-cargo run
-```
-
-Interactive QEMU option:
-
-```bash
-qemu-system-x86_64 -drive format=raw,file=target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin -serial stdio
-```
-
-## 4. Internal Disk Installation
-
-From a preparation Linux system, install the BIOS/CSM image directly onto the target disk:
-
-```bash
-lsblk -o NAME,SIZE,MODEL,SERIAL,TYPE,MOUNTPOINTS
-./scripts/install_baremetal.sh /dev/sdX
-```
-
-The script rebuilds the image with the pinned bare-metal target, rejects partitions, mounted disks, the active root disk, and undersized media, prompts you to type the exact disk path, and then compares the written bytes against the image. The entire disk is erased. Do not run this command on a disk containing your data. The script does not compile with `sudo`; it only requests elevated privileges when writing and reading back.
-
-This method installs the raw `bootimage` bootable image; it does not create a standalone desktop rootfs. The documented physical boot mode is BIOS/Legacy/CSM.
-
-## 5. Create a Bootable USB Drive
-
-Warning: this operation completely erases the target USB drive.
-
-1. Identify the USB disk:
-
-```bash
-lsblk -o NAME,SIZE,MODEL,TRAN
-```
-
-2. Write the image (replace `/dev/sdX` with the USB disk, not a partition like `/dev/sdX1`):
-
-```bash
-sudo dd if=target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin of=/dev/sdX bs=4M status=progress conv=fsync
-sync
-```
-
-## 6. Boot from the Medium
-
-1. Reboot the machine.
-2. Open the Boot Menu (typically F12, Esc, or F10, depending on the manufacturer).
-3. Select the USB drive.
-4. If booting fails, check firmware settings:
-- Disable Secure Boot.
-- Enable Legacy/CSM. Native UEFI is not supported: the bootloader is a 16-bit MBR sector. A machine without CSM mode cannot boot OrbitOne.
-
-## 7. Post-Boot Verification
-
-Verify that the prompt and boot messages are displayed.
-
-Then run:
+**The first command below erases the target.** This example requests two system slots. For a standard layout omit `--ab` from both preflight and installation and skip slot status.
 
 ```text
-help
-status
-health
-info
-explain status
+install target <idx> --ab --confirm
+install verify <idx>
+install slot status <idx> --json
 ```
 
-Quick filesystem test:
+The installer prepares GPT, a FAT ESP and Ext2 roots. With A/B, check both kernels and the selected root. The installer rejects `--encrypt` before writing until key recovery is available. Review errors before attempting another installation.
 
-```text
-cd /tmp
-mkdir demo
-cd demo
-touch note.txt
-write note.txt hello
-ls
-cat note.txt
-rm note.txt
-cd ..
-rmdir demo
-```
+## Verify across two boots
 
-## 8. Bare-Metal Log Capture and Analysis
+Remove the boot medium. Check the active root, accounts, `/etc` and a harmless test file under `/home`. Repeat after a complete shutdown. `install verify <idx>` requires root and inspects the disk. `install sync <idx>` writes current administrative state to the selected root. Do not sync from an empty rescue session.
 
-Scripts available in the repository:
+`install slot rollback <idx>` previews the next boot selection. Review it before considering `--confirm`. Selection is manual. If boot fails, use rescue media and retain a disk copy. Signed upgrades, power loss recovery and migration from older images remain unqualified.
 
-- `scripts/capture_baremetal_logs.sh`
-- `scripts/baremetal_validation_report.sh`
-
-Examples:
-
-```bash
-./scripts/capture_baremetal_logs.sh /tmp/serial.log
-./scripts/capture_baremetal_logs.sh /tmp/serial.log --json
-./scripts/baremetal_validation_report.sh
-```
-
-## 9. Installer Capabilities & Current Limitations
-
-- The built-in CLI installer (`install preflight [--json]`, `install list [--json]`, `install target <idx> --confirm [--ab] [--encrypt]`, `install update <idx> [--source <p>] [--confirm]`, `install upgrade <idx> [--source <p>] [--confirm]`, `install slot [status|switch|rollback]`) supports **NVMe 1.4 DMA**, **SATA AHCI**, and **ATA** controllers, 64-bit addressing (> 2 TiB), third-party OS overwrite protection, automatic GPT Ext2 mounting at boot, non-destructive maintenance (`update` corrective fixes without touching `/etc/services.conf`, `upgrade` A/B with additive `/etc/services.conf` merge and `uefi-boot` fallback), and A/B slots with ChaCha20-Poly1305 AEAD encryption.
-- The raw `bootimage-OrbitOne.bin` image generated by `cargo bootimage` still boots in **BIOS Legacy/CSM** (16-bit MBR); on a GPT disk prepared by `install target`, an external UEFI/Limine bootloader is required to boot the ELF64 kernel directly in pure UEFI without a USB drive.
-- Bare-metal mode remains under continuous hardening for heterogeneous proprietary hardware.
-
-## 10. Useful References
-
-- `docs/kernel-installation-usage.md`
-- `docs/reference/command-reference.md`
-- `docs/phase-1-backlog-baremetal.md`
-- `scripts/smoke_boot_hw_vm.sh`
-- `scripts/capture_baremetal_logs.sh`
-- `scripts/baremetal_validation_report.sh`
+Record the hardware, firmware, image digests, revision and first failure in the [qualification report](QUALIFICATION_ORBITONE.md).

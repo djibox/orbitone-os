@@ -2,35 +2,12 @@
 
 # OrbitOne OS — Guide Utilisateur, Prise en Main & Parcours Pédagogique
 
-<div align="center">
+Pour un premier essai, ouvrir une session de test, puis exécuter `version`, `profile status`, `commands` et `hardware qa`. Appuyer sur `q` pour quitter le défilement. Le catalogue contient 209 entrées, alias compris. Le bureau est réservé à Glass sur écran compatible. Un disque vierge ne reçoit pas automatiquement les données de la session.
 
-```
-  ██████╗ ██████╗ ██████╗ ██╗████████╗ ██████╗ ███╗   ██╗███████╗
- ██╔═══██╗██╔══██╗██╔══██╗██║╚══██╔══╝██╔═══██╗████╗  ██║██╔════╝
- ██║   ██║██████╔╝██████╔╝██║   ██║   ██║   ██║██╔██╗ ██║█████╗  
- ██║   ██║██╔══██╗██╔══██╗██║   ██║   ██║   ██║██║╚██╗██║██╔══╝  
- ╚██████╔╝██║  ██║██████╔╝██║   ██║   ╚██████╔╝██║ ╚████║███████╗
-  ╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═══╝╚══════╝
-```
-
-**Du premier démarrage à l'administration système avancée en 15 minutes**  
-*Splash de démarrage Obsidian Harmony • Complétion intelligente OrbitSense (`Tab`) • 202 Commandes • `--json` universel • Bureau Obsidian Glass*
-
-[![Version](https://img.shields.io/badge/Version-v1.0.0_LTS_(Site_Tag)-00bcd4.svg?style=for-the-badge)](../CHANGELOG.md)
-[![Commandes](https://img.shields.io/badge/Commandes-208_Builtins-ff9800.svg?style=for-the-badge)](reference/command-reference.md)
-[![Tests](https://img.shields.io/badge/Tests_H%C3%B4te-787_Assertions-4caf50.svg?style=for-the-badge)](../scripts/test_host_coverage.sh)
-[![Comparatif](https://img.shields.io/badge/Comparatif-vs_Linux_%2F_macOS_%2F_Windows-7c4dff.svg?style=for-the-badge)](ORBITONE_VS_LINUX_MAC.md)
-
-</div>
-
----
-
-> [!NOTE]
-> **Ancrage Documentaire :**  
-> Ce guide officiel est ancré au tag stable **`v1.0.0` (LTS)** du site documentaire, garantissant la validité et la reproductibilité des parcours opérationnels, même si la branche principale (`master`) affiche déjà la version **`v1.2.0`** (qui enrichit le système avec le boot Obsidian Harmony, la complétion avancée OrbitSense `Tab`, et le durcissement SMEP/SMAP).
+[Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
 
 > [!TIP]
-> **À qui s'adresse ce guide ?**  
+> **À qui s'adresse ce guide ?**
 > Que vous soyez **étudiant en systèmes d'exploitation**, **administrateur Linux/macOS**, **ingénieur sécurité** ou **curieux**, ce guide a été conçu pour vous accompagner pas à pas, sans jargon inutile, avec des exemples directement copiables-collables dans le terminal d'OrbitOne.
 
 ---
@@ -86,26 +63,26 @@ Dès l'écran de connexion, un bandeau en bas de l'écran vous rappelle les touc
    ```
 
 > [!NOTE]
-> **Pourquoi `jambar` au lieu de `sudo` ?**  
+> **Pourquoi `jambar` au lieu de `sudo` ?**
 > Dans OrbitOne, l'élévation de privilèges s'appelle **`jambar`** (mot wolof signifiant *héros / guerrier courageux*). Un utilisateur standard autorisé dans `/etc/jambarers` exécute une commande d'administration avec `jambar <commande>` (par exemple `jambar config apply` ou `jambar peers allow 192.168.1.50 rw`).
 
 ---
 
 ## 3. Maîtriser OrbitSense : L'Auto-Complétion `Tab` Intelligente
 
-Dans OrbitOne, la touche **`Tab`** active **OrbitSense**, un assistant de saisie contextuel plus intelligent que celui de Linux (`bash`/`zsh`), macOS ou Windows PowerShell. Il fonctionne à l'identique dans la **console texte** et dans le **terminal graphique** d'Orbit Workspace.
+Utiliser `Tab` pour compléter une saisie selon le contexte. Essayer ces exemples dans une session de test.
 
 ### Les 7 capacités de la touche `Tab` dans OrbitOne
 
-| Ce que vous tapez puis `Tab` | Ce que fait **OrbitSense** | Pourquoi c'est mieux que Linux / Mac / Windows |
-| :--- | :--- | :--- |
-| `sys` + `Tab` | Complète le préfixe commun et affiche les 5 commandes avec **leur explication en français** :<br>`▸ sysbench  Suite de benchmarks système`<br>`▸ sysctl    Paramètres du noyau à chaud (/proc/sys)`<br>`▸ sysfuzz   Fuzzer de robustesse des 84 syscalls`<br>`▸ sysinfo   Tableau de bord matériel et système`<br>`▸ syslog    Démon et journalisation RFC 5424` | Plus besoin d'ouvrir `man` pour deviner la différence entre deux commandes proches ! |
-| `sytsctl` + `Tab`<br>*(faute de frappe)* | **Corrige automatiquement** la faute de frappe et remplace par `sysctl ` | Sous Linux/macOS, une faute de frappe bloque la complétion. OrbitSense tolère jusqu'à 2 erreurs (Levenshtein $\le 2$). |
-| `config ` + `Tab` | Propose uniquement les **sous-commandes valides** de `config` (`apply`, `cat`, `check`, `reset`, `status`, `test`, `--json`, `-f`, `-e`) | Zéro configuration externe requise : 35+ commandes ont leurs sous-commandes et options intégrées au noyau. |
-| `sysctl k` + `Tab` | Complète `sysctl kernel.` puis propose `kernel.hostname`, `kernel.osrelease`, `kernel.ostype`, `kernel.quantum_ticks` | Complète directement les clés internes du noyau à chaud. |
-| `ps aux \| gr` + `Tab` | Détecte le tube `\|` et complète la commande suivante : `ps aux \| grep ` | Comprend la syntaxe des pipelines et des préfixes comme `jambar` ou `watch`. |
-| `explain sys` + `Tab`<br>ou `man net` + `Tab` | Sait que `explain` et `man` attendent un **nom de commande** (et non un fichier) | Évite de polluer les suggestions avec les fichiers du dossier courant. |
-| `cd /` + `Tab`<br>ou `echo $H` + `Tab` | Pour `cd`, n'affiche **que les dossiers** (en cyan avec `/`). Pour `$H`, affiche les variables avec **leur valeur réelle** (`$HOME env=/home/root`). | Filtrage sémantique par type d'objet et prévisualisation en direct des variables. |
+| Ce que vous tapez puis `Tab` | Ce que fait **OrbitSense** |
+| :--- | :--- |
+| `sys` + `Tab` | Complète le préfixe commun et affiche les 5 commandes avec **leur explication en français** :<br>`▸ sysbench  Suite de benchmarks système`<br>`▸ sysctl    Paramètres du noyau à chaud (/proc/sys)`<br>`▸ sysfuzz   Fuzzer de robustesse des native system calls`<br>`▸ sysinfo   Tableau de bord matériel et système`<br>`▸ syslog    Démon et journalisation RFC 5424` |
+| `sytsctl` + `Tab`<br>*(faute de frappe)* | **Corrige automatiquement** la faute de frappe et remplace par `sysctl ` |
+| `config ` + `Tab` | Propose uniquement les **sous-commandes valides** de `config` (`apply`, `cat`, `check`, `reset`, `status`, `test`, `--json`, `-f`, `-e`) |
+| `sysctl k` + `Tab` | Complète `sysctl kernel.` puis propose `kernel.hostname`, `kernel.osrelease`, `kernel.ostype`, `kernel.quantum_ticks` |
+| `ps aux \| gr` + `Tab` | Détecte le tube `\|` et complète la commande suivante : `ps aux \| grep ` |
+| `explain sys` + `Tab`<br>ou `man net` + `Tab` | Sait que `explain` et `man` attendent un **nom de commande** (et non un fichier) |
+| `cd /` + `Tab`<br>ou `echo $H` + `Tab` | Pour `cd`, n'affiche **que les dossiers** (en cyan avec `/`). Pour `$H`, affiche les variables avec **leur valeur réelle** (`$HOME env=/home/root`). |
 
 ---
 
@@ -113,7 +90,7 @@ Dans OrbitOne, la touche **`Tab`** active **OrbitSense**, un assistant de saisie
 
 ### Étape 1 — Découvrir sa machine & obtenir de l'aide en français
 
-OrbitOne est intégralement bilingue (**Français `-f`** / **Anglais `-e`**) et embarque son propre manuel hors-ligne pour ses 202 commandes :
+OrbitOne est intégralement bilingue (**Français `-f`** / **Anglais `-e`**) et embarque son propre manuel hors-ligne pour ses 209 commandes :
 
 ```bash
 # 1. Afficher le guide thématique complet en français
@@ -149,7 +126,7 @@ ls -laFh /etc
 
 # Créer une arborescence complète en une commande et éditer un fichier
 mkdir -p /tmp/projet/docs
-write /tmp/projet/docs/notes.txt "OrbitOne est 100% Rust no_std"
+write /tmp/projet/docs/notes.txt "OrbitOne OS"
 append /tmp/projet/docs/notes.txt "Deuxième ligne de test"
 
 # Afficher avec numérotation des lignes (-n) et marqueur de fin de ligne (-E)
@@ -161,7 +138,7 @@ sha256sum /tmp/projet/docs/notes.txt
 ```
 
 > [!TIP]
-> **Deux éditeurs complémentaires intégrés :**  
+> **Deux éditeurs complémentaires intégrés :**
 > - **OrbitEdit (`edit`, `nano`, `kilo`)** : éditeur léger plein écran sans mode complexe, avec sûreté UTF-8, Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), sauvegarde `.bak` automatique et validation en direct de `/etc/services.conf`.
 > - **Leger (`leger [-f|-d]`)** : éditeur moderne modal (Vim + Palette `Ctrl+P` + LegerSense IntelliSense). Utilisez `-f` pour la complétion de mots français, `-d` pour l'anglais, et des tags `### rust`, `### c` ou `### alphabet` pour délimiter l'IntelliSense à un domaine précis. Tapez `help leger -f` pour suivre le cours complet !
 
@@ -268,9 +245,9 @@ sysbench all
 | **Changer la langue d'aide / éditeur** | `help -f` / `help -e` / `leger -e` | `-f` (français) et `-e` (anglais) fonctionnent sur `help`, `man`, `explain`, `config` et `leger` (`:lang fr\|en`) |
 | **Vérifier une empreinte crypto** | `sha256sum <f>` / `sha512sum <f>` | `base64 <f>` et `base64 -d` pour encoder/décoder |
 | **Conteneurs & Virtualisation** | `container list` / `overlayfs list` | `container test` valide l'isolation des namespaces |
-| **Bureau graphique & Serveur Web** | `gui start` / `httpd start 8080` | `web get http://127.0.0.1:8080/api/status` |
+| **Diagnostic HTTP local** | `httpd test` et `web test` | Une demande anonyme au tableau de bord doit renvoyer 401. |
 | **Basculer le profil noyau (`Glass`/`Server`)** | `profile [status\|glass\|server]` | Réservé à `root` ; persisté dans `/etc/profile.conf` |
-| **Vérifier la santé globale de l'OS** | `health` / `diagnose` / `selftest` | `sysfuzz` teste la robustesse des 84 appels système |
+| **Vérifier la santé globale de l'OS** | `health` / `diagnose` / `selftest` | `sysfuzz` teste la robustesse des appels système |
 
 ---
 
@@ -288,18 +265,18 @@ Appuyez simplement sur la touche **`Échap` (`Esc`)** ou fermez la session depui
 Appuyez sur **`Tab`** ! Grâce à **OrbitSense**, si vous tapez `ifocnfig` ou `sytsctl` puis `Tab`, le noyau calcule la distance d'édition et remplace automatiquement votre saisie par `ifconfig ` ou `sysctl `. Vous pouvez aussi utiliser `Ctrl+W` pour effacer le dernier mot ou les flèches `↑`/`↓` pour rappeler vos 16 dernières commandes.
 
 ### Sous Windows (PowerShell), certains cadres Unicode s'affichent mal en console série (`-serial stdio`)
-Exécutez `chcp 65001` et `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` dans PowerShell avant de lancer `cargo run`, afin que Windows Terminal interprète les caractères UTF-8 du port série sans *mojibake*. (L'écran VGA natif de QEMU, lui, convertit automatiquement l'UTF-8 vers la page de code matérielle CP437).
+Exécutez `chcp 65001` et `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` dans PowerShell avant de lancer QEMU, afin que Windows Terminal interprète les caractères UTF-8 du port série sans *mojibake*. (L'écran VGA natif de QEMU, lui, convertit automatiquement l'UTF-8 vers la page de code matérielle CP437).
 
 ---
 
 ## Pour Aller Plus Loin
 
-- **[Manifeste Comparatif : OrbitOne vs Linux, macOS & Windows 11](ORBITONE_VS_LINUX_MAC.md)** — Comprendre les 8 supériorités architecturales d'OrbitOne.
+- [Protocole de comparaison entre systèmes](ORBITONE_VS_LINUX_MAC.md)
 - **[MasterBook Administrateur Systèmes & Réseaux](ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)** — Manuel complet des 7 services (`DNS`, `DHCP`, `Samba` jusqu'au `PDC / AD DC`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`) et sécurité Zero-Trust LAN.
 - **[Guide de Test depuis Windows 10/11](WINDOWS_CLIENT_TESTING_GUIDE.md)** — Tester SMB2, `httpd` Zero-Trust et la jonction au domaine OrbitOne PDC depuis PowerShell.
 - **[Guide des Services Réseau (`/etc/services.conf`)](services-configuration-guide.md)** — Configurer un serveur DNS, DHCP et Samba en 2 minutes.
-- **[Dictionnaire des 203 Commandes Shell](reference/command-reference.md)** — Syntaxe exhaustive, options bilingues `-f`/`-e` et exemples.
-- **[OrbitOne Master Book (15 Tomes)](MASTER_BOOK.md)** — Plongée complète dans le code Rust `#![no_std]` du noyau.
+- **[Dictionnaire des 209 Commandes Shell](fr/reference/command-reference.md)** — Syntaxe exhaustive, options bilingues `-f`/`-e` et exemples.
+- [Architecture du système](ARCHITECTURE.md)
 
 ---
 

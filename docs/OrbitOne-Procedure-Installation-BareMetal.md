@@ -1,170 +1,45 @@
-> **Langue :** **Français** | [English](en/OrbitOne-Procedure-Installation-BareMetal.md)
+> **Français** · [English](en/OrbitOne-Procedure-Installation-BareMetal.md)
 
-# OrbitOne OS - Procedure d'installation et de test sur ordinateur reel
+# OrbitOne OS sur un PC de test
 
-Date: 2026-07-15
+Révision du 28 décembre 2026 · Noyau `1.2.0` · Cible de développement `1.3.0-beta`
 
-## Objectif
+## Préparer une expérience réversible
 
-Ce document decrit la procedure pour tester OrbitOne OS sur un ordinateur reel (bare metal) via une cle USB bootable.
+Utiliser un PC x86-64 de laboratoire, un support de démarrage UEFI et un disque cible sacrifiable. Sauvegarder les fichiers et vérifier une restauration sur un autre support. Débrancher les disques à conserver. La procédure repartitionne la cible entière et ne propose pas de coexistence garantie avec un autre système. La partition Data reste en clair.
 
-Important:
-- OrbitOne est actuellement un noyau experimental orienté validation technique.
-- Ce n'est pas encore un installateur systeme complet de type desktop Linux/Windows.
+Commencer par le [guide USB](USB_DEPLOYMENT_GUIDE.md). Tester la même édition avec OVMF. La sonde OVMF vérifie le chargement du noyau. Elle ne reproduit ni la gravure de l’ISO ni le démarrage sans clé sur le PC.
 
-## 1. Prerequis
+## Vérifier avant d’écrire
 
-Verifier la disponibilite des outils:
-
-```bash
-rustc --version
-cargo --version
-qemu-system-x86_64 --version
-```
-
-Installer l'environnement si necessaire:
-
-```bash
-cargo install bootimage
-```
-
-## 2. Construire l'image bootable
-
-Depuis la racine du depot:
-
-```bash
-cd /path/to/OrbitOne
-cargo bootimage
-```
-
-Image attendue:
+1. Choisir l’entrée UEFI du support dans le menu du micrologiciel. Vérifier le mode GOP et la présence du noyau complet. L’image brute BIOS ne fournit pas le noyau complet requis.
+2. Ouvrir une session root et lire la licence. Accepter ses conditions uniquement si vous y consentez. Désactiver les écritures en cas de doute sur l’identité du disque.
+3. Lancer les commandes suivantes dans OrbitOne. Remplacer `<idx>` par l’index correspondant au modèle et à la capacité relevés. Les index peuvent changer après redémarrage.
 
 ```text
-target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin
+hardware qa
+install list --json
+install preflight <idx> --ab --json
 ```
 
-Verification:
+Si le disque est absent, ambigu, trop petit, verrouillé ou occupé par un autre OS, arrêter l’essai. Chaque partition Ext2 est limitée à 2 Tio. L’option `--force` autorise l’écrasement d’un OS détecté. La laisser désactivée. Le mode `install quick` exige qu’un seul disque soit détecté.
 
-```bash
-ls -lh target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin
-```
+## Installer sur le disque jetable
 
-## 3. Validation recommandee en machine virtuelle (avant bare metal)
-
-Option simple:
-
-```bash
-cargo run
-```
-
-Option QEMU interactive:
-
-```bash
-qemu-system-x86_64 -drive format=raw,file=target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin -serial stdio
-```
-
-## 4. Installation sur disque interne
-
-Depuis un système Linux de préparation, installer directement l'image BIOS/CSM
-sur le disque cible:
-
-```bash
-lsblk -o NAME,SIZE,MODEL,SERIAL,TYPE,MOUNTPOINTS
-./scripts/install_baremetal.sh /dev/sdX
-```
-
-Le script reconstruit l'image avec la cible bare-metal épinglée, refuse les
-partitions, les disques montés, le disque racine actif et les supports trop
-petits, demande de saisir le chemin exact du disque, puis compare les octets
-écrits avec l'image. Le disque entier est effacé. N'exécutez pas cette commande
-sur le disque qui contient vos données. Le script ne compile pas avec `sudo`;
-il ne demande les privilèges élevés qu'au moment de l'écriture et de la relecture.
-
-Cette méthode installe l'image bootable brute `bootimage`; elle ne crée pas de
-rootfs desktop autonome. Le démarrage physique documenté est BIOS/Legacy/CSM.
-
-## 5. Creer une cle USB bootable
-
-Attention: cette operation efface completement la cle cible.
-
-1. Identifier le disque USB:
-
-```bash
-lsblk -o NAME,SIZE,MODEL,TRAN
-```
-
-2. Ecrire l'image (remplacer `/dev/sdX` par le disque USB, pas une partition comme `/dev/sdX1`):
-
-```bash
-sudo dd if=target/x86_64-OrbitOne/debug/bootimage-OrbitOne.bin of=/dev/sdX bs=4M status=progress conv=fsync
-sync
-```
-
-## 6. Demarrer sur le support
-
-1. Redemarrer la machine.
-2. Ouvrir le Boot Menu (souvent F12, Esc, F10, selon constructeur).
-3. Selectionner la cle USB.
-4. Si le boot echoue, verifier les parametres firmware:
-- Desactiver Secure Boot.
-- Activer Legacy/CSM. L'UEFI natif n'est pas supporte: l'amorceur est un
-  secteur MBR 16 bits. Une machine sans mode CSM ne peut pas demarrer OrbitOne.
-
-## 7. Verification apres boot
-
-Verifier l'affichage du prompt et des messages de boot.
-
-Executer ensuite:
+**La première commande ci-dessous efface la cible.** L’exemple demande deux emplacements système. Pour un déploiement standard, retirer `--ab` du précontrôle et de l’installation, puis omettre le contrôle des slots.
 
 ```text
-help
-status
-health
-info
-explain status
+install target <idx> --ab --confirm
+install verify <idx>
+install slot status <idx> --json
 ```
 
-Test rapide du systeme de fichiers:
+L’installateur prépare la GPT, l’ESP FAT et les racines Ext2. En A/B, vérifier les deux noyaux et la racine choisie. `--encrypt` est refusé avant écriture en attendant la récupération de clé. Un échec impose d’examiner le journal avant une nouvelle tentative.
 
-```text
-cd /tmp
-mkdir demo
-cd demo
-touch note.txt
-write note.txt hello
-ls
-cat note.txt
-rm note.txt
-cd ..
-rmdir demo
-```
+## Vérifier après deux redémarrages
 
-## 8. Capture et analyse des logs bare metal
+Retirer le support de démarrage. Contrôler la racine active, les comptes, `/etc` et un fichier témoin non sensible dans `/home`. Refaire les observations après un arrêt complet. `install verify <idx>` exige root et inspecte le disque. `install sync <idx>` écrit l’état administratif courant sur la racine ciblée. Ne pas synchroniser depuis une session de secours vierge.
 
-Scripts disponibles dans le depot:
+`install slot rollback <idx>` simule le changement du prochain démarrage. Examiner le résultat avant d’envisager `--confirm`. La sélection est manuelle. En cas de démarrage impossible, reprendre le support de secours et conserver une copie du disque. Les mises à jour signées, la restauration après coupure et la récupération des anciennes images restent à qualifier.
 
-- `scripts/capture_baremetal_logs.sh`
-- `scripts/baremetal_validation_report.sh`
-
-Exemples:
-
-```bash
-./scripts/capture_baremetal_logs.sh /tmp/serial.log
-./scripts/capture_baremetal_logs.sh /tmp/serial.log --json
-./scripts/baremetal_validation_report.sh
-```
-
-## 9. Capacités installateur & limites actuelles
-
-- L'installateur CLI intégré (`install preflight [--json]`, `install list [--json]`, `install target <idx> --confirm [--ab] [--encrypt]`, `install update <idx> [--source <p>] [--confirm]`, `install upgrade <idx> [--source <p>] [--confirm]`, `install slot [status|switch|rollback]`) gère les contrôleurs **NVMe 1.4 DMA**, **SATA AHCI** et **ATA**, l'adressage 64 bits (> 2 Tio), la protection anti-écrasement d'OS tiers, le montage automatique GPT Ext2 au démarrage, les mises à jour non-destructives (`update` corrective sans toucher à `/etc/services.conf`, `upgrade` A/B avec merge additif de `/etc/services.conf` et repli `uefi-boot`) et les slots A/B avec chiffrement ChaCha20-Poly1305 AEAD.
-- L'image brute `bootimage-OrbitOne.bin` générée par `cargo bootimage` reste amorcée en **BIOS Legacy/CSM** (16-bit MBR) ; sur un disque GPT préparé par `install target`, un chargeur UEFI/Limine externe est requis pour démarrer directement le noyau ELF64 en UEFI pur sans clé USB.
-- Le mode bare metal reste en durcissement continu pour les périphériques propriétaires hétérogènes.
-
-## 10. References utiles
-
-- `docs/kernel-installation-usage.md`
-- `docs/reference/command-reference.md`
-- `docs/phase-1-backlog-baremetal.md`
-- `scripts/smoke_boot_hw_vm.sh`
-- `scripts/capture_baremetal_logs.sh`
-- `scripts/baremetal_validation_report.sh`
+Consigner le modèle, le firmware, les empreintes des images, la révision et le premier échec dans le [dossier de qualification](QUALIFICATION_ORBITONE.md).

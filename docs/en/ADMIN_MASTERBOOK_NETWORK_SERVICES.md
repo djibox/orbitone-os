@@ -2,7 +2,11 @@
 
 # OrbitOne OS — Systems & Network Administrator MasterBook
 
-> **Target Audience**: Systems administrators, network engineers, infrastructure architects, and DevSecOps teams.  
+In a lab network run `config check` and `service status --json`. A missing executable under `/sbin` causes startup failure. The supervisor can restart a terminated service three times. Only `/bin/init` is eligible for automatic privileged launch. Check a real request from another machine separately.
+
+[Evaluation scope and release criteria](QUALIFICATION_ORBITONE.md)
+
+> **Target Audience**: Systems administrators, network engineers, infrastructure architects, and DevSecOps teams.
 > **Objective**: Master end-to-end installation, deployment, declarative configuration, Zero-Trust hardening, and troubleshooting for all OrbitOne OS network services (`DNS`, `DHCP`, `Samba/SMB2` up to `Primary Domain Controller (PDC / AD DC)`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`).
 
 ---
@@ -19,7 +23,7 @@
 8. [NTP Service (`[ntpd]`) — Critical Time Synchronization](#8-ntp-service-ntpd--critical-time-synchronization)
 9. [NFSv3 Service (`[nfsd]`) — High-Performance POSIX Exports](#9-nfsv3-service-nfsd--high-performance-posix-exports)
 10. [Zero-Trust LAN Security (`share peer`), OrbitGuard & Diagnostics](#10-zero-trust-lan-security-share-peer-orbitguard--diagnostics)
-11. [Complete Production Infrastructure Template (`/etc/services.conf`)](#11-complete-production-infrastructure-template-etcservicesconf)
+11. [Complete Lab Infrastructure Template (`/etc/services.conf`)](#11-complete-lab-infrastructure-template-etcservicesconf)
 
 ---
 
@@ -181,7 +185,7 @@ dhcpd leases          # Table of active distributed IPv4 leases
 ## 5. Samba & SMB2 (`[samba]`) — From Secure Shares to Primary Domain Controller (PDC)
 
 This section covers two complementary levels:
-1. **OrbitOne OS native SMB2 server** (immediately operational in production).
+1. The built-in SMB2 service requires interoperability testing on an isolated network.
 2. **Samba Primary Domain Controller (PDC / Active Directory DC) MasterClass** for administrators managing a full enterprise domain.
 
 > [!IMPORTANT]
@@ -269,7 +273,7 @@ A **Primary Domain Controller (PDC)** centralizes user authentication, machine a
 | **Directory** | Local `tdbsam` / OpenLDAP | **Integrated LDAPv3** (LDB) AD-compatible |
 | **DNS** | WINS / NetBIOS | **Dynamic DNS with SRV records** |
 | **Group Policies** | `NTConfig.pol` | **GPOs (Group Policy Objects) in `SYSVOL`** |
-| **Windows 10/11 support** | Deprecated (requires registry hacks) | **Native and complete** |
+| **Windows 10/11 support** | Deprecated (requires registry hacks) | **Verify per client** |
 
 #### B. The 5 FSMO Roles of a Domain Controller
 
@@ -548,13 +552,13 @@ devices               # List detected devices and their trust status
 
 ---
 
-## 11. Complete Production Infrastructure Template (`/etc/services.conf`)
+## 11. Complete Lab Infrastructure Template (`/etc/services.conf`)
 
-Below is a production-ready `/etc/services.conf` for an all-in-one OrbitOne OS infrastructure server (internal DNS/DHCP gateway + SMB2 & NFS file server + HTTPS web + SSH + NTP):
+Below is a experimental `/etc/services.conf` for an all-in-one OrbitOne OS infrastructure server (internal DNS/DHCP gateway + SMB2 & NFS file server + HTTPS web + SSH + NTP):
 
 ```ini
 # ====================================================================
-# OrbitOne OS - Production Infrastructure Configuration
+# OrbitOne OS - Lab Infrastructure Configuration
 # ====================================================================
 
 [dns]

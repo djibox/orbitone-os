@@ -2,6 +2,10 @@
 
 # OrbitOne — Authentification Obligatoire, Politique de Mots de Passe & Commande `jambar`
 
+Vérifier séparément `sudo -l`, le refus sans règle applicable, l’authentification demandée après attribution du rôle opérateur et la révocation par `sudo -k`. Le scénario BIOS exige une trace `SUDO_EXEC` dans `/var/log/auth.log` après autorisation. Seul un administrateur doit consulter ces journaux.
+
+[Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
+
 ## Claviers et saisie multilingue
 
 Les claviers PS/2 et USB HID natifs (xHCI) disposent de **36 dispositions**. Sans configuration,
@@ -92,7 +96,7 @@ Le noyau OrbitOne transmet tous ses flux série (bannières, boîtes d'encadreme
 
 **Correction sous Windows (PowerShell 5.1 / 7+) :**
 
-1. **Session ponctuelle :** Avant de démarrer QEMU ou `cargo run`, passez la console en UTF-8 :
+1. **Session ponctuelle :** Avant de démarrer QEMU, passez la console en UTF-8 :
    ```powershell
    chcp 65001
    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -188,40 +192,6 @@ cette intervention, aucune connexion radio n'est validée. Il ne faut donc pas
 présenter Bluetooth comme opérationnel. Un récepteur qui expose déjà un clavier
 USB HID utilise le chemin USB ; cela ne constitue pas un support Bluetooth natif.
 
-### Validation et maintenance
-
-`bash scripts/test_lib_unit.sh` couvre les tables, l'identification sans choix
-arbitraire, UTF-8 invalide, l'édition Unicode, les secrets bornés, la police,
-la composition, les IME, les rapports HID/NKRO, les identifiants séparés, les
-rapports LED et la conservation des mappings lors de la division de grandes pages.
-
-Après `cargo bootimage` :
-
-```sh
-python3 scripts/test_keyboard_qmp.py --layout 1 --usb --unicode --ime --hotplug --hotplug-cycles 20
-python3 scripts/test_keyboard_qmp.py --layout 1 --unicode
-python3 scripts/test_keyboard_qmp.py --layout 29 --unicode
-python3 scripts/test_unicode_serial.py
-```
-
-Ces tests QEMU utilisent des copies temporaires du noyau et un disque jetable.
-Ils vérifient les IRQ PS/2, l'identification/menu, la connexion, les mots de passe
-accentués, les commandes multilingues et la restauration après démarrage à froid.
-Les indices 0 à 35 suivent l'ordre du menu moins un.
-
-Régénération des données (outils de développement uniquement) :
-
-```sh
-python3 tools/generate_keyboard_tables.py
-python3 tools/generate_unicode_widths.py
-python3 tools/generate_console_font.py
-```
-
-Les générateurs utilisent les données système de développement. Les tables
-embarquées sont versionnées et n'ajoutent aucune dépendance à l'exécution.
-Les notices associées sont dans `keyboard-tables-LICENSE`,
-`compose-tables-LICENSE`, `unicode-data-LICENSE` et `console-font-LICENSE`.
-
 ## 1. Authentification obligatoire au démarrage
 
 Depuis cette version, **toute session interactive sous OrbitOne démarre verrouillée** (`[LOCKED: login required]`). Aucune commande d'administration ou d'accès aux données ne peut être exécutée avant l'authentification par `login <utilisateur> <mot_de_passe>`.
@@ -244,7 +214,7 @@ Lors de l'installation bare-metal (`install target`) ou à l'initialisation syst
 
 ## 3. Politique de mots de passe (Complexité, Longueur & Expiration)
 
-Tout nouveau mot de passe (`useradd`, `passwd`) doit respecter les règles suivantes ([auth.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/auth.rs)) :
+Tout nouveau mot de passe (`useradd`, `passwd`) doit respecter les règles suivantes :
 
 | Critère | Valeur / Règle |
 | :--- | :--- |
@@ -258,7 +228,7 @@ Tout nouveau mot de passe (`useradd`, `passwd`) doit respecter les règles suiva
 
 ## 4. Élévation de privilèges avec `jambar` (équivalent de `sudo`)
 
-Sous OrbitOne, les commandes nécessitant les privilèges `root` (`UID 0`) — comme `install`, `useradd`, `userdel`, `usermod`, `groupadd`, `fdisk`, `fsck`, `mount`, `umount`, `firewall`, `route` ou `share peer ...` — doivent être précédées de **`jambar`** lorsqu'on utilise un compte standard ([su.rs](file:///Users/macbookpro/Sources/repos/rustos-kernel/src/commands/su.rs)) :
+Sous OrbitOne, les commandes nécessitant les privilèges `root` (`UID 0`) — comme `install`, `useradd`, `userdel`, `usermod`, `groupadd`, `fdisk`, `fsck`, `mount`, `umount`, `firewall`, `route` ou `share peer ...` — doivent être précédées de **`jambar`** lorsqu'on utilise un compte standard :
 
 ```sh
 # Exécuter une commande avec privilèges administrateur
@@ -276,4 +246,3 @@ jambar -k
 - La politique d'autorisation est stockée dans `/etc/jambarers` (et `/etc/sudoers` pour compatibilité).
 - Un jeton temporaire évite de ressaisir le mot de passe pendant la fenêtre `SUDO_TICKET_TTL_TICKS`.
 - Toutes les exécutions `jambar` sont journalisées dans le log d'audit (`/var/log/auth.log`).
-

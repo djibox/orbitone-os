@@ -1,21 +1,24 @@
 > **Langue :** **Français** | [English](en/services-configuration-guide.md)
 
 # Guide Premium d'Administration & Configuration des Services Réseau OrbitOne
+
+Le serveur HTTP intégré sert des fichiers à `/`. Le tableau de bord `/_orbit/dashboard` et les API d’administration requièrent un jeton. Un accès anonyme au tableau de bord doit renvoyer 401. Le paquet expérimental `httpd.opk` expose séparément `GET /health` sur le port 18080, sans TLS ni authentification. L’isoler du réseau de production.
+
+[Périmètre des essais et critères de livraison](QUALIFICATION_ORBITONE.md)
 ## DNS, DHCP & Samba (SMB2/3) : Architecture Déclarative, Validation & Exploitation
 
 ---
 
-> **Niveau :** Administrateur Système & Ingénieur Réseau Kernel  
-> **Statut :** Documentation Officielle de Référence — OrbitOne OS v1.0.0 LTS  
-> **Composants :** `/etc/services.conf` · Commande `config` (`services`, `netconf`) · VFS Kernel Engine  
+> **Niveau :** Administrateur Système & Ingénieur Réseau Kernel
+> **Composants :** `/etc/services.conf` · Commande `config` (`services`, `netconf`) · VFS Kernel Engine
 > **Nouveau (7 services + Samba PDC) :** Consultez le **[MasterBook Administrateur Systèmes & Réseaux](ADMIN_MASTERBOOK_SERVICES_RESEAUX.md)** pour la référence complète à jour (`DNS`, `DHCP`, `Samba / PDC`, `HTTP/HTTPS`, `SSH`, `NTP`, `NFSv3`, Zero-Trust LAN & `OrbitGuard`).
 
 ---
 
 ## Sommaire
 
-1. [Philosophie & Supériorité Architecturale face à Linux et macOS](#1-philosophie--supériorité-architecturale-face-à-linux-et-macos)
-2. [Architecture Kernel & Machine d'États Déclarative](#2-architecture-kernel--machine-détats-déclarative)
+1. [Périmètre de configuration](#1-périmètre-de-configuration)
+2. [Architecture Kernel, Isolation de Panne & Machine d'États Déclarative](#2-architecture-kernel-isolation-de-panne--machine-détats-déclarative)
 3. [Spécification Exhaustive de `/etc/services.conf`](#3-spécification-exhaustive-de-etcservicesconf)
    - [3.1 Section `[dns]` : Résolveur, Cache TTL & Serveur RFC 1035](#31-section-dns--résolveur-cache-ttl--serveur-rfc-1035)
    - [3.2 Section `[dhcp]` : Client DORA & Serveur d'Attribution RFC 2131/2132](#32-section-dhcp--client-dora--serveur-dattribution-rfc-21312132)
@@ -27,38 +30,13 @@
    - [Profil C : Serveur NAS / Fichiers Haute Intégrité (Partages RO/RW)](#profil-c--serveur-nas--fichiers-haute-intégrité-partages-rorw)
    - [Profil D : Résolveur DNS Privé & Cache DNS d'Entreprise](#profil-d--résolveur-dns-privé--cache-dns-dentreprise)
 6. [Matrice de Dépannage, Diagnostics & Télémétrie Associée](#6-matrice-de-dépannage-diagnostics--télémétrie-associée)
-7. [Tableau Comparatif : OrbitOne vs Linux vs macOS](#7-tableau-comparatif--orbitone-vs-linux-vs-macos)
+7. [Recette](#7-recette)
 
 ---
 
-## 1. Philosophie & Supériorité Architecturale face à Linux et macOS
+## 1. Périmètre de configuration
 
-Sur les systèmes d'exploitation traditionnels, la gestion des services d'infrastructure réseau souffre de dettes techniques historiques considérables :
-
-- **L'impasse de Linux :** Dispersion chaotique des fichiers de configuration (`/etc/resolv.conf`, `/etc/systemd/resolved.conf`, `/etc/named.conf`, `/etc/bind/named.conf.local`, `/etc/dhcp/dhcpd.conf`, `/etc/samba/smb.conf`). Une simple faute de frappe dans `smb.conf` ou `dhcpd.conf` est ignorée au démarrage ou provoque l'arrêt brutal du service en production.
-- **L'opacité de macOS :** Dispersion entre `launchd`, scripts `/usr/libexec`, fichiers plist binaires, base `scutil` / `SystemConfiguration` et démons propriétaires (`bootpd`) sans validation unifiée en ligne de commande.
-
-### Les 5 Piliers Fondateurs d'OrbitOne
-
-```
-┌────────────────────────────────────────────────────────────────────────────┐
-│                          ORBITONE SERVICES ENGINE                          │
-├────────────────────────────────────────────────────────────────────────────┤
-│ 1. Point Déclaratif Unique    │ Un seul fichier INI : /etc/services.conf   │
-│ 2. Validation Typée & Stricte │ Diagnostic préventif (X/7 services sains)  │
-│ 3. Isolation de Panne Service │ 1 service en erreur ne bloque JAMAIS les 6 │
-│ 4. Rechargement Atomique      │ Hot-reload zéro downtime (config apply)    │
-│ 5. Auto-Test Intégré          │ Validation mémoire bout-en-bout (test)     │
-└────────────────────────────────────────────────────────────────────────────┘
-```
-
-1. **Fichier Source Unique de Vérité (`/etc/services.conf`) :** Une configuration déclarative au format INI épuré rassemble l'ensemble des 7 services réseau (`[dns]`, `[dhcp]`, `[samba]`, `[httpd]`, `[sshd]`, `[ntpd]`, `[nfsd]`) sans aucune dispersion.
-2. **Validation Typée & Stricte Préventive (`config check`) :** Le parseur `#![no_std]` vérifie la validité de chaque octet d'IP (0-255), la cohérence masque/passerelle, la validité des plages de pools, les ports et les chemins VFS, et indique le score de santé (`X/7 services valides`).
-3. **Isolation de Panne par Service (*Per-Service Fault Isolation*) :** Au démarrage du noyau (`src/init.rs`) comme lors d'un `config apply`, **une erreur sur un service mal configuré n'empêche jamais les autres services bien configurés de démarrer ou de se mettre à jour**. Seul le service fautif est isolé et maintenu sur sa dernière configuration saine connue, tandis que ses erreurs sont signalées dans `config status`.
-4. **Rechargement Atomique à Chaud (`config apply`) :** Mutation concurrente sûre protégée par `SpinLock` du noyau. Les sockets UDP et sessions SMB continuent de répondre sans redémarrage de la machine.
-5. **Auto-Test Autonome Embarqué (`config test`) :** Suite de simulation en mémoire testant la décompression RFC 1035, l'échange DORA DHCP et la négociation d'arborescence SMB2 sans générer de paquets parasites sur le réseau physique.
-
----
+Sauvegarder `/etc/services.conf`, relever `config status --json` et vérifier le fichier proposé avant application. Tester un service à la fois.
 
 ## 2. Architecture Kernel, Isolation de Panne & Machine d'États Déclarative
 
@@ -74,7 +52,7 @@ flowchart TD
     C & OK6 --> TEST["Auto-Test Bout-en-Bout\n(config test)"]
 ```
 
-Au démarrage du noyau (`src/init.rs`), `/etc/services.conf` est chargé via `load_and_apply_isolated_from_vfs()`. Même si un administrateur a introduit une erreur dans `[dhcp]` ou `[ntpd]` avant de redémarrer, tous les autres services bien configurés (`[dns]`, `[samba]`, `[sshd]`, `[httpd]`, `[nfsd]`) démarrent avec leurs réglages personnalisés sans aucun impact collatéral.
+Au démarrage du noyau, `/etc/services.conf` est chargé via le service de configuration. Même si un administrateur a introduit une erreur dans `[dhcp]` ou `[ntpd]` avant de redémarrer, tous les autres services bien configurés (`[dns]`, `[samba]`, `[sshd]`, `[httpd]`, `[nfsd]`) démarrent avec leurs réglages personnalisés sans aucun impact collatéral.
 
 ---
 
@@ -140,7 +118,7 @@ Cette section configure soit le client DHCP pour récupérer automatiquement les
 
 ### 3.3 Section `[samba]` : Serveur de Fichiers SMB2/3 & Partages Dynamiques
 
-Le démon SMB2/3 natif (`src/smb2.rs`) permet d'exposer n'importe quel point de montage ou répertoire du VFS aux postes clients Windows, macOS et Linux.
+Le démon SMB2/3 natif permet d'exposer n'importe quel point de montage ou répertoire du VFS aux postes clients Windows, macOS et Linux.
 
 | Clé | Type | Exemple | Description & Règles |
 | :--- | :--- | :--- | :--- |
@@ -415,23 +393,6 @@ Pour aller plus loin que `config status`, OrbitOne met à disposition des comman
 
 ---
 
-## 7. Tableau Comparatif : OrbitOne vs Linux vs macOS
+## 7. Recette
 
-| Critère d'Ingénierie | OrbitOne OS | Linux Traditionnel | Apple macOS |
-| :--- | :--- | :--- | :--- |
-| **Point de configuration** | **Fichier unique `/etc/services.conf`** | Éparpillé (`resolv.conf`, `named.conf`, `dhcpd.conf`, `smb.conf`) | Éparpillé (`launchd`, `scutil`, plist, `bootpd`) |
-| **Validation préventive** | **Native (`config check`) avec ligne, clé et score `X/7 services sains`** | Hétérogène (`named-checkconf`, `testparm`, souvent absent) | Inexistante en CLI standard |
-| **Erreur sur 1 service** | **Isolation de Panne par Service : les 6 autres services démarrent normalement** | Cascade d'échecs `systemd` ou refus de démarrage | Échec silencieux dans `launchd` |
-| **Rechargement à chaud** | **Atomique sans interruption (`config apply`)** | Redémarrage de plusieurs démons (`systemctl restart ...`) | Redémarrage de services via `launchctl` |
-| **Auto-test mémoire** | **Intégré au noyau (`config test`)** | Nécessite des simulateurs ou scripts tiers externes | Aucun outil d'auto-test intégré |
-| **Sûreté mémoire** | **Rust `#![no_std]` zero-panic** | Daemons en C (BIND9, ISC-DHCP, Samba) sujets aux failles mémoire | C/Objective-C/C++ propriétaire |
-| **Interface de statut** | **Unifiée (`config status [-f\|-e] [--json]`)** | Commandes hétérogènes (`rndc`, `dhcp-lease-list`, `smbstatus`) | Outils graphiques ou commandes non documentées |
-| **Partages dynamiques** | **Attributs `ro`/`rw` vérifiés au niveau VFS** | Directives complexes (`writeable`, `read only`, POSIX ACL) | GUI Finder ou configuration de partage Samba complexe |
-
----
-
-<div align="center">
-
-*Documentation Officielle OrbitOne OS — Guide Réseau Haute Performance v1.0.0 LTS*
-
-</div>
+Conserver une copie expurgée de la configuration appliquée. Vérifier depuis un client de test une demande authentifiée et une demande refusée après redémarrage. Voir le [protocole de mesure](ORBITONE_VS_LINUX_MAC.md).

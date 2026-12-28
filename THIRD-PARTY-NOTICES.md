@@ -7,13 +7,13 @@ from the following third-party components, each governed by its respective licen
 
 | Component | Origin / Copyright | License | Notice File |
 | :--- | :--- | :--- | :--- |
-| **Console Bitmap Font** (`src/graphics/unicode_font.rs`) | Derived from Terminus Font, Copyright (c) 2010 Dimitar Toshkov Zhekov | SIL Open Font License, Version 1.1 | [docs/console-font-LICENSE](docs/console-font-LICENSE) |
-| **GUI Fonts** (`src/gui/font_data.rs`) | DejaVu / Bitstream Vera Fonts | Bitstream Vera / DejaVu License *(note: `debian/*` packaging notes GPL-2+, not used in OrbitOne binary)* | [docs/gui-font-LICENSE](docs/gui-font-LICENSE) |
-| **Keyboard Tables** (`src/input/keyboard_tables.rs`) | `xkeyboard-config` | Expat / MIT / HPND-sell-variant | [docs/keyboard-tables-LICENSE](docs/keyboard-tables-LICENSE) |
+| **Console Bitmap Font** | Derived from Terminus Font, Copyright (c) 2010 Dimitar Toshkov Zhekov | SIL Open Font License, Version 1.1 | [docs/console-font-LICENSE](docs/console-font-LICENSE) |
+| **GUI Fonts** | DejaVu / Bitstream Vera Fonts | Bitstream Vera / DejaVu License *(note: `debian/*` packaging notes GPL-2+, not used in OrbitOne binary)* | [docs/gui-font-LICENSE](docs/gui-font-LICENSE) |
+| **Keyboard Tables** | `xkeyboard-config` | Expat / MIT / HPND-sell-variant | [docs/keyboard-tables-LICENSE](docs/keyboard-tables-LICENSE) |
 | **Compose Tables** | X.Org Foundation & contributors | X.Org / MIT / X11 / HPND | [docs/compose-tables-LICENSE](docs/compose-tables-LICENSE) |
 | **Unicode Character Data** | Copyright © 1991-2026 Unicode, Inc. | Unicode License V3 | [docs/unicode-data-LICENSE](docs/unicode-data-LICENSE) |
 
-## 2. Rust Crates (`Cargo.lock`)
+## 2. Rust Crates
 
 OrbitOne OS links the following third-party `no_std` crates from `crates.io`
 (typically dual-licensed under MIT / Apache-2.0):

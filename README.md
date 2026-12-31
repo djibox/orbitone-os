@@ -12,7 +12,7 @@ OrbitOne est un système d’exploitation expérimental écrit en Rust. Choisiss
 
 Pour consulter les guides sans connexion, ouvrez le [manuel bilingue](docs/OrbitOne.html), choisissez **Download raw file** et ouvrez le fichier téléchargé dans votre navigateur.
 
-**[Préversion R7 du 31 décembre](releases/preview-r7/)**　·　[Tester la console et Nginx](docs/GLASS_CONSOLE.md)　·　[Empreintes R7](releases/preview-r7/SHA256SUMS.txt)
+**[Préversion R8 du 31 décembre](releases/preview-r8/)**　·　[Tester la console et Nginx](docs/GLASS_CONSOLE.md)　·　[Empreintes R8](releases/preview-r8/SHA256SUMS.txt)
 
 ## Alpha du 28 décembre 2026
 
@@ -36,15 +36,17 @@ Appuyez sur **F7**, saisissez `otext` et validez. Enregistrez un document de tes
 
 [Bureau et bureautique](docs/ORBIT_WORKSPACE.md) · [Administration Server](docs/ADMIN_MASTERBOOK_SERVICES_RESEAUX.md) · [Commandes](docs/fr/reference/command-reference.md)
 
-## Tester la préversion R7 du 31 décembre 2026
+## Tester la préversion R8 du 31 décembre 2026
 
-Les [images de test R7](releases/preview-r7/) intègrent la nouvelle console, la jauge de batterie, les applications hors ligne et le service réseau expérimental de Nginx. Le [guide de Glass](docs/GLASS_CONSOLE.md) détaille les essais du ThinkPad L14. La connexion Wi-Fi native Intel AX211 reste indisponible. Le Bluetooth et le pavé tactile restent à vérifier sur la machine. Essayez l’ISO sur clé USB avant d’envisager une installation.
+Les [images R8](releases/preview-r8/) améliorent la gestion des ports USB et les contrôles de démarrage des radios Intel. Elles conservent la console, la jauge de batterie et les applications de [Glass](docs/GLASS_CONSOLE.md). Sur un ThinkPad L14, essayez l’ISO en UEFI sans réinstaller le SSD. Ces images natives ne contiennent pas les microcodes radio Intel. La connexion Wi-Fi AX211 reste indisponible. Le fonctionnement du Bluetooth et du pavé tactile sur le portable reste à vérifier.
 
 | Préversion | ISO · UEFI | IMG · BIOS |
 | --- | --- | --- |
-| Glass | [Glass ISO](releases/preview-r7/OrbitOne-Glass-LTS.iso) | [Glass IMG](releases/preview-r7/OrbitOne-Glass-LTS.img) |
-| Server | [Server ISO](releases/preview-r7/OrbitOne-Server-LTS.iso) | [Server IMG](releases/preview-r7/OrbitOne-Server-LTS.img) |
+| Glass | [Glass ISO](releases/preview-r8/OrbitOne-Glass-LTS.iso) | [Glass IMG](releases/preview-r8/OrbitOne-Glass-LTS.img) |
+| Server | [Server ISO](releases/preview-r8/OrbitOne-Server-LTS.iso) | [Server IMG](releases/preview-r8/OrbitOne-Server-LTS.img) |
 
-Vérifiez les fichiers avec le [manifeste SHA-256 de R7](releases/preview-r7/SHA256SUMS.txt). L’alpha du 28 décembre présentée plus haut utilise les mêmes noms de fichiers et le même numéro de version. Gardez chaque série dans un dossier distinct.
+Vérifiez les fichiers avec le [manifeste SHA-256 de R8](releases/preview-r8/SHA256SUMS.txt). L’alpha du 28 décembre présentée plus haut utilise les mêmes noms de fichiers et le même numéro de version. Gardez chaque série dans un dossier distinct.
+
+[Préversion précédente R7](releases/preview-r7/)
 
 [Licence](LICENSE) · [Mentions tierces](THIRD-PARTY-NOTICES.md)

@@ -28,7 +28,7 @@ OrbitOne OS links the following third-party `no_std` crates from `crates.io`
 
 Full license texts for the font and data tables are preserved in `docs/*-LICENSE`.
 
-## 3. R7 preview
+## 3. R7 and R8 previews
 
 The embedded executables include modified builds of [nginx 1.28.2](docs/nginx-LICENSE), [MicroPython 1.25.0](docs/micropython-LICENSE) and selected routines from [musl 1.2.5](docs/musl-LICENSE). Include these three notices with binary distributions.
 

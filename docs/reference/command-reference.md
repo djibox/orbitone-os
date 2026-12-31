@@ -229,3 +229,5 @@ Version `1.3.0-alpha.1` · [Network services and diagnostics](../en/ADMIN_MASTER
 | `wm` | `wm status`, `wm probe [--json]`, `wm start [res]`, `wm stop`, `wm list` | Glass window controls. Root can use probe to check tiling with three off-screen windows. |
 | `write` | `write <path> <content>` | Write text content to a file path. |
 | `xxd` | `xxd <file>` | Display a hexadecimal and ASCII dump of a file. |
+
+**December 31, 2026 preview.** The [console with suggestions, App Center and battery indicator](../en/GLASS_CONSOLE.md) are documented for development trials. The December 28 public images do not include these changes.

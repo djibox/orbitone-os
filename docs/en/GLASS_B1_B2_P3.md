@@ -47,3 +47,5 @@ This experimental driver targets selected Lenovo systems with Intel 51xx control
 Before sharing results, remove passwords, personal identifiers, serial numbers, addresses, device names and network names. Keep the image checksum, boot mode, states and counters from before and after each test.
 
 [Boot diagnostics](BOOT_TROUBLESHOOTING.md) · [Desktop](ORBIT_WORKSPACE.md) · [Edition qualification](QUALIFICATION_ORBITONE.md)
+
+**December 31, 2026 preview.** The [console with suggestions, App Center and battery indicator](GLASS_CONSOLE.md) are documented for development trials. The December 28 public images do not include these changes.

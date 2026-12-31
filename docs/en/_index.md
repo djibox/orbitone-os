@@ -28,6 +28,7 @@ Use **Download raw file** to save the HTML manual, then open it in your browser.
 ## Use
 
 - [Glass desktop and office apps](ORBIT_WORKSPACE.md)
+- [Preview · Console, apps and battery](GLASS_CONSOLE.md)
 - [Learn the basics](USER_GUIDE.md)
 - [Oweb browser](OWEB_GLASS.md)
 

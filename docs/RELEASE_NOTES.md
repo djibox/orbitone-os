@@ -4,6 +4,12 @@
 
 28 décembre 2026 · x86-64 · [Images et empreintes de cette version](../releases/v1.3.0-alpha.1/) · [Résultats des essais](QUALIFICATION_ORBITONE.md)
 
+## Mise à jour documentaire du 31 décembre 2026
+
+**Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.
+
+Les essais de la nouvelle console sous QEMU ont couvert les suggestions au clavier et à la souris. Les applications locales ont été relancées après redémarrage sur un volume de test. Les résultats de cette révision ne s’appliquent pas aux téléchargements de l’alpha.
+
 ## Mise à jour documentaire du 28 décembre 2026
 
 Les quatre images et leurs empreintes restent inchangées. Le [suivi de Glass B1, B2 et P3](GLASS_B1_B2_P3.md) décrit des travaux postérieurs à cette publication. La version affichée par `version` peut être identique. Vérifiez le SHA-256 complet de chaque fichier.

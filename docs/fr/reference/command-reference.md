@@ -228,3 +228,5 @@ Version `1.3.0-alpha.1` · [Services réseau et diagnostics](../../ADMIN_MASTERB
 | `wm` | `wm status`, `wm probe [--json]`, `wm start [res]`, `wm stop`, `wm list` | Fenêtres de Glass. Avec probe, root teste la mosaïque sur trois fenêtres hors écran. |
 | `write` | `write <path> <content>` | Écrire du texte dans un fichier en écrasant son contenu. |
 | `xxd` | `xxd <file>` | Afficher un vidage hexadécimal et ASCII d'un fichier. |
+
+**Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](../../GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.

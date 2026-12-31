@@ -24,3 +24,5 @@ Start on a test PC. Keep the first error, boot mode, model and media digest. Avo
 | Shell stops at `[More]` | Check the pager prompt | Press `q` before the next command or Space to continue. |
 
 Check the [test matrix](QUALIFICATION_ORBITONE.md). Remove passwords, tokens and personal data before sharing logs.
+
+**Before reinstalling** · If only the TrackPoint works or a radio remains inactive, record your build and check the [L14 findings](QUALIFICATION_ORBITONE.md). The [newer diagnostics](GLASS_CONSOLE.md) require a different build. Reinstalling the same image does not add drivers.

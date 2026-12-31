@@ -36,6 +36,8 @@ Appuyez sur **F7**, saisissez `otext` et validez. Enregistrez un document de tes
 
 ## Suivre les évolutions
 
+**[Aperçu de la console, des applications et de la batterie](docs/GLASS_CONSOLE.md)** · Le guide du 31 décembre présente la complétion, Nginx local, MicroPython et le panneau Énergie. Les téléchargements ci-dessus restent ceux de l’alpha du 28 décembre.
+
 Les [six démarrages sous QEMU](docs/QUALIFICATION_ORBITONE.md) concernent les images publiques. Les [travaux B1, B2 et P3](docs/GLASS_B1_B2_P3.md) restent distincts de ces téléchargements.
 
 [Licence](LICENSE) · [Mentions tierces](THIRD-PARTY-NOTICES.md)

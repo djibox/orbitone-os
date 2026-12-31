@@ -28,6 +28,7 @@ Téléchargez le fichier HTML avec **Download raw file** puis ouvrez-le dans vot
 ## Utiliser
 
 - [Bureau Glass et bureautique](ORBIT_WORKSPACE.md)
+- [Aperçu · Console, applications et batterie](GLASS_CONSOLE.md)
 - [Prendre le système en main](USER_GUIDE.md)
 - [Navigateur Oweb](OWEB_GLASS.md)
 

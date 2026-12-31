@@ -26,3 +26,13 @@ Comparez l’empreinte complète de l’image avec son manifeste. Les deux révi
 | Pavé tactile HID sur I²C | ◐ Expérimental | P3, mouvement et clic à vérifier sur le ThinkPad L14 |
 
 [Résultats des essais](QUALIFICATION_ORBITONE.md) · [Dépannage](FIELD_GUIDE.md) · [Protocole de développement](GLASS_B1_B2_P3.md)
+
+## Aperçu de Glass du 31 décembre
+
+Ces fonctions nécessitent une version de développement. [Voir le guide pratique](GLASS_CONSOLE.md).
+
+| Fonction | Essai | Limite |
+| --- | --- | --- |
+| Console | Compléter une commande ou un chemin | Aucun diagnostic du code Python |
+| Applications locales | Installer Nginx et MicroPython hors ligne | Pas de serveur TCP ni de pip |
+| Énergie | Vérifier le pourcentage et la charge | Dépend des capteurs |

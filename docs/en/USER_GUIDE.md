@@ -184,3 +184,5 @@ Use **Ctrl+S** to save and **F3** to reopen a file. Check the save message befor
 - **Windows do not move** — Check the available space and the status of `wm`. Press F5 to retry.
 - **Saved in memory only** — Keep the session open and back up documents to verified storage before shutdown. See the [persistence guide](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md).
 - **Unknown command** — Press Tab and consult the [shell catalog](../reference/command-reference.md).
+
+**December 31, 2026 preview.** The [console with suggestions, App Center and battery indicator](GLASS_CONSOLE.md) are documented for development trials. The December 28 public images do not include these changes.

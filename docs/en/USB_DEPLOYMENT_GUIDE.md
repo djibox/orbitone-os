@@ -29,3 +29,5 @@ Use an image writer in raw mode with verification. Select the ISO and the entire
 ISO mode does not create a snapshot partition. The kernel no longer allocates the end of an unmarked disk. Never add a marker by hand to force recognition of an old volume.
 
 Select the USB drive’s UEFI entry. Check the profile and payload using [boot troubleshooting](BOOT_TROUBLESHOOTING.md). [Disk installation](OrbitOne-Procedure-Installation-BareMetal.md) is a separate operation.
+
+**Check the build.** Compare your file with the [public checksums](../../releases/SHA256SUMS.txt). Another build may have the same name and version. The [December 31 guide](GLASS_CONSOLE.md) covers features in development.

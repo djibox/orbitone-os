@@ -30,3 +30,7 @@ Chaque essai utilise une nouvelle VM avec TCG et le processeur virtuel `max`. En
 ## Avant de poursuivre
 
 Un disque virtuel ne permet pas de valider un contrôleur USB physique. Tester séparément l’affichage, le clavier, le stockage et le réseau. Utiliser la [fiche de réception](OrbitOne-Procedure-Installation-BareMetal-Client.md) sur un poste de laboratoire. Les coupures électriques, la reprise automatique, le Wi-Fi, le Bluetooth et les charges prolongées restent à qualifier. Garder les données sensibles hors de ces images. L’installateur refuse `--encrypt` et la partition Data reste en clair.
+
+## Essais de développement du 31 décembre 2026
+
+Une autre révision a passé huit démarrages sous QEMU, dont deux sur clé USB virtuelle. Sur Glass, les essais ont couvert la [console, les applications et le panneau Énergie](GLASS_CONSOLE.md). Les six résultats de l’alpha publique ci-dessus restent inchangés. Lors d’un essai matériel sur ThinkPad L14, le TrackPoint répondait tandis que le pavé tactile, le Wi-Fi et le Bluetooth restaient indisponibles. Tester les périphériques indispensables avant d’installer.

@@ -24,3 +24,5 @@ Commencer sur une machine de test. Conserver le premier message d’erreur, le m
 | Le shell semble bloqué sur `[More]` | Repérer l’invite de pagination | Appuyer sur `q` avant la prochaine commande ou sur Espace pour avancer. |
 
 Consulter les [essais de démarrage](QUALIFICATION_ORBITONE.md). Retirer les mots de passe, jetons et données personnelles avant de partager des journaux.
+
+**Avant de réinstaller** · Si seul le TrackPoint répond ou si une radio reste inactive, notez la révision et consultez les [observations sur le L14](QUALIFICATION_ORBITONE.md). Les [diagnostics récents](GLASS_CONSOLE.md) demandent une autre révision. Réinstaller la même image ne fournit aucun nouveau pilote.

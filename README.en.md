@@ -36,6 +36,8 @@ Press **F7**, enter `otext` and confirm. Save a sample document with **Ctrl + S*
 
 ## Track development
 
+**[Console, apps and battery preview](docs/en/GLASS_CONSOLE.md)** · The December 31 guide covers completion, local Nginx, MicroPython and the Energy panel. The downloads above still provide the December 28 alpha.
+
 The [six QEMU boots](docs/en/QUALIFICATION_ORBITONE.md) cover the public images. The [B1, B2 and P3 changes](docs/en/GLASS_B1_B2_P3.md) are separate from these downloads.
 
 [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)

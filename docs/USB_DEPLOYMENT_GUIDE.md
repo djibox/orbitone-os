@@ -29,3 +29,5 @@ Utiliser un outil d’écriture d’image en mode brut avec vérification, séle
 Le mode ISO ne crée pas de partition d’instantanés. Le noyau ne réserve plus la fin d’un disque vierge. Ne jamais marquer manuellement un ancien volume pour le faire reconnaître.
 
 Sélectionner l’entrée UEFI de la clé. Vérifier le profil et le noyau avec le [guide de démarrage](BOOT_TROUBLESHOOTING.md). L’[installation sur disque](OrbitOne-Procedure-Installation-BareMetal.md) est une opération séparée.
+
+**Vérifier la révision.** Comparez le fichier avec les [empreintes publiques](../releases/SHA256SUMS.txt). Le nom et la version peuvent être identiques à ceux d’une autre compilation. Le [guide du 31 décembre](GLASS_CONSOLE.md) décrit des fonctions en développement.

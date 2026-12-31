@@ -25,3 +25,5 @@ Use an isolated network to review the [configuration](services-configuration-gui
 ## Record results
 
 Use the [acceptance sheet](OrbitOne-Procedure-Installation-BareMetal-Client.md). Keep [VM results](QUALIFICATION_ORBITONE.md) separate from physical hardware observations.
+
+**December 31, 2026 preview.** The [console with suggestions, App Center and battery indicator](GLASS_CONSOLE.md) are documented for development trials. The December 28 public images do not include these changes.

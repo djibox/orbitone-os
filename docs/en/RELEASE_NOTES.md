@@ -4,6 +4,12 @@
 
 December 28, 2026 · x86-64 · [Versioned images and checksums](../../releases/v1.3.0-alpha.1/) · [Test results](QUALIFICATION_ORBITONE.md)
 
+## Documentation update on December 31, 2026
+
+**December 31, 2026 preview.** The [console with suggestions, App Center and battery indicator](GLASS_CONSOLE.md) are documented for development trials. The December 28 public images do not include these changes.
+
+QEMU testing covered keyboard and pointer completion in the new console. Local apps ran again after rebooting with a test volume. These results do not apply to the alpha downloads.
+
 ## Documentation update on December 28, 2026
 
 All four images and checksums remain unchanged. The [Glass B1, B2 and P3 preview](GLASS_B1_B2_P3.md) covers work completed after this release. Builds can report the same `version`. Check the full SHA-256 of each file.

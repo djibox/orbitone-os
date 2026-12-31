@@ -47,3 +47,5 @@ Le pilote expérimental vise certains Lenovo à contrôleur Intel 51xx et pavé 
 Avant de transmettre un relevé, masquez les mots de passe, identifiants personnels, numéros de série, adresses et noms des appareils et réseaux. Conservez l’empreinte de l’image, le mode de démarrage, les états et les compteurs avant et après l’essai.
 
 [Diagnostic du démarrage](BOOT_TROUBLESHOOTING.md) · [Bureau](ORBIT_WORKSPACE.md) · [Qualification de l’édition](QUALIFICATION_ORBITONE.md)
+
+**Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.

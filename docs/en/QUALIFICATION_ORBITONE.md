@@ -30,3 +30,7 @@ Each boot used a fresh VM with TCG and CPU model `max`. UEFI used OVMF with a se
 ## Before going further
 
 A virtual disk test cannot validate a physical USB controller. Test display, keyboard, storage and networking separately. Use the [acceptance sheet](OrbitOne-Procedure-Installation-BareMetal-Client.md) on a disposable machine. Power loss, unattended recovery, Wi-Fi, Bluetooth and sustained workloads still require testing. Keep sensitive data off these images. The installer refuses `--encrypt` and the Data partition is unencrypted.
+
+## Development tests on December 31, 2026
+
+A different build passed eight QEMU boots including two virtual USB boots. Glass testing covered the [console, apps and Energy panel](GLASS_CONSOLE.md). The six public alpha results above remain unchanged. On a physical ThinkPad L14 trial, the TrackPoint worked while the touchpad, Wi-Fi and Bluetooth remained unavailable. Check essential devices before installing.

@@ -27,3 +27,5 @@ Sur un réseau isolé, valider la [configuration](services-configuration-guide.m
 ## Bilan
 
 Compléter la [fiche de réception](OrbitOne-Procedure-Installation-BareMetal-Client.md) en distinguant les [résultats sur machine virtuelle](QUALIFICATION_ORBITONE.md) des observations sur matériel physique.
+
+**Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.

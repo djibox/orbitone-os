@@ -184,3 +184,5 @@ Utilisez **Ctrl+S** pour enregistrer et **F3** pour rouvrir un fichier. Vérifie
 - **Fenêtres immobiles** — Vérifier l’espace disponible et l’état du service `wm`. Réessayer avec F5.
 - **Enregistrement en mémoire uniquement** — Conserver la session ouverte et sauvegarder les documents sur un support vérifié avant l’arrêt. Consultez le [guide de persistance](ZERO_TRUST_PERSISTENCE_PHILOSOPHY.md).
 - **Commande inconnue** — Appuyer sur Tab puis consulter le [catalogue du terminal](fr/reference/command-reference.md).
+
+**Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.

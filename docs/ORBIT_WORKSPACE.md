@@ -196,3 +196,5 @@ Les masques DejaVu Sans sont embarqués. Aucune bibliothèque de polices n'est n
 ## En cas de gel
 
 **Essai de stabilité** · Sur une session de test, ouvrez puis fermez Fichiers, Console, Moniteur et Réglages après avoir enregistré votre travail. Notez le délai et la dernière action si le clavier et le pointeur cessent de répondre. Les [correctifs B2 et le pilote P3](GLASS_B1_B2_P3.md) sont en développement.
+
+**Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.

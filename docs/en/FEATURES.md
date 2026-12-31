@@ -26,3 +26,13 @@ Compare the full image checksum with its manifest. Both builds can report `1.3.0
 | HID over I²C touchpad | ◐ Experimental | P3, motion and click still need testing on the ThinkPad L14 |
 
 [Test results](QUALIFICATION_ORBITONE.md) · [Troubleshooting](FIELD_GUIDE.md) · [Development procedure](GLASS_B1_B2_P3.md)
+
+## December 31 Glass preview
+
+These features require a development build. [Read the walkthrough](GLASS_CONSOLE.md).
+
+| Feature | Trial | Limit |
+| --- | --- | --- |
+| Console | Complete commands and paths | No Python code diagnostics |
+| Local applications | Install Nginx and MicroPython offline | No TCP listener or pip |
+| Power | Check the battery level and charging status | Depends on sensors |

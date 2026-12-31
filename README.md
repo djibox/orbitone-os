@@ -12,7 +12,9 @@ OrbitOne est un système d’exploitation expérimental écrit en Rust. Choisiss
 
 Pour consulter les guides sans connexion, ouvrez le [manuel bilingue](docs/OrbitOne.html), choisissez **Download raw file** et ouvrez le fichier téléchargé dans votre navigateur.
 
-## Choisir une image de test
+**[Préversion R7 du 31 décembre](releases/preview-r7/)**　·　[Tester la console et Nginx](docs/GLASS_CONSOLE.md)　·　[Empreintes R7](releases/preview-r7/SHA256SUMS.txt)
+
+## Alpha du 28 décembre 2026
 
 | Édition | ISO · UEFI | IMG · BIOS |
 | --- | --- | --- |
@@ -34,10 +36,15 @@ Appuyez sur **F7**, saisissez `otext` et validez. Enregistrez un document de tes
 
 [Bureau et bureautique](docs/ORBIT_WORKSPACE.md) · [Administration Server](docs/ADMIN_MASTERBOOK_SERVICES_RESEAUX.md) · [Commandes](docs/fr/reference/command-reference.md)
 
-## Suivre les évolutions
+## Tester la préversion R7 du 31 décembre 2026
 
-**[Aperçu de la console, des applications et de la batterie](docs/GLASS_CONSOLE.md)** · Le guide du 31 décembre présente la complétion, Nginx local, MicroPython et le panneau Énergie. Les téléchargements ci-dessus restent ceux de l’alpha du 28 décembre.
+Les [images de test R7](releases/preview-r7/) intègrent la nouvelle console, la jauge de batterie, les applications hors ligne et le service réseau expérimental de Nginx. Le [guide de Glass](docs/GLASS_CONSOLE.md) détaille les essais du ThinkPad L14. La connexion Wi-Fi native Intel AX211 reste indisponible. Le Bluetooth et le pavé tactile restent à vérifier sur la machine. Essayez l’ISO sur clé USB avant d’envisager une installation.
 
-Les [six démarrages sous QEMU](docs/QUALIFICATION_ORBITONE.md) concernent les images publiques. Les [travaux B1, B2 et P3](docs/GLASS_B1_B2_P3.md) restent distincts de ces téléchargements.
+| Préversion | ISO · UEFI | IMG · BIOS |
+| --- | --- | --- |
+| Glass | [Glass ISO](releases/preview-r7/OrbitOne-Glass-LTS.iso) | [Glass IMG](releases/preview-r7/OrbitOne-Glass-LTS.img) |
+| Server | [Server ISO](releases/preview-r7/OrbitOne-Server-LTS.iso) | [Server IMG](releases/preview-r7/OrbitOne-Server-LTS.img) |
+
+Vérifiez les fichiers avec le [manifeste SHA-256 de R7](releases/preview-r7/SHA256SUMS.txt). L’alpha du 28 décembre présentée plus haut utilise les mêmes noms de fichiers et le même numéro de version. Gardez chaque série dans un dossier distinct.
 
 [Licence](LICENSE) · [Mentions tierces](THIRD-PARTY-NOTICES.md)

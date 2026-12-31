@@ -4,6 +4,10 @@
 
 December 28, 2026 · x86-64 · [Versioned images and checksums](../../releases/v1.3.0-alpha.1/) · [Test results](QUALIFICATION_ORBITONE.md)
 
+## R7 preview · December 31, 2026
+
+Download the [R7 images and checksums](../../releases/preview-r7/) separately from the December 28 alpha. The version string is unchanged. Use the checksums in the same folder as the images. The [Glass guide](GLASS_CONSOLE.md) covers the Nginx TCP test and laptop diagnostics. These development images are for isolated tests. The ThinkPad L14 still needs on-device testing.
+
 ## Documentation update on December 31, 2026
 
 **December 31, 2026 preview.** The [console with suggestions, App Center and battery indicator](GLASS_CONSOLE.md) are documented for development trials. The December 28 public images do not include these changes.

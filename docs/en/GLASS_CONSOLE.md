@@ -10,7 +10,7 @@ Press **F1**, then **F4** to maximize the window. Type `nginx st`. Three choices
 
 | Task | Action |
 | --- | --- |
-| List all 57 Glass commands | **Ctrl+Space** on an empty line |
+| List all 60 Glass commands | **Ctrl+Space** on an empty line |
 | Filter commands and correct a typo | Type `ng`, then continue to `nginxx` |
 | Browse choices | **↑**, **↓**, **Shift+Tab** or the scroll wheel |
 | Insert a suggestion | **Tab** or click a row |
@@ -48,7 +48,17 @@ Expect **HTTP 200**. In Oweb, open `about:nginx` to view the last home page retr
 
 - `nginx config` displays the configuration. Save a copy before editing `/etc/nginx/nginx.conf`. Run `nginx -t` before `nginx reload`. Use `nginx stop` to stop the server.
 - Keep `listen 127.0.0.1:8080`, `root /var/www/html` and `index index.html`. The configuration limit is 8 KiB and each web file can hold up to 48 KiB.
-- This port of Nginx 1.28.2 handles one local request per process. It opens no TCP listener and provides no reverse proxy or TLS. Other devices cannot reach this site.
+
+## Check Nginx over TCP in R7
+
+Run these commands in an administrator session after starting Nginx.
+
+```text
+nginx check
+nginx network
+```
+
+The first command should show `TCP 127.0.0.1:8080 · HTTP/1.1 200 OK`. This works offline. The second lists listeners. The initial configuration uses loopback. Saved settings may expose a listener after a restart. Test virtual hosts, HTTPS and reverse proxy features only in an isolated lab. Use `nginx listen off` and `nginx https off` to close external listeners. Use `nginx disable` to cancel automatic startup and `nginx stop` to stop the running service.
 
 ## Run a script with MicroPython
 
@@ -79,5 +89,7 @@ Click the battery or press **F8** then **E**. Compare the panel with `power stat
 In **F1**, run `hardware l14` and then `hardware touchpad`. Compare the counters before and after using only the touchpad for five seconds. Repeat with the TrackPoint alone. Record whether the pointer follows your finger. An increase in `ps2_motion` alone cannot confirm touchpad input.
 
 For radio issues, record `wifi status`, `wifi probe --json` and `bluetooth status --json`. A detected adapter can lack an active driver. A boot-time network list does not establish a connection. On the tested L14, the TrackPoint worked while the touchpad, Wi-Fi and Bluetooth remained unavailable. Test your system from USB before installing. Reinstalling the same image will not add a driver.
+
+**R7 on a live USB drive.** Boot the ISO in UEFI mode. Run `hardware l14 test` as administrator. Move one finger on the touchpad and run `hardware touchpad`. Check that the cursor follows the finger and that `i2c_motion` increases. If a Bluetooth adapter appears, run `bluetooth on` and then `bluetooth status`. An Intel controller requesting SFI firmware cannot start with this build. The optional `wifi clock` command briefly requests the AX211 MAC clock. The Wi-Fi firmware is external. Native association remains unavailable.
 
 [Return to the Glass desktop](ORBIT_WORKSPACE.md) · [Compare test results](QUALIFICATION_ORBITONE.md) · [Troubleshooting](FIELD_GUIDE.md)

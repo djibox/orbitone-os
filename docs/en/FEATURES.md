@@ -34,5 +34,5 @@ These features require a development build. [Read the walkthrough](GLASS_CONSOLE
 | Feature | Trial | Limit |
 | --- | --- | --- |
 | Console | Complete commands and paths | No Python code diagnostics |
-| Local applications | Install Nginx and MicroPython offline | No TCP listener or pip |
+| Local applications | Install Nginx and MicroPython offline | R7 adds experimental Nginx networking. MicroPython has no pip |
 | Power | Check the battery level and charging status | Depends on sensors |

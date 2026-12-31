@@ -12,7 +12,9 @@ OrbitOne is an experimental operating system written in Rust. Choose **Glass** f
 
 For offline reading, open the [bilingual manual](docs/OrbitOne.html), select **Download raw file** and open the saved file in your browser.
 
-## Choose a test image
+**[December 31 R7 preview](releases/preview-r7/)**　·　[Test the console and Nginx](docs/en/GLASS_CONSOLE.md)　·　[R7 checksums](releases/preview-r7/SHA256SUMS.txt)
+
+## December 28, 2026 alpha
 
 | Edition | ISO · UEFI | IMG · BIOS |
 | --- | --- | --- |
@@ -34,10 +36,15 @@ Press **F7**, enter `otext` and confirm. Save a sample document with **Ctrl + S*
 
 [Desktop and office](docs/en/ORBIT_WORKSPACE.md) · [Server administration](docs/en/ADMIN_MASTERBOOK_NETWORK_SERVICES.md) · [Commands](docs/reference/command-reference.md)
 
-## Track development
+## Test the R7 preview · December 31, 2026
 
-**[Console, apps and battery preview](docs/en/GLASS_CONSOLE.md)** · The December 31 guide covers completion, local Nginx, MicroPython and the Energy panel. The downloads above still provide the December 28 alpha.
+The [R7 test images](releases/preview-r7/) include the new console, battery indicator, offline apps and the experimental Nginx network service. The [Glass walkthrough](docs/en/GLASS_CONSOLE.md) includes checks for the ThinkPad L14. Native Intel AX211 Wi-Fi association remains unavailable. Bluetooth and the touchpad still need testing on the laptop. Try the ISO from a USB drive before considering installation.
 
-The [six QEMU boots](docs/en/QUALIFICATION_ORBITONE.md) cover the public images. The [B1, B2 and P3 changes](docs/en/GLASS_B1_B2_P3.md) are separate from these downloads.
+| Preview | ISO · UEFI | IMG · BIOS |
+| --- | --- | --- |
+| Glass | [Glass ISO](releases/preview-r7/OrbitOne-Glass-LTS.iso) | [Glass IMG](releases/preview-r7/OrbitOne-Glass-LTS.img) |
+| Server | [Server ISO](releases/preview-r7/OrbitOne-Server-LTS.iso) | [Server IMG](releases/preview-r7/OrbitOne-Server-LTS.img) |
+
+Use the [R7 SHA-256 manifest](releases/preview-r7/SHA256SUMS.txt). The December 28 alpha above uses the same filenames and version number. Keep the two sets in separate folders.
 
 [License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)

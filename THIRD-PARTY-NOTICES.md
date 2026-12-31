@@ -27,3 +27,9 @@ OrbitOne OS links the following third-party `no_std` crates from `crates.io`
 - Transitive crates: `bit_field` (0.10.3), `bitflags` (1.3.2, 2.13.1), `const_fn` (0.4.12), `lock_api` (0.4.14), `raw-cpuid` (10.7.0), `rustversion` (1.0.23), `scopeguard` (1.2.0), `volatile` (0.4.6), `x86` (0.52.0).
 
 Full license texts for the font and data tables are preserved in `docs/*-LICENSE`.
+
+## 3. R7 preview
+
+The embedded executables include modified builds of [nginx 1.28.2](docs/nginx-LICENSE), [MicroPython 1.25.0](docs/micropython-LICENSE) and selected routines from [musl 1.2.5](docs/musl-LICENSE). Include these three notices with binary distributions.
+
+The HTTPS preview uses rustls 0.23.49, rustls-webpki, rustls-pki-types, rustls-rustcrypto 0.0.2-alpha, RustCrypto P-256, SHA-2, ChaCha20-Poly1305, x509-cert 0.2.5, rand_core, rand_chacha, getrandom 0.2 and zeroize. Bluetooth LE uses RustCrypto AES, CMAC and P-256.

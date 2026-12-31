@@ -34,5 +34,5 @@ Ces fonctions nécessitent une version de développement. [Voir le guide pratiqu
 | Fonction | Essai | Limite |
 | --- | --- | --- |
 | Console | Compléter une commande ou un chemin | Aucun diagnostic du code Python |
-| Applications locales | Installer Nginx et MicroPython hors ligne | Pas de serveur TCP ni de pip |
+| Applications locales | Installer Nginx et MicroPython hors ligne | Accès réseau expérimental pour Nginx en R7. MicroPython sans pip |
 | Énergie | Vérifier le pourcentage et la charge | Dépend des capteurs |

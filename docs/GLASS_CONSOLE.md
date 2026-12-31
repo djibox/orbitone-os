@@ -10,7 +10,7 @@ Appuyez sur **F1**, puis sur **F4** pour agrandir la fenêtre. Saisissez `nginx 
 
 | Pour… | Utilisez… |
 | --- | --- |
-| Voir les 57 commandes de Glass | **Ctrl+Espace** sur une ligne vide |
+| Voir les 60 commandes de Glass | **Ctrl+Espace** sur une ligne vide |
 | Filtrer les commandes et corriger une faute | Saisissez `ng` puis poursuivez jusqu’à `nginxx` |
 | Parcourir les choix | **↑**, **↓**, **Maj+Tab** ou la molette |
 | Insérer une proposition | **Tab** ou un clic sur la ligne |
@@ -48,7 +48,17 @@ Attendez une réponse **HTTP 200**. Dans Oweb, ouvrez `about:nginx` pour revoir 
 
 - `nginx config` affiche la configuration. Avant de modifier `/etc/nginx/nginx.conf`, gardez une copie. Vérifiez avec `nginx -t` avant `nginx reload`. Pour arrêter le serveur, utilisez `nginx stop`.
 - Conservez `listen 127.0.0.1:8080`, `root /var/www/html` et `index index.html`. La configuration accepte 8 Kio et chaque fichier web 48 Kio.
-- Cette adaptation de Nginx 1.28.2 traite une requête locale par processus. Elle n’ouvre aucun port TCP et ne propose ni proxy inverse ni TLS. Un autre appareil ne peut pas joindre ce site.
+
+## Vérifier Nginx sur TCP dans R7
+
+Après avoir démarré Nginx, exécutez ces commandes en administrateur.
+
+```text
+nginx check
+nginx network
+```
+
+La première commande doit afficher `TCP 127.0.0.1:8080 · HTTP/1.1 200 OK`. Ce test fonctionne hors ligne. La seconde indique les ports en écoute. Le premier démarrage utilise la boucle locale. Des réglages enregistrés peuvent exposer un port au redémarrage. Réservez les essais des hôtes virtuels, de HTTPS et du proxy inverse à un réseau de laboratoire isolé. Fermez les écoutes externes avec `nginx listen off` et `nginx https off`. Utilisez `nginx disable` pour désactiver le démarrage automatique et `nginx stop` pour arrêter le service actif.
 
 ## Exécuter un script avec MicroPython
 
@@ -79,5 +89,7 @@ Cliquez sur la batterie ou appuyez sur **F8** puis **E**. Comparez le panneau av
 Dans **F1**, lancez `hardware l14` puis `hardware touchpad`. Comparez les compteurs avant et après cinq secondes sur le pavé seul. Répétez avec le TrackPoint seul. Notez si le pointeur suit le doigt. Une hausse de `ps2_motion` ne suffit pas à prouver que le pavé répond.
 
 Pour les radios, relevez `wifi status`, `wifi probe --json` et `bluetooth status --json`. Une carte détectée peut rester sans pilote actif. Une liste de réseaux relevée au démarrage ne confirme aucune connexion. Sur le L14 testé, le TrackPoint répondait et le pavé, le Wi-Fi et le Bluetooth restaient indisponibles. Testez votre machine depuis la clé avant toute installation. Réinstaller la même image n’ajoute aucun pilote.
+
+**Essai de R7 sur clé USB.** Démarrez l’ISO en UEFI. Lancez `hardware l14 test` en administrateur. Glissez un doigt sur le pavé puis lancez `hardware touchpad`. Vérifiez que le curseur suit le doigt et que `i2c_motion` augmente. Si un adaptateur Bluetooth apparaît, lancez `bluetooth on` puis `bluetooth status`. Un contrôleur Intel qui réclame un micrologiciel SFI ne peut pas démarrer avec cette version. La commande facultative `wifi clock` demande brièvement l’horloge MAC de l’AX211. Le microcode Wi-Fi est externe. L’association native reste indisponible.
 
 [Revenir au bureau Glass](ORBIT_WORKSPACE.md) · [Comparer les essais](QUALIFICATION_ORBITONE.md) · [Dépannage](FIELD_GUIDE.md)

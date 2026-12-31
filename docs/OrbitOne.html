@@ -212,6 +212,7 @@ body {margin:0;background:light-dark(#efece6,#080c13)}
   <button type="button" data-go="version"><span>Identifier mon image</span><i data-icon="fingerprint" aria-hidden="true"></i></button>
 </footer>
 <template data-id="release" data-group="0" data-title="Nouveautés de l’alpha" data-lang="0" data-scope="Glass + Server"><p>28 décembre 2026 · x86-64 · Images et empreintes de cette version · <a href="#0/version" data-go="version" data-anchor="">Résultats des essais</a></p>
+<h2 id="a-préversion-r7-du-31-décembre-2026">Préversion R7 du 31 décembre 2026</h2><p>Téléchargez les images R7 et leurs empreintes séparément de l’alpha du 28 décembre. Le numéro de version est identique. Utilisez les empreintes du dossier des images choisies. Le <a href="#0/console" data-go="console" data-anchor="">guide de Glass</a> présente le test TCP de Nginx et les diagnostics du portable. Ces images de développement sont destinées aux essais isolés. La validation sur le ThinkPad L14 reste à faire.</p>
 <h2 id="a-mise-à-jour-documentaire-du-31-décembre-2026">Mise à jour documentaire du 31 décembre 2026</h2><p><strong>Aperçu du 31 décembre 2026.</strong> La <a href="#0/console" data-go="console" data-anchor="">console avec suggestions, App Center et la jauge de batterie</a> sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.</p>
 <p>Les essais de la nouvelle console sous QEMU ont couvert les suggestions au clavier et à la souris. Les applications locales ont été relancées après redémarrage sur un volume de test. Les résultats de cette révision ne s’appliquent pas aux téléchargements de l’alpha.</p>
 <h2 id="a-mise-à-jour-documentaire-du-28-décembre-2026">Mise à jour documentaire du 28 décembre 2026</h2><p>Les quatre images et leurs empreintes restent inchangées. Le <a href="#0/preview" data-go="preview" data-anchor="">suivi de Glass B1, B2 et P3</a> décrit des travaux postérieurs à cette publication. La version affichée par <code>version</code> peut être identique. Vérifiez le SHA-256 complet de chaque fichier.</p>
@@ -252,6 +253,7 @@ body {margin:0;background:light-dark(#efece6,#080c13)}
 <p><strong>L’<a href="#0/disk" data-go="disk" data-anchor="">installation</a> efface le disque cible et laisse Data en clair.</strong> Les <a href="#0/version" data-go="version" data-anchor="">six démarrages virtuels</a> ne couvrent pas une installation sur PC physique.</p>
 </template>
 <template data-id="release" data-group="0" data-title="Alpha release notes" data-lang="1" data-scope="Glass + Server"><p>December 28, 2026 · x86-64 · Versioned images and checksums · <a href="#1/version" data-go="version" data-anchor="">Test results</a></p>
+<h2 id="a-r7-preview--december-31-2026">R7 preview · December 31, 2026</h2><p>Download the R7 images and checksums separately from the December 28 alpha. The version string is unchanged. Use the checksums in the same folder as the images. The <a href="#1/console" data-go="console" data-anchor="">Glass guide</a> covers the Nginx TCP test and laptop diagnostics. These development images are for isolated tests. The ThinkPad L14 still needs on-device testing.</p>
 <h2 id="a-documentation-update-on-december-31-2026">Documentation update on December 31, 2026</h2><p><strong>December 31, 2026 preview.</strong> The <a href="#1/console" data-go="console" data-anchor="">console with suggestions, App Center and battery indicator</a> are documented for development trials. The December 28 public images do not include these changes.</p>
 <p>QEMU testing covered keyboard and pointer completion in the new console. Local apps ran again after rebooting with a test volume. These results do not apply to the alpha downloads.</p>
 <h2 id="a-documentation-update-on-december-28-2026">Documentation update on December 28, 2026</h2><p>All four images and checksums remain unchanged. The <a href="#1/preview" data-go="preview" data-anchor="">Glass B1, B2 and P3 preview</a> covers work completed after this release. Builds can report the same <code>version</code>. Check the full SHA-256 of each file.</p>
@@ -402,7 +404,7 @@ body {margin:0;background:light-dark(#efece6,#080c13)}
 <tr>
 <td>Applications locales</td>
 <td>Installer Nginx et MicroPython hors ligne</td>
-<td>Pas de serveur TCP ni de pip</td>
+<td>Accès réseau expérimental pour Nginx en R7. MicroPython sans pip</td>
 </tr>
 <tr>
 <td>Énergie</td>
@@ -503,7 +505,7 @@ body {margin:0;background:light-dark(#efece6,#080c13)}
 <tr>
 <td>Local applications</td>
 <td>Install Nginx and MicroPython offline</td>
-<td>No TCP listener or pip</td>
+<td>R7 adds experimental Nginx networking. MicroPython has no pip</td>
 </tr>
 <tr>
 <td>Power</td>
@@ -515,8 +517,10 @@ body {margin:0;background:light-dark(#efece6,#080c13)}
 <template data-id="version" data-group="0" data-title="Images et résultats des essais" data-lang="0" data-scope="Glass + Server"><details><summary>Vérifier les quatre empreintes SHA-256</summary><pre class="hashes">8d4decab4186dd041361ce6d7ce17bbef912888687638b0cf5be8070f249c3e1  OrbitOne-Glass-LTS.img
 725dc5565f78a34b2883eea776be13ce87307c2c5ab2cb8b5beb7aec7af53da1  OrbitOne-Glass-LTS.iso
 bb177d0a7e253b0aa9c4c429b74c0fec64cda8049b87dd27f0ee880093718bfc  OrbitOne-Server-LTS.img
-07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1  OrbitOne-Server-LTS.iso</pre></details><p><strong>Périmètre des résultats</strong> · Les six démarrages ci-dessous concernent uniquement les fichiers publics identifiés par leurs empreintes. Les mesures de latence et les essais d’entrées du <a href="#0/preview" data-go="preview" data-anchor="">guide de développement</a> portent sur d’autres images. Le fonctionnement du pavé tactile du L14 reste à vérifier sur la machine.</p>
-<p>Ces résultats concernent les quatre fichiers courants. Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.</p>
+07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1  OrbitOne-Server-LTS.iso</pre></details><h2 id="a-préversion-r7-du-31-décembre-2026">Préversion R7 du 31 décembre 2026</h2><p>Les quatre fichiers du manifeste R7 ont réussi huit démarrages sous QEMU. Pour chaque édition, l’IMG a démarré en BIOS et l’ISO a démarré en UEFI sur lecteur optique, disque brut et clé USB virtuelle. Le profil attendu a atteint l’écran de licence dans les huit cas.</p>
+<p>Sous Glass, les tests ont vérifié l’installation et la persistance de Nginx et de MicroPython, ainsi que les hôtes virtuels, TLS 1.3 et le proxy inverse sur un réseau isolé. La connexion Wi-Fi native reste indisponible. Le Bluetooth et le pavé tactile du ThinkPad L14 restent à valider sur la machine.</p>
+<h2 id="a-alpha-du-28-décembre-2026">Alpha du 28 décembre 2026</h2><p><strong>Périmètre des résultats</strong> · Les six démarrages ci-dessous concernent uniquement les fichiers publics identifiés par leurs empreintes. Les mesures de latence et les essais d’entrées du <a href="#0/preview" data-go="preview" data-anchor="">guide de développement</a> portent sur d’autres images. Le fonctionnement du pavé tactile du L14 reste à vérifier sur la machine.</p>
+<p>Ces résultats concernent les quatre fichiers de l’alpha. Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -583,8 +587,10 @@ bb177d0a7e253b0aa9c4c429b74c0fec64cda8049b87dd27f0ee880093718bfc  OrbitOne-Serve
 <template data-id="version" data-group="0" data-title="Images and test results" data-lang="1" data-scope="Glass + Server"><details><summary>Verify the four SHA-256 checksums</summary><pre class="hashes">8d4decab4186dd041361ce6d7ce17bbef912888687638b0cf5be8070f249c3e1  OrbitOne-Glass-LTS.img
 725dc5565f78a34b2883eea776be13ce87307c2c5ab2cb8b5beb7aec7af53da1  OrbitOne-Glass-LTS.iso
 bb177d0a7e253b0aa9c4c429b74c0fec64cda8049b87dd27f0ee880093718bfc  OrbitOne-Server-LTS.img
-07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1  OrbitOne-Server-LTS.iso</pre></details><p><strong>Scope</strong> · The six boots below apply only to the public files identified by their checksums. The timing and input tests in the <a href="#1/preview" data-go="preview" data-anchor="">development guide</a> used different images. Touchpad operation on the physical L14 remains unverified.</p>
-<p>These results apply to the four current files. Both x86-64 editions were tested with QEMU, Q35, one virtual CPU, 1 GiB of memory and no network adapter.</p>
+07c5571e5311d11f05a9926b46d8dc0fd5de682c387a37d43a4dc30d1372faf1  OrbitOne-Server-LTS.iso</pre></details><h2 id="a-r7-preview--december-31-2026">R7 preview · December 31, 2026</h2><p>The four files in the R7 manifest passed eight QEMU boot checks. Each edition booted its IMG in BIOS mode and its ISO in UEFI mode as an optical disc, a raw disk and a virtual USB drive. All eight boots reached the license screen with the expected profile.</p>
+<p>Glass tests covered installation and persistence of Nginx and MicroPython, virtual hosts, TLS 1.3 and reverse proxying on an isolated network. Native Wi-Fi association remains unavailable. Bluetooth and touchpad operation on the ThinkPad L14 still need on-device testing.</p>
+<h2 id="a-december-28-2026-alpha">December 28, 2026 alpha</h2><p><strong>Scope</strong> · The six boots below apply only to the public files identified by their checksums. The timing and input tests in the <a href="#1/preview" data-go="preview" data-anchor="">development guide</a> used different images. Touchpad operation on the physical L14 remains unverified.</p>
+<p>These results apply to the four alpha files. Both x86-64 editions were tested with QEMU, Q35, one virtual CPU, 1 GiB of memory and no network adapter.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1426,7 +1432,7 @@ install slot status &lt;idx&gt; --json
 </tr>
 </thead>
 <tbody><tr>
-<td>Voir les 57 commandes de Glass</td>
+<td>Voir les 60 commandes de Glass</td>
 <td><strong>Ctrl+Espace</strong> sur une ligne vide</td>
 </tr>
 <tr>
@@ -1479,8 +1485,12 @@ nginx status
 <ul>
 <li><code>nginx config</code> affiche la configuration. Avant de modifier <code>/etc/nginx/nginx.conf</code>, gardez une copie. Vérifiez avec <code>nginx -t</code> avant <code>nginx reload</code>. Pour arrêter le serveur, utilisez <code>nginx stop</code>.</li>
 <li>Conservez <code>listen 127.0.0.1:8080</code>, <code>root /var/www/html</code> et <code>index index.html</code>. La configuration accepte 8 Kio et chaque fichier web 48 Kio.</li>
-<li>Cette adaptation de Nginx 1.28.2 traite une requête locale par processus. Elle n’ouvre aucun port TCP et ne propose ni proxy inverse ni TLS. Un autre appareil ne peut pas joindre ce site.</li>
 </ul>
+<h2 id="a-vérifier-nginx-sur-tcp-dans-r7">Vérifier Nginx sur TCP dans R7</h2><p>Après avoir démarré Nginx, exécutez ces commandes en administrateur.</p>
+<pre><code class="language-text">nginx check
+nginx network
+</code></pre>
+<p>La première commande doit afficher <code>TCP 127.0.0.1:8080 · HTTP/1.1 200 OK</code>. Ce test fonctionne hors ligne. La seconde indique les ports en écoute. Le premier démarrage utilise la boucle locale. Des réglages enregistrés peuvent exposer un port au redémarrage. Réservez les essais des hôtes virtuels, de HTTPS et du proxy inverse à un réseau de laboratoire isolé. Fermez les écoutes externes avec <code>nginx listen off</code> et <code>nginx https off</code>. Utilisez <code>nginx disable</code> pour désactiver le démarrage automatique et <code>nginx stop</code> pour arrêter le service actif.</p>
 <h2 id="a-exécuter-un-script-avec-micropython">Exécuter un script avec MicroPython</h2><pre><code class="language-text">python --version
 python -c &quot;print(6*7)&quot;
 python /opt/apps/python/hello.py
@@ -1515,6 +1525,7 @@ python default
 </tbody></table></div>
 <h2 id="a-isoler-un-problème-matériel">Isoler un problème matériel</h2><p>Dans <strong>F1</strong>, lancez <code>hardware l14</code> puis <code>hardware touchpad</code>. Comparez les compteurs avant et après cinq secondes sur le pavé seul. Répétez avec le TrackPoint seul. Notez si le pointeur suit le doigt. Une hausse de <code>ps2_motion</code> ne suffit pas à prouver que le pavé répond.</p>
 <p>Pour les radios, relevez <code>wifi status</code>, <code>wifi probe --json</code> et <code>bluetooth status --json</code>. Une carte détectée peut rester sans pilote actif. Une liste de réseaux relevée au démarrage ne confirme aucune connexion. Sur le L14 testé, le TrackPoint répondait et le pavé, le Wi-Fi et le Bluetooth restaient indisponibles. Testez votre machine depuis la clé avant toute installation. Réinstaller la même image n’ajoute aucun pilote.</p>
+<p><strong>Essai de R7 sur clé USB.</strong> Démarrez l’ISO en UEFI. Lancez <code>hardware l14 test</code> en administrateur. Glissez un doigt sur le pavé puis lancez <code>hardware touchpad</code>. Vérifiez que le curseur suit le doigt et que <code>i2c_motion</code> augmente. Si un adaptateur Bluetooth apparaît, lancez <code>bluetooth on</code> puis <code>bluetooth status</code>. Un contrôleur Intel qui réclame un micrologiciel SFI ne peut pas démarrer avec cette version. La commande facultative <code>wifi clock</code> demande brièvement l’horloge MAC de l’AX211. Le microcode Wi-Fi est externe. L’association native reste indisponible.</p>
 <p><a href="#0/glass" data-go="glass" data-anchor="">Revenir au bureau Glass</a> · <a href="#0/version" data-go="version" data-anchor="">Comparer les essais</a> · <a href="#0/issues" data-go="issues" data-anchor="">Dépannage</a></p>
 </template>
 <template data-id="console" data-group="2" data-title="Preview · Console, apps and battery" data-lang="1" data-scope="Glass"><p><strong>Preview as of December 31, 2026.</strong> These features are in development. The December 28 public alpha images do not include this revision. Check the <a href="#1/release" data-go="release" data-anchor="">release notes</a> before following these steps.</p>
@@ -1527,7 +1538,7 @@ python default
 </tr>
 </thead>
 <tbody><tr>
-<td>List all 57 Glass commands</td>
+<td>List all 60 Glass commands</td>
 <td><strong>Ctrl+Space</strong> on an empty line</td>
 </tr>
 <tr>
@@ -1580,8 +1591,12 @@ nginx status
 <ul>
 <li><code>nginx config</code> displays the configuration. Save a copy before editing <code>/etc/nginx/nginx.conf</code>. Run <code>nginx -t</code> before <code>nginx reload</code>. Use <code>nginx stop</code> to stop the server.</li>
 <li>Keep <code>listen 127.0.0.1:8080</code>, <code>root /var/www/html</code> and <code>index index.html</code>. The configuration limit is 8 KiB and each web file can hold up to 48 KiB.</li>
-<li>This port of Nginx 1.28.2 handles one local request per process. It opens no TCP listener and provides no reverse proxy or TLS. Other devices cannot reach this site.</li>
 </ul>
+<h2 id="a-check-nginx-over-tcp-in-r7">Check Nginx over TCP in R7</h2><p>Run these commands in an administrator session after starting Nginx.</p>
+<pre><code class="language-text">nginx check
+nginx network
+</code></pre>
+<p>The first command should show <code>TCP 127.0.0.1:8080 · HTTP/1.1 200 OK</code>. This works offline. The second lists listeners. The initial configuration uses loopback. Saved settings may expose a listener after a restart. Test virtual hosts, HTTPS and reverse proxy features only in an isolated lab. Use <code>nginx listen off</code> and <code>nginx https off</code> to close external listeners. Use <code>nginx disable</code> to cancel automatic startup and <code>nginx stop</code> to stop the running service.</p>
 <h2 id="a-run-a-script-with-micropython">Run a script with MicroPython</h2><pre><code class="language-text">python --version
 python -c &quot;print(6*7)&quot;
 python /opt/apps/python/hello.py
@@ -1616,6 +1631,7 @@ python default
 </tbody></table></div>
 <h2 id="a-isolate-a-hardware-issue">Isolate a hardware issue</h2><p>In <strong>F1</strong>, run <code>hardware l14</code> and then <code>hardware touchpad</code>. Compare the counters before and after using only the touchpad for five seconds. Repeat with the TrackPoint alone. Record whether the pointer follows your finger. An increase in <code>ps2_motion</code> alone cannot confirm touchpad input.</p>
 <p>For radio issues, record <code>wifi status</code>, <code>wifi probe --json</code> and <code>bluetooth status --json</code>. A detected adapter can lack an active driver. A boot-time network list does not establish a connection. On the tested L14, the TrackPoint worked while the touchpad, Wi-Fi and Bluetooth remained unavailable. Test your system from USB before installing. Reinstalling the same image will not add a driver.</p>
+<p><strong>R7 on a live USB drive.</strong> Boot the ISO in UEFI mode. Run <code>hardware l14 test</code> as administrator. Move one finger on the touchpad and run <code>hardware touchpad</code>. Check that the cursor follows the finger and that <code>i2c_motion</code> increases. If a Bluetooth adapter appears, run <code>bluetooth on</code> and then <code>bluetooth status</code>. An Intel controller requesting SFI firmware cannot start with this build. The optional <code>wifi clock</code> command briefly requests the AX211 MAC clock. The Wi-Fi firmware is external. Native association remains unavailable.</p>
 <p><a href="#1/glass" data-go="glass" data-anchor="">Return to the Glass desktop</a> · <a href="#1/version" data-go="version" data-anchor="">Compare test results</a> · <a href="#1/issues" data-go="issues" data-anchor="">Troubleshooting</a></p>
 </template>
 <template data-id="user" data-group="2" data-title="Prendre le système en main" data-lang="0" data-scope="Glass + Server"><p>Pour un premier essai de la version 1.3.0-alpha.1, ouvrir une session de test, puis exécuter <code>version</code>, <code>profile status</code>, <code>commands</code> et <code>hardware qa</code>. Appuyer sur <code>q</code> pour quitter le défilement. Le catalogue contient 209 entrées, alias compris. Le bureau est réservé à Glass sur écran compatible. Un disque vierge ne reçoit pas automatiquement les données de la session.</p>

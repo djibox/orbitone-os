@@ -4,6 +4,10 @@
 
 28 décembre 2026 · x86-64 · [Images et empreintes de cette version](../releases/v1.3.0-alpha.1/) · [Résultats des essais](QUALIFICATION_ORBITONE.md)
 
+## Préversion R7 du 31 décembre 2026
+
+Téléchargez les [images R7 et leurs empreintes](../releases/preview-r7/) séparément de l’alpha du 28 décembre. Le numéro de version est identique. Utilisez les empreintes du dossier des images choisies. Le [guide de Glass](GLASS_CONSOLE.md) présente le test TCP de Nginx et les diagnostics du portable. Ces images de développement sont destinées aux essais isolés. La validation sur le ThinkPad L14 reste à faire.
+
 ## Mise à jour documentaire du 31 décembre 2026
 
 **Aperçu du 31 décembre 2026.** La [console avec suggestions, App Center et la jauge de batterie](GLASS_CONSOLE.md) sont présentés pour les essais de développement. Les images publiques du 28 décembre ne comprennent pas ces changements.

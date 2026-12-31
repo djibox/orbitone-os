@@ -1,10 +1,18 @@
 > [Manuels](_index.md) · Découvrir · **Alpha publique** · [English](en/QUALIFICATION_ORBITONE.md)
 
-# OrbitOne 1.3.0-alpha.1 · Contrôle des images du 28 décembre 2026
+# OrbitOne 1.3.0-alpha.1 · Contrôle des images
+
+## Préversion R7 du 31 décembre 2026
+
+Les quatre fichiers du [manifeste R7](../releases/preview-r7/SHA256SUMS.txt) ont réussi huit démarrages sous QEMU. Pour chaque édition, l’IMG a démarré en BIOS et l’ISO a démarré en UEFI sur lecteur optique, disque brut et clé USB virtuelle. Le profil attendu a atteint l’écran de licence dans les huit cas.
+
+Sous Glass, les tests ont vérifié l’installation et la persistance de Nginx et de MicroPython, ainsi que les hôtes virtuels, TLS 1.3 et le proxy inverse sur un réseau isolé. La connexion Wi-Fi native reste indisponible. Le Bluetooth et le pavé tactile du ThinkPad L14 restent à valider sur la machine.
+
+## Alpha du 28 décembre 2026
 
 **Périmètre des résultats** · Les six démarrages ci-dessous concernent uniquement les fichiers publics identifiés par leurs empreintes. Les mesures de latence et les essais d’entrées du [guide de développement](GLASS_B1_B2_P3.md) portent sur d’autres images. Le fonctionnement du pavé tactile du L14 reste à vérifier sur la machine.
 
-Ces résultats concernent les [quatre fichiers courants](../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.
+Ces résultats concernent les [quatre fichiers de l’alpha](../releases/v1.3.0-alpha.1/SHA256SUMS.txt). Les deux éditions x86-64 ont été testées sous QEMU avec une machine Q35, un processeur virtuel, 1 Gio de mémoire et aucune carte réseau.
 
 | Micrologiciel | Support | Glass | Server |
 | --- | --- | --- | --- |
